@@ -181,7 +181,7 @@ describe("studio session", () => {
 describe("chrome and profile", () => {
   test("finds Chrome on the usual paths, or says how to point at it", () => {
     const mac = chromeCandidates("darwin", { HOME: "/h" });
-    assert.ok(mac[0]?.endsWith("Google Chrome.app/Contents/MacOS/Google Chrome"));
+    assert.ok(mac[0]?.replaceAll("\\", "/").endsWith("Google Chrome.app/Contents/MacOS/Google Chrome"));
     assert.ok(chromeCandidates("win32", { PROGRAMFILES: "C:\\P" }).some((p) => p.includes("chrome.exe")));
     assert.equal(findChrome({ platform: "darwin", env: {}, exists: (p) => p === mac[0] }), mac[0]);
     assert.throws(() => findChrome({ platform: "linux", env: { PATH: "" }, exists: () => false }), ChromeNotFoundError);

@@ -101,7 +101,7 @@ describe("HttpTransport against a local server", () => {
       clientName: 62,
       clientVersion: "1.20261201.00.00",
       hl: "en",
-      utcOffsetMinutes: -new Date().getTimezoneOffset(),
+      utcOffsetMinutes: 0 - new Date().getTimezoneOffset(),
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     });
     assert.equal(body.context.user.delegationContext.externalChannelId, FAKE_CHANNEL_ID);

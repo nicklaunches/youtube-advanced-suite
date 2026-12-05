@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { launchFolders } from "../../src/cli/commands/mcp.ts";
@@ -181,7 +181,7 @@ describe("the command a client runs", () => {
     });
     assert.deepEqual(l, {
       command: "/node",
-      args: [real, "mcp", "--home", "/data/yt", "--db", "/data/x.sqlite"],
+      args: [real, "mcp", "--home", resolve("/data/yt"), "--db", resolve("/data/x.sqlite")],
       form: "path",
     });
   });
@@ -205,7 +205,7 @@ describe("the command a client runs", () => {
   test("--home and --db are passed on only when they are not the defaults", () => {
     const def = resolveHome(undefined, {});
     assert.deepEqual(launchFolders({ home: def, dbPath: join(def, "db.sqlite"), env: {} }), { home: null, db: null });
-    assert.deepEqual(launchFolders({ home: "/x", dbPath: "/x/db.sqlite", env: { PLAUDO_HOME: "/x" } }), {
+    assert.deepEqual(launchFolders({ home: "/x", dbPath: join("/x", "db.sqlite"), env: { PLAUDO_HOME: "/x" } }), {
       home: "/x",
       db: null,
     });

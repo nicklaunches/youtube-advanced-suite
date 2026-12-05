@@ -21,6 +21,8 @@ function imports(text: string): string[] {
   return out;
 }
 
+const rel = (f: string) => relative(ROOT, f).replaceAll("\\", "/");
+
 /** Every source file the MCP command loads at runtime, and every bare or `node:` module it names. */
 function closure() {
   const files = new Set<string>();
@@ -31,12 +33,12 @@ function closure() {
     if (files.has(f)) continue;
     files.add(f);
     for (const spec of imports(readFileSync(f, "utf8"))) {
-      if (spec.startsWith("dynamic:")) modules.add(`${spec} in ${relative(ROOT, f)}`);
+      if (spec.startsWith("dynamic:")) modules.add(`${spec} in ${rel(f)}`);
       else if (spec.startsWith(".")) todo.push(resolve(dirname(f), spec));
       else modules.add(spec);
     }
   }
-  return { files: [...files].map((f) => relative(ROOT, f)).sort(), modules: [...modules].sort() };
+  return { files: [...files].map(rel).sort(), modules: [...modules].sort() };
 }
 
 const FORBIDDEN_FILES = [

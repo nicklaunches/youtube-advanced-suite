@@ -17,6 +17,7 @@ import {
   shortMetricLabel,
   VIEWS,
 } from "@/lib/format";
+import { breakdownUrlKey } from "@/lib/url-state";
 
 const DIMENSION_ORDER = [
   "TRAFFIC_SOURCE_TYPE",
@@ -62,6 +63,7 @@ function BreakdownTable({ b, videoId }: { b: Breakdown; videoId: string }) {
   return (
     <SectionCard level={3} title={dimensionLabel(meta, b.dimension)} description={periodLabel(b.period)}>
       <DataTable<BreakdownRow>
+        urlKey={breakdownUrlKey(b.dimension, b.period)}
         caption={`${dimensionLabel(meta, b.dimension)}, ${periodLabel(b.period)}`}
         filename={`${videoId}-${b.dimension.toLowerCase()}-${b.period}`}
         rows={b.rows}

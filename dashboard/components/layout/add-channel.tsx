@@ -4,7 +4,7 @@ import { ExternalLinkIcon, LoaderCircleIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { loginRuns, runDeps, useCaptureRun, useLoginRun } from "@/hooks/use-capture-run";
-import { ADD_CHANNEL_ORIGIN, isChoosing, isLoginBusy, isRunBusy } from "@/lib/capture-run";
+import { ADD_CHANNEL_ORIGIN, FIRST_CAPTURE_PRESET, isChoosing, isLoginBusy, isRunBusy } from "@/lib/capture-run";
 import { loadSetup } from "@/lib/setup";
 import { cn } from "@/lib/utils";
 import { CaptureRunStatus } from "./capture-progress";
@@ -15,7 +15,7 @@ import { CancelSignIn, SignInLine } from "./sign-in-button";
 /**
  * Adds a channel from the page, as `plaudo-yt init`, `login` and `capture` would: the notice first when this data
  * folder has not accepted it (an explicit Accept), then the sign-in in the tool's own Chrome window on a profile of its
- * own, then a Quick capture of the channel Studio showed, each with its progress. The caller shows the commands too.
+ * own, then a Full capture of the channel Studio showed, each with its progress. The caller shows the commands too.
  */
 export function AddChannelFlow({ label, className }: { label: string; className?: string }) {
   const login = useLoginRun();
@@ -25,7 +25,7 @@ export function AddChannelFlow({ label, className }: { label: string; className?
 
   const signIn = () => {
     setStep("idle");
-    void loginRuns.startNew({ capture: "quick" });
+    void loginRuns.startNew({ capture: FIRST_CAPTURE_PRESET });
   };
   const begin = async () => {
     setProblem(null);

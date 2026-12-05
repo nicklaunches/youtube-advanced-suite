@@ -10,7 +10,7 @@ import {
   UsersIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId } from "react";
 import { CsvButton } from "@/components/data/csv-button";
 import { type Column, cellLinkClass, DataTable } from "@/components/data/data-table";
 import { VideoCell } from "@/components/data/video-cell";
@@ -23,9 +23,11 @@ import { IconTile } from "@/components/vellum/icon-tile";
 import { ProgressMeter } from "@/components/vellum/progress-meter";
 import { StatList, StatListItem } from "@/components/vellum/stat-strip";
 import { useVideoHref } from "@/hooks/use-params";
+import { useUrlChoice, useUrlFlag } from "@/hooks/use-url-state";
 import type { InsightList, InsightListRow } from "@/lib/api";
 import type { CsvCell } from "@/lib/csv";
 import { cardPeriodLabel } from "@/lib/format";
+import { tableParam, variantValues } from "@/lib/url-state";
 
 /** True when the row's figure is only its share written out, so a second column would repeat it. */
 const valueIsShare = (r: InsightListRow) =>
@@ -164,13 +166,15 @@ function RankedRows({
   columns,
   caption,
   filename,
+  urlKey,
 }: {
   list: InsightList;
   columns: Column<InsightListRow>[];
   caption: string;
   filename: string;
+  urlKey: string;
 }) {
-  const [all, setAll] = useState(false);
+  const [all, setAll] = useUrlFlag(tableParam(urlKey, "all"));
   const rows = list.rows;
   const item = columns[0] as Column<InsightListRow>;
   const value = columns.find((c) => c.key === "value");
@@ -230,7 +234,7 @@ function RankedRows({
           variant="ghost"
           size="sm"
           className="-ml-1 w-fit text-muted-foreground hover:text-foreground"
-          onClick={() => setAll((a) => !a)}
+          onClick={() => setAll(!all)}
         >
           {all ? <ChevronUpIcon aria-hidden="true" /> : <ChevronDownIcon aria-hidden="true" />}
           {all ? `Show the first ${LIMIT}` : `Show all ${rows.length} rows`}
@@ -249,6 +253,11 @@ export interface ListCardProps {
   filename: (l: InsightList) => string;
   /** Show a list of two or three parts of one whole (returning and new viewers) as a headline list. */
   segments?: boolean;
+  /**
+   * The card's name in the URL: the picked variant goes in `?<urlKey>.v=` (the first one writes nothing), "Show all"
+   * in `.all=1`, and a research table's sort and filter in `.sort=` and `.q=`.
+   */
+  urlKey: string;
 }
 
 /**
@@ -256,11 +265,12 @@ export interface ListCardProps {
  * chips for the card's variants, the card's own period as a badge and a CSV file of the variant on screen. Research
  * lists, which are long and filtered, stay a table.
  */
-export function ListCard({ title, lists, variantLabel, filename, segments }: ListCardProps) {
+export function ListCard({ title, lists, variantLabel, filename, segments, urlKey }: ListCardProps) {
   const videoHref = useVideoHref();
   const headingId = useId();
-  const [pick, setPick] = useState(0);
-  const index = Math.min(pick, lists.length - 1);
+  const values = variantValues(lists.map(variantLabel));
+  const [picked, setPicked] = useUrlChoice(`${urlKey}.v`, values);
+  const index = Math.max(0, values.indexOf(picked ?? ""));
   const l = lists[index] as InsightList;
   const research = l.tab === "research";
   const caption = lists.length > 1 ? `${title}: ${variantLabel(l)}` : title;
@@ -298,7 +308,8 @@ export function ListCard({ title, lists, variantLabel, filename, segments }: Lis
           aria-label={`Show ${title}`}
           value={String(index)}
           onValueChange={(v) => {
-            if (v) setPick(Number(v));
+            const next = values[Number(v)];
+            if (v && next) setPicked(next);
           }}
           className="flex-wrap"
         >
@@ -312,6 +323,7 @@ export function ListCard({ title, lists, variantLabel, filename, segments }: Lis
       {research ? (
         <DataTable<InsightListRow>
           key={`${l.cardKey}-${l.variant}`}
+          urlKey={urlKey}
           caption={caption}
           filename={filename(l)}
           rows={l.rows}
@@ -332,6 +344,7 @@ export function ListCard({ title, lists, variantLabel, filename, segments }: Lis
           columns={columns}
           caption={caption}
           filename={filename(l)}
+          urlKey={urlKey}
         />
       )}
     </Card>

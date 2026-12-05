@@ -52,6 +52,7 @@ export function CaptureLog({ channel }: { channel: Channel }) {
         <RowsSkeleton label="Loading runs..." />
       ) : (
         <DataTable<RunRow>
+          urlKey="runs"
           caption="Capture runs of this channel"
           filename={`${channelKey(channel)}-runs`}
           rows={runs.data.runs}

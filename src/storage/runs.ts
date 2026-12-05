@@ -43,12 +43,13 @@ export interface RunInput {
   uiLanguage?: string | null;
 }
 
+/** Stores a new run, owned by this process (`owner_pid`), so other processes can tell whether it still runs. */
 export function createRun(db: Db, run: RunInput): number {
   return db
     .prepare(
       `INSERT INTO capture_runs (channel_id, trigger, preset, scope_json, status, started_at, tool_version, parser_version,
-         studio_version, ui_language)
-       VALUES (:ch, :trigger, :preset, :scope, :status, :at, :tool, :parser, :studio, :lang)`,
+         studio_version, ui_language, owner_pid)
+       VALUES (:ch, :trigger, :preset, :scope, :status, :at, :tool, :parser, :studio, :lang, :pid)`,
     )
     .run({
       ch: run.channelId,
@@ -61,6 +62,7 @@ export function createRun(db: Db, run: RunInput): number {
       parser: PARSER_SET_VERSION,
       studio: run.studioVersion ?? null,
       lang: run.uiLanguage ?? null,
+      pid: process.pid,
     }).lastInsertRowid;
 }
 

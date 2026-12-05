@@ -11,8 +11,16 @@ import { useParam, useSetParams, useVideoHref } from "@/hooks/use-params";
 import type { Check, DetailTables, TrafficDetail, TrafficRow } from "@/lib/api";
 import type { CheckedContext } from "@/lib/checks";
 import { sourceLabel } from "@/lib/format";
+import { tableParam } from "@/lib/url-state";
 import { KIND_LABEL, metricColumns } from "./metric-columns";
 import { SourcesTable } from "./sources-table";
+
+/** Another source's details: the column sort stays, the filter text and "Show all" of the last source go. */
+const pickSource = (source: string) => ({
+  source,
+  [tableParam("details", "q")]: null,
+  [tableParam("details", "all")]: null,
+});
 
 export interface SourcesAndDetailsProps {
   sources: TrafficRow[];
@@ -84,7 +92,7 @@ export function SourcesAndDetails({
               sources={sources}
               withDetails={withDetails}
               selected={source}
-              onSelect={(s) => set({ source: s })}
+              onSelect={(s) => set(pickSource(s))}
               filename={`${filePrefix}-traffic-sources`}
             />
             <p className="m-0 text-xs text-muted-foreground">
@@ -109,7 +117,7 @@ export function SourcesAndDetails({
               label="Source"
               value={source ?? ""}
               options={pickOrder.map((k) => ({ value: k, label: sourceLabel(meta, k) }))}
-              onChange={(v) => set({ source: v })}
+              onChange={(v) => set(pickSource(v))}
               moreName="more sources"
               listLabel="Sources"
               searchLabel="Find a source"
@@ -120,6 +128,7 @@ export function SourcesAndDetails({
       >
         {table ? (
           <DataTable<TrafficDetail>
+            urlKey="details"
             key={source}
             caption={`Details of ${source ? sourceLabel(meta, source) : "the source"}`}
             filename={`${filePrefix}-${(source ?? "details").toLowerCase()}`}

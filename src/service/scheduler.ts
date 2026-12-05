@@ -2,6 +2,7 @@ import { termsAccepted } from "../core/browser/terms.ts";
 import { SavedSession } from "../core/session/store.ts";
 import { CaptureError, type CaptureOptions } from "../server/capture-hook.ts";
 import type { AutoCaptureHours, AutoCaptureState } from "../server/settings-hook.ts";
+import { reapStaleRuns } from "../storage/active-run.ts";
 import type { Db } from "../storage/db.ts";
 import { type ChannelRow, getChannel, listChannels } from "../storage/queries.ts";
 import { type RecentRun, recentRuns } from "../storage/runs.ts";
@@ -194,6 +195,7 @@ export function createScheduler(options: SchedulerOptions): Scheduler {
       if (!enabled || ticking || capture.activeRunId !== null) return null;
       ticking = true;
       try {
+        reapStaleRuns(db);
         const hours = everyHours();
         if (hours === 0) return null;
         const t = now();

@@ -7,7 +7,7 @@ import {
   MessageSquareIcon,
   MessageSquareOffIcon,
 } from "lucide-react";
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { type ReactNode, useId } from "react";
 import { CAPTION, ControlField } from "@/components/controls/control-field";
 import { PeriodPicker } from "@/components/controls/period-picker";
 import { SelectField } from "@/components/controls/select-field";
@@ -30,10 +30,12 @@ import { useApi } from "@/hooks/use-api";
 import { useHideNames } from "@/hooks/use-hide-names";
 import { useParam, useSetParams, useVideoHref } from "@/hooks/use-params";
 import { usePeriod } from "@/hooks/use-period";
+import { useDebouncedText } from "@/hooks/use-url-state";
 import { type Channel, type ChannelComments, type CommentSummary, type CommentThread, enc, qs } from "@/lib/api";
 import type { CaptureTarget } from "@/lib/capture-run";
 import { formatDay, formatMoment, formatNumber } from "@/lib/format";
 import { channelKey } from "@/lib/nav";
+import { countValue, parseCount } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Comments";
@@ -53,15 +55,7 @@ function percent(share: number | null): string {
 /** The search box: it writes `?q=` a moment after typing stops, and follows the URL when it changes elsewhere. */
 function SearchField({ value, onChange }: { value: string; onChange: (q: string) => void }) {
   const id = useId();
-  const [text, setText] = useState(value);
-  useEffect(() => {
-    setText((t) => (t.trim() === value ? t : value));
-  }, [value]);
-  useEffect(() => {
-    if (text.trim() === value) return;
-    const timer = setTimeout(() => onChange(text.trim()), 300);
-    return () => clearTimeout(timer);
-  }, [text, value, onChange]);
+  const [text, setText] = useDebouncedText(value, onChange);
   return (
     <ControlField label="Search" htmlFor={id} className="w-full sm:w-72">
       <Input
@@ -130,7 +124,8 @@ function Threads({
   empty: Empty;
   videoHref: ((id: string) => string) | undefined;
 }) {
-  const [pages, setPages] = useState(1);
+  const set = useSetParams();
+  const pages = Math.min(parseCount(useParam("pages")), Math.max(1, Math.ceil(data.total / PAGE)));
   if (!data.total)
     return filtered ? (
       <EmptyState compact title="No comments match these filters." description={empty.filtered} />
@@ -155,7 +150,7 @@ function Threads({
           {formatNumber(shown)} of {formatNumber(data.total)} threads
         </p>
         {shown < data.total ? (
-          <Button variant="outline" onClick={() => setPages((p) => p + 1)}>
+          <Button variant="outline" onClick={() => set({ pages: countValue(pages + 1) })}>
             Show {formatNumber(Math.min(PAGE, data.total - shown))} more
           </Button>
         ) : null}
@@ -261,7 +256,7 @@ function ThreadsCard({
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-end gap-3">
-          <SearchField value={f.q} onChange={(next) => set({ q: next || null })} />
+          <SearchField value={f.q} onChange={(next) => set({ q: next || null, pages: null })} />
           {extraFilters}
           <fieldset className="m-0 min-w-0 border-0 p-0">
             <legend className={cn(CAPTION, "mb-1.5 p-0")}>Show only</legend>
@@ -270,7 +265,7 @@ function ThreadsCard({
                 variant="outline"
                 className="px-3"
                 pressed={f.unanswered}
-                onPressedChange={(on) => set({ unanswered: on ? 1 : null })}
+                onPressedChange={(on) => set({ unanswered: on ? 1 : null, pages: null })}
               >
                 <MessageSquareOffIcon aria-hidden="true" />
                 Not answered
@@ -279,7 +274,7 @@ function ThreadsCard({
                 variant="outline"
                 className="px-3"
                 pressed={f.questions}
-                onPressedChange={(on) => set({ questions: on ? 1 : null })}
+                onPressedChange={(on) => set({ questions: on ? 1 : null, pages: null })}
               >
                 <MessageCircleQuestionIcon aria-hidden="true" />
                 Questions
@@ -374,7 +369,7 @@ function CommentsBody({ channel }: { channel: Channel }) {
                 icon={FilmIcon}
                 value={videoId ?? ""}
                 options={videoOptions}
-                onChange={(v) => set({ id: v || null })}
+                onChange={(v) => set({ id: v || null, pages: null })}
               />
             }
           />

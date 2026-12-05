@@ -103,6 +103,8 @@ export interface CommandContext extends GlobalOptions {
   fetch?: typeof fetch;
   /** Opens the Studio tab for `login`; tests pass a fake browser. */
   attach?: (options: AttachOptions) => Promise<Attached>;
+  /** The wait captures pace their requests and retries with; tests pass one that returns at once. */
+  sleep?: (ms: number) => Promise<void>;
   /** Opens the database at `dbPath`, applying pending migrations unless told otherwise. Closed after the command. */
   openDb(options?: OpenOptions): Db;
 }

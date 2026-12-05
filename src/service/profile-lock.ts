@@ -1,6 +1,7 @@
 import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { profilePaths } from "../core/browser/profile.ts";
+import { processAlive } from "../core/util/process-alive.ts";
 
 export type ProfileUse = "capture" | "login";
 
@@ -20,15 +21,6 @@ export function profileLockPath(home: string, profile: string): string {
   return join(profilePaths(home, profile).dir, PROFILE_LOCK_FILE);
 }
 
-function alive(pid: number): boolean {
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (e) {
-    return (e as NodeJS.ErrnoException).code === "EPERM";
-  }
-}
-
 /** The record in a profile's lock file while a live process holds it; null when there is none or it is stale. */
 export function readProfileLock(home: string, profile: string, now = Date.now()): ProfileLockRecord | null {
   let record: Partial<ProfileLockRecord>;
@@ -38,7 +30,7 @@ export function readProfileLock(home: string, profile: string, now = Date.now())
     return null;
   }
   if (typeof record.pid !== "number" || !Number.isInteger(record.pid) || record.pid <= 0) return null;
-  if (!alive(record.pid)) return null;
+  if (!processAlive(record.pid)) return null;
   const since = Date.parse(String(record.since));
   if (Number.isFinite(since) && now - since > PROFILE_LOCK_MAX_AGE_MS) return null;
   return { pid: record.pid, use: record.use === "login" ? "login" : "capture", since: String(record.since) };

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartColumnIcon, ChevronsUpDownIcon, PlusIcon } from "lucide-react";
+import { ChevronsUpDownIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
@@ -102,9 +102,18 @@ function ProductBrand({ href }: { href: string }) {
   return (
     <div className="flex min-w-0 max-w-full items-center">
       <Link href={href} className={cn(slot, "hover:bg-accent")}>
-        <IconTile size="sm" className="rounded-full">
-          <ChartColumnIcon />
-        </IconTile>
+        <svg viewBox="0 0 64 64" className="size-8 shrink-0" aria-hidden="true">
+          <rect x="2" y="11" width="60" height="42" rx="12" fill="#FF0033" />
+          <polyline
+            points="18,41 26,32 32,36 45,23"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="45" cy="23" r="3.2" fill="#fff" />
+        </svg>
         plaudo-yt
       </Link>
       <DropdownMenu>

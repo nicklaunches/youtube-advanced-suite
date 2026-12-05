@@ -41,6 +41,7 @@ describe("GET /api/channels/:id/capture", () => {
   test("shape without a capture engine: four presets planned from the database, no setup", async () => {
     const info = await body(app(db), "/api/channels/demo/capture");
     assert.deepEqual(Object.keys(info).sort(), [
+      "activeRun",
       "auto",
       "available",
       "dashboard",
@@ -57,6 +58,7 @@ describe("GET /api/channels/:id/capture", () => {
     assert.equal(info.maxRequests, DEFAULT_MAX_REQUESTS);
     assert.equal(info.setup, null);
     assert.equal(info.auto, null);
+    assert.equal(info.activeRun, null);
     assert.deepEqual(
       info.presets.map((p: { name: string }) => p.name),
       ["channel", "quick", "standard", "full"],

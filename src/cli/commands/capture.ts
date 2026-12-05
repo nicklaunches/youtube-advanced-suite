@@ -26,9 +26,10 @@ import {
 import { SessionFileError } from "../../core/session/store.ts";
 import { localDay } from "../../core/util/dates.ts";
 import { ProfileLock, readProfileLock } from "../../service/profile-lock.ts";
+import { activeRunById, reapStaleRuns } from "../../storage/active-run.ts";
 import type { Db } from "../../storage/db.ts";
 import { getChannel, listChannels } from "../../storage/queries.ts";
-import { ensureChannel } from "../../storage/runs.ts";
+import { ensureChannel, finishRun } from "../../storage/runs.ts";
 import { CliError, type CommandContext, ExitCode, wrapDbErrors } from "../context.ts";
 import { toolVersion } from "../main.ts";
 import { defineCommand } from "../registry.ts";
@@ -51,6 +52,11 @@ function videoIds(ctx: CommandContext): string[] | undefined {
   const bad = ids.filter((id) => !VIDEO_ID.test(id));
   if (bad.length || !ids.length) throw new CliError(`not a video id: ${bad[0] ?? "(empty)"}`);
   return ids;
+}
+
+/** The request for a preset with the default video selection, as `capture --preset <name>` with no other option. */
+export function presetRequest(preset: Preset): CaptureRequest {
+  return { preset, selection: { maxVideos: DEFAULT_MAX_VIDEOS }, custom: null, maxBackfillDays: null };
 }
 
 function buildRequest(ctx: CommandContext): CaptureRequest {
@@ -135,6 +141,223 @@ function progressPrinter(ctx: CommandContext) {
   };
 }
 
+export interface ChannelCaptureOptions {
+  db: Db;
+  /** What to capture; null with `resume`. */
+  request: CaptureRequest | null;
+  /** Continue a run instead: the one with `runId`, else the newest unfinished run (of `channelId` when given). */
+  resume?: { runId?: number } | null;
+  /** The stored channel Studio must show, or null for the channel Studio shows. */
+  channelId: string | null;
+  /** Null: the profile stored with the resumed run's channel, else the global `--profile` (main by default). */
+  profile: string | null;
+  mode: CaptureMode | null;
+  cdpUrl?: string | null;
+  chromePath?: string | null;
+  maxRequests?: number;
+  concurrency?: number;
+  delayMs?: number;
+  keepOpen?: boolean;
+}
+
+export interface ChannelCaptureOutcome {
+  /** The engine's result; null when the capture stopped on an unexpected error. */
+  result: CaptureResult | null;
+  /** The run, once one was stored. */
+  runId: number | null;
+  channelId: string | null;
+  mode: string;
+  /** The unexpected error's message, already printed. */
+  error: string | null;
+  exitCode: ExitCode;
+}
+
+/** Signals that stop a capture the way Ctrl+C does: a closed terminal and a kill end the run as cancelled. */
+const STOP_SIGNALS = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
+
+/**
+ * The capture `capture` and `login` run: takes the profile, connects, checks the channel, stores its picture and runs
+ * the engine, with progress on stderr and the summary lines on stdout. Problems before the run (the profile in use,
+ * signed out, another channel) throw CliError. Any other error is printed as `capture failed:` with the run and the
+ * resume command, the run is ended as failed, and the outcome carries exit code 1. Ctrl+C, SIGTERM and SIGHUP end the
+ * run as cancelled.
+ */
+export async function captureChannel(ctx: CommandContext, o: ChannelCaptureOptions): Promise<ChannelCaptureOutcome> {
+  const { db } = o;
+  const reaped = wrapDbErrors(() => reapStaleRuns(db));
+  for (const id of reaped) ctx.out.debug(`run ${id} was left running by a process that stopped; marked failed`);
+  const prev = o.resume
+    ? findResumableRun(db, {
+        ...(o.resume.runId ? { runId: o.resume.runId } : {}),
+        ...(o.channelId ? { channelId: o.channelId } : {}),
+      })
+    : null;
+  if (o.resume && !prev) throw new CliError("no unfinished run to resume");
+  const profile =
+    o.profile ?? (prev ? wrapDbErrors(() => getChannel(db, prev.channelId)?.profile) : null) ?? ctx.profile;
+  const connectOptions = {
+    home: ctx.home,
+    profile,
+    mode: o.mode,
+    cdpUrl: o.cdpUrl ?? null,
+    chromePath: o.chromePath ?? null,
+    env: ctx.env,
+    signInWaitMs: 10 * 60_000,
+    onNotice: (t: string) => {
+      if (ctx.options.quiet !== true) ctx.out.error(t);
+    },
+    ...(ctx.fetch ? { fetch: ctx.fetch } : {}),
+  };
+  ctx.out.debug(`mode ${resolveMode(connectOptions)}, profile ${profile}`);
+
+  let releaseProfile: (() => void) | null;
+  try {
+    releaseProfile = new ProfileLock(ctx.home).take(profile, "capture");
+  } catch (e) {
+    throw browserError(e) ?? e;
+  }
+  if (!releaseProfile) {
+    const held = readProfileLock(ctx.home, profile);
+    throw new CliError(
+      `profile ${profile} is in use by another ${held?.use === "login" ? "sign-in" : "capture"}${held ? ` (process ${held.pid})` : ""}; wait for it to finish`,
+      ExitCode.failedTasks,
+    );
+  }
+  let attached: StudioConnection;
+  try {
+    attached = await connectStudio(connectOptions);
+  } catch (e) {
+    releaseProfile();
+    if (e instanceof SignedOutError) throw new CliError(e.message, ExitCode.signedOut);
+    if (e instanceof SessionFileError) throw new CliError(e.message, ExitCode.signedOut);
+    throw browserError(e) ?? e;
+  }
+  const controller = new AbortController();
+  const onStop = () => controller.abort();
+  for (const s of STOP_SIGNALS) process.once(s, onStop);
+  let result: CaptureResult;
+  let identity: StudioIdentity | null = null;
+  let runId: number | null = prev?.id ?? null;
+  const printer = progressPrinter(ctx);
+  try {
+    const state = await attached.identify(prev?.channelId ?? o.channelId);
+    if (state.state !== "signed_in")
+      throw new CliError(
+        state.state === "signed_out"
+          ? "signed out: run `plaudo-yt login` and sign in again"
+          : "Studio did not show a channel; open the window with `plaudo-yt login` and check it",
+        ExitCode.signedOut,
+      );
+    identity = state.identity;
+    const expected = prev?.channelId ?? o.channelId;
+    if (expected && expected !== identity.channelId)
+      throw new CliError(
+        `Studio shows another channel than ${prev ? `run ${prev.id}` : "--channel"} was planned for; switch channels in the window first`,
+        ExitCode.signedOut,
+      );
+    const transport = attached.transport(identity.channelId);
+    let rec: Awaited<ReturnType<NonNullable<typeof transport.prepare>>> | null = null;
+    try {
+      rec = transport.prepare ? await transport.prepare() : null;
+      if (rec?.channelId && rec.channelId !== identity.channelId)
+        throw new CliError("the recorded request acts for another channel", ExitCode.signedOut);
+    } catch (e) {
+      if (e instanceof SignedOutError) throw new CliError(`signed out: ${e.message}`, ExitCode.signedOut);
+      throw e;
+    }
+    const id = identity;
+    wrapDbErrors(() => ensureChannel(db, { id: id.channelId, title: id.channelTitle, profile }));
+    const avatar = await refreshChannelAvatar({
+      db,
+      transport,
+      channelId: id.channelId,
+      signal: controller.signal,
+      ...(ctx.fetch ? { fetch: ctx.fetch } : {}),
+    });
+    ctx.out.debug(`avatar: ${avatar.status}${avatar.status === "failed" ? ` (${avatar.reason})` : ""}`);
+    try {
+      result = await runCapture({
+        db,
+        transport,
+        channelId: id.channelId,
+        toolVersion: toolVersion(),
+        trigger: "cli",
+        ...(prev ? { resumeRunId: prev.id } : { request: o.request as CaptureRequest }),
+        maxRequests: o.maxRequests ?? DEFAULT_MAX_REQUESTS,
+        concurrency: o.concurrency ?? DEFAULT_CONCURRENCY,
+        ...(o.delayMs !== undefined ? { delayMs: o.delayMs, jitterMs: Math.round(o.delayMs / 2) } : {}),
+        signal: controller.signal,
+        studioVersion: rec?.clientVersion ?? id.clientVersion,
+        uiLanguage: rec?.uiLanguage ?? id.uiLanguage,
+        onEvent: (e) => {
+          if (e.type === "run") runId = e.runId;
+          printer(e);
+        },
+        thumbnails: ctx.fetch ? { fetch: ctx.fetch } : {},
+        ...(ctx.sleep ? { sleep: ctx.sleep } : {}),
+      });
+    } catch (e) {
+      if (e instanceof CaptureSetupError) throw new CliError(e.message);
+      throw e;
+    }
+  } catch (e) {
+    if (e instanceof SignedOutError) throw new CliError(`signed out: ${e.message}`, ExitCode.signedOut);
+    if (e instanceof CliError) throw e;
+    return unexpectedFailure(ctx, db, e, runId, identity?.channelId ?? null, attached.mode ?? "browser");
+  } finally {
+    for (const s of STOP_SIGNALS) process.removeListener(s, onStop);
+    await attached.release({ keepOpen: o.keepOpen === true }).catch(() => {});
+    releaseProfile();
+  }
+
+  const t = result.tasks;
+  ctx.out.line(
+    `run ${result.runId} ${result.status}: ${result.requests} requests in ${(result.ms / 1000).toFixed(1)} s; tasks ok ${t.ok ?? 0}, empty ${t.empty ?? 0}, invalid ${t.invalid ?? 0}, failed ${t.failed ?? 0}, pending ${t.pending ?? 0}${result.truncated ? `; ${result.truncated} truncated tables` : ""}`,
+  );
+  if (result.stop) ctx.out.line(`stopped: ${result.stop.message}`);
+  if (result.thumbnails?.tried)
+    ctx.out.line(
+      `thumbnails: ${result.thumbnails.stored} stored${result.thumbnails.failed ? `, ${result.thumbnails.failed} not available (tried again in a day)` : ""}`,
+    );
+  if (result.status !== "done" && result.status !== "needs_login" && (t.pending ?? 0) + (t.failed ?? 0) > 0)
+    ctx.out.line(`continue with: plaudo-yt capture --resume ${result.runId}`);
+  return {
+    result,
+    runId: result.runId,
+    channelId: identity?.channelId ?? null,
+    mode: attached.mode ?? "browser",
+    error: null,
+    exitCode:
+      result.status === "needs_login"
+        ? ExitCode.signedOut
+        : result.status === "done"
+          ? ExitCode.ok
+          : ExitCode.failedTasks,
+  };
+}
+
+/** Prints an unexpected capture error with the run to resume, and ends that run as failed if it is still open. */
+function unexpectedFailure(
+  ctx: CommandContext,
+  db: Db,
+  e: unknown,
+  runId: number | null,
+  channelId: string | null,
+  mode: string,
+): ChannelCaptureOutcome {
+  const message = e instanceof Error ? e.message : String(e);
+  ctx.out.error(`capture failed: ${ctx.verbose && e instanceof Error ? (e.stack ?? message) : message}`);
+  if (runId !== null) {
+    try {
+      if (activeRunById(db, runId)) finishRun(db, runId, { status: "failed", error: message });
+    } catch {
+      // The database itself may be what failed; the run is then ended as interrupted by a later start.
+    }
+    ctx.out.error(`run ${runId} failed; continue with: plaudo-yt capture --resume ${runId}`);
+  }
+  return { result: null, runId, channelId, mode, error: message, exitCode: ExitCode.failedTasks };
+}
+
 export default defineCommand({
   name: "capture",
   summary: "Capture the channel's analytics from Studio into the database",
@@ -165,6 +388,10 @@ export default defineCommand({
     "them from a tab of the tool's own in the profile's Chrome (only with --mode browser, and always with --cdp); auto",
     "is http, and on sign-out opens the profile's Chrome to save the session again. PLAUDO_NO_ROTATE=1 turns off",
     "cookie rotation in http mode.",
+    "",
+    "Ctrl+C, a closed terminal or a kill (SIGTERM) stops the run as cancelled; --resume continues it. A run left",
+    "running by a process that ended without stopping it (a crash, a power cut) is marked failed by the next capture or",
+    "`serve`, and --resume continues it too. `plaudo-yt login` starts a full capture by itself after a sign-in.",
   ].join("\n"),
   options: {
     preset: { type: "string", value: "<name>", description: "channel, quick (default), standard or full" },
@@ -268,134 +495,23 @@ export default defineCommand({
     if (!termsAccepted(ctx.home)) throw new CliError(termsMessage(ctx.home));
     const mode = modeOption(ctx);
     const wanted = wrapDbErrors(() => storedChannel(db, ctx));
-    const prev = resume
-      ? findResumableRun(db, { ...(resumeId ? { runId: resumeId } : {}), ...(wanted ? { channelId: wanted.id } : {}) })
-      : null;
-    if (resume && !prev) throw new CliError("no unfinished run to resume");
-    const profile = ctx.profileSet ? ctx.profile : (wanted?.profile ?? ctx.profile);
-    const cdpUrl = (ctx.options.cdp as string | undefined) ?? null;
-    const connectOptions = {
-      home: ctx.home,
-      profile,
+    const delay = intOption(ctx, "delay", 0);
+    const outcome = await captureChannel(ctx, {
+      db,
+      request,
+      resume: resume ? (resumeId ? { runId: resumeId } : {}) : null,
+      channelId: wanted?.id ?? null,
+      profile: ctx.profileSet ? ctx.profile : (wanted?.profile ?? null),
       mode,
-      cdpUrl,
+      cdpUrl: (ctx.options.cdp as string | undefined) ?? null,
       chromePath: (ctx.options.chrome as string | undefined) ?? null,
-      env: ctx.env,
-      signInWaitMs: 10 * 60_000,
-      onNotice: (t: string) => {
-        if (ctx.options.quiet !== true) ctx.out.error(t);
-      },
-      ...(ctx.fetch ? { fetch: ctx.fetch } : {}),
-    };
-    ctx.out.debug(`mode ${resolveMode(connectOptions)}, profile ${profile}`);
-
-    let releaseProfile: (() => void) | null;
-    try {
-      releaseProfile = new ProfileLock(ctx.home).take(profile, "capture");
-    } catch (e) {
-      throw browserError(e) ?? e;
-    }
-    if (!releaseProfile) {
-      const held = readProfileLock(ctx.home, profile);
-      throw new CliError(
-        `profile ${profile} is in use by another ${held?.use === "login" ? "sign-in" : "capture"}${held ? ` (process ${held.pid})` : ""}; wait for it to finish`,
-        ExitCode.failedTasks,
-      );
-    }
-    let attached: StudioConnection;
-    try {
-      attached = await connectStudio(connectOptions);
-    } catch (e) {
-      releaseProfile();
-      if (e instanceof SignedOutError) throw new CliError(e.message, ExitCode.signedOut);
-      if (e instanceof SessionFileError) throw new CliError(e.message, ExitCode.signedOut);
-      throw browserError(e) ?? e;
-    }
-    const controller = new AbortController();
-    const onSigint = () => controller.abort();
-    process.once("SIGINT", onSigint);
-    let result: CaptureResult;
-    let identity: StudioIdentity;
-    try {
-      const state = await attached.identify(prev?.channelId ?? wanted?.id ?? null);
-      if (state.state !== "signed_in")
-        throw new CliError(
-          state.state === "signed_out"
-            ? "signed out: run `plaudo-yt login` and sign in again"
-            : "Studio did not show a channel; open the window with `plaudo-yt login` and check it",
-          ExitCode.signedOut,
-        );
-      identity = state.identity;
-      const expected = prev?.channelId ?? wanted?.id ?? null;
-      if (expected && expected !== identity.channelId)
-        throw new CliError(
-          `Studio shows another channel than ${prev ? `run ${prev.id}` : "--channel"} was planned for; switch channels in the window first`,
-          ExitCode.signedOut,
-        );
-      const transport = attached.transport(identity.channelId);
-      let rec: Awaited<ReturnType<NonNullable<typeof transport.prepare>>> | null = null;
-      try {
-        rec = transport.prepare ? await transport.prepare() : null;
-        if (rec?.channelId && rec.channelId !== identity.channelId)
-          throw new CliError("the recorded request acts for another channel", ExitCode.signedOut);
-      } catch (e) {
-        if (e instanceof SignedOutError) throw new CliError(`signed out: ${e.message}`, ExitCode.signedOut);
-        throw e;
-      }
-      const id = identity;
-      wrapDbErrors(() => ensureChannel(db, { id: id.channelId, title: id.channelTitle, profile }));
-      const avatar = await refreshChannelAvatar({
-        db,
-        transport,
-        channelId: id.channelId,
-        signal: controller.signal,
-        ...(ctx.fetch ? { fetch: ctx.fetch } : {}),
-      });
-      ctx.out.debug(`avatar: ${avatar.status}${avatar.status === "failed" ? ` (${avatar.reason})` : ""}`);
-      const delay = intOption(ctx, "delay", 0);
-      try {
-        result = await runCapture({
-          db,
-          transport,
-          channelId: identity.channelId,
-          toolVersion: toolVersion(),
-          trigger: "cli",
-          ...(prev ? { resumeRunId: prev.id } : { request: request as CaptureRequest }),
-          maxRequests: intOption(ctx, "max-requests") ?? DEFAULT_MAX_REQUESTS,
-          concurrency: intOption(ctx, "concurrency") ?? DEFAULT_CONCURRENCY,
-          ...(delay !== undefined ? { delayMs: delay, jitterMs: Math.round(delay / 2) } : {}),
-          signal: controller.signal,
-          studioVersion: rec?.clientVersion ?? identity.clientVersion,
-          uiLanguage: rec?.uiLanguage ?? identity.uiLanguage,
-          onEvent: progressPrinter(ctx),
-          thumbnails: ctx.fetch ? { fetch: ctx.fetch } : {},
-        });
-      } catch (e) {
-        if (e instanceof CaptureSetupError) throw new CliError(e.message);
-        throw e;
-      }
-    } catch (e) {
-      if (e instanceof SignedOutError) throw new CliError(`signed out: ${e.message}`, ExitCode.signedOut);
-      throw e;
-    } finally {
-      process.removeListener("SIGINT", onSigint);
-      await attached.release({ keepOpen: ctx.options["keep-open"] === true });
-      releaseProfile();
-    }
-
-    const t = result.tasks;
-    ctx.out.line(
-      `run ${result.runId} ${result.status}: ${result.requests} requests in ${(result.ms / 1000).toFixed(1)} s; tasks ok ${t.ok ?? 0}, empty ${t.empty ?? 0}, invalid ${t.invalid ?? 0}, failed ${t.failed ?? 0}, pending ${t.pending ?? 0}${result.truncated ? `; ${result.truncated} truncated tables` : ""}`,
-    );
-    if (result.stop) ctx.out.line(`stopped: ${result.stop.message}`);
-    if (result.thumbnails?.tried)
-      ctx.out.line(
-        `thumbnails: ${result.thumbnails.stored} stored${result.thumbnails.failed ? `, ${result.thumbnails.failed} not available (tried again in a day)` : ""}`,
-      );
-    if (result.status !== "done" && result.status !== "needs_login" && (t.pending ?? 0) + (t.failed ?? 0) > 0)
-      ctx.out.line(`continue with: plaudo-yt capture --resume ${result.runId}`);
-    ctx.out.json({ ...result, channelId: identity.channelId, mode: attached.mode ?? "browser" });
-    if (result.status === "needs_login") return ExitCode.signedOut;
-    return result.status === "done" ? ExitCode.ok : ExitCode.failedTasks;
+      maxRequests: intOption(ctx, "max-requests") ?? DEFAULT_MAX_REQUESTS,
+      concurrency: intOption(ctx, "concurrency") ?? DEFAULT_CONCURRENCY,
+      ...(delay !== undefined ? { delayMs: delay } : {}),
+      keepOpen: ctx.options["keep-open"] === true,
+    });
+    if (outcome.result) ctx.out.json({ ...outcome.result, channelId: outcome.channelId, mode: outcome.mode });
+    else ctx.out.json({ ok: false, error: outcome.error, runId: outcome.runId, code: outcome.exitCode });
+    return outcome.exitCode;
   },
 });

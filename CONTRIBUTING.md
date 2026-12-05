@@ -27,6 +27,8 @@ npm run screenshots           # docs/screenshots, from the demo server in headle
 npm run build:registry        # dashboard/registry.json and dashboard/registry/, the Vellum shadcn registry
 ```
 
+After both builds, `npm link` puts your build on the PATH as `plaudo-yt`.
+
 Read [dashboard/DESIGN.md](dashboard/DESIGN.md) before changing the dashboard, and [dashboard/styles/vellum/README.md](dashboard/styles/vellum/README.md) before changing the theme. A change to a token, a `components/ui` file or a `components/vellum` file needs `npm run build:registry`: `npm test` fails while the registry is out of date, and the theme contrast test fails when a colour pair drops below its minimum. `npm run screenshots -- --out <folder>` writes the pictures somewhere else, for a look without touching `docs/screenshots`. Add shadcn components with `npx shadcn@latest add <component>` inside `dashboard/`; they land in `components/ui/`, which Biome leaves unformatted. The server's Content-Security-Policy refuses `style=` attributes in the exported HTML and `<style>` elements added at runtime, so check a new component against the rules in DESIGN.md. Run `npm test` again after `npm run build:dashboard`: one test reads the exported pages and skips itself when they are not built. `npm run screenshots` needs Google Chrome and the dashboard build; it starts `serve --demo` on a free port with a temporary home, so the pictures show only the invented Hollowshaft Lab channel and never your own data, and it takes a few minutes. The shots are 1440 by 900 retina laptop viewports (taller for a few views, plus a dark one and a 390 by 844 phone one); it fails on any console error, CSP violation or failed API call, so run it after a visible change and commit the new pictures with it.
 
 `serve --demo` is the richer demo users see: its content is in `src/demo/` (invented names only, no real channel, creator, brand or person) and its generator in `src/demo/build.ts`; bump `DEMO_FORMAT` there when a change to the content or the fakes should rebuild existing demo databases. Use a temporary `--home` while developing, so the demo never lands in your real data folder. `npm run format` applies Biome's formatting. Sources run directly on Node (type stripping), so `node src/cli/index.ts <command>` works without a build. The code map, the interfaces and the dependency rules are in [docs/architecture.md](docs/architecture.md).
@@ -34,6 +36,10 @@ Read [dashboard/DESIGN.md](dashboard/DESIGN.md) before changing the dashboard, a
 ## Tests
 
 Tests use `node:test` and live under `test/`, one folder per module. They run on scrubbed recordings in `test/fixtures/` and on `FakeStudio` (`src/testing/fake-studio.ts`), which answers join and insight requests with generated data and Studio's own error behaviour. Add a test with every change in behaviour; a parser fix comes with the fixture that shows the problem.
+
+### Live check of auto-capture
+
+`npm run test:live` is the one test that contacts Studio, so it is not part of `npm test` or CI. It starts a real `plaudo-yt serve` on a temporary database, waits for the scheduler to start a capture by itself, and checks that the run finished over plain HTTP, never started Chrome and stayed within the video limit (`serve --max-videos`, 3 by default). Copy `.env.live.example` to `.env.live`, set the channel id, sign that channel in once with `plaudo-yt login`, and stop any running `plaudo-yt serve` first. It takes up to about 10 minutes, and skips with the reason when the file or the sign-in is missing.
 
 ## Fixtures: never commit unscrubbed Studio responses
 

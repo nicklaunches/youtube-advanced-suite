@@ -9,13 +9,15 @@ import { useCanAddChannel } from "@/hooks/use-capture-run";
 /** The first-run steps in a terminal, in the order they run. */
 export const SETUP_COMMANDS = [
   { label: "Read and accept the notice, and create the data folder", command: "plaudo-yt init" },
-  { label: "Sign in to YouTube Studio in the window it opens", command: "plaudo-yt login" },
-  { label: "Capture the channel", command: "plaudo-yt capture" },
+  {
+    label: "Sign in to YouTube Studio in the window it opens; a full capture of the channel follows",
+    command: "plaudo-yt login",
+  },
 ] as const;
 
 /**
  * What a database without a channel shows: one Add your channel button where the server allows it (the notice, the
- * sign-in and a first Quick capture, all from the page), the same steps as terminal commands, and the demo server for
+ * sign-in and a first Full capture, all from the page), the same steps as terminal commands, and the demo server for
  * a look around first. With `serve --no-capture-button` only the commands.
  */
 export function Welcome() {

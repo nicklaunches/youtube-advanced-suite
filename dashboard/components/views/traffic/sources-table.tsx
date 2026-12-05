@@ -76,6 +76,7 @@ export function SourcesTable({ meta, sources, withDetails, selected, onSelect, f
   ];
   return (
     <DataTable<TrafficRow>
+      urlKey="sources"
       caption="Traffic source types"
       filename={filename}
       rows={sources}

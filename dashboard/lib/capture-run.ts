@@ -125,6 +125,11 @@ export interface CaptureRuns {
   subscribe(listener: Listener): () => void;
   /** Starts the capture with a one-time nonce; does nothing while a run is starting or running. */
   start(target: CaptureTarget): Promise<void>;
+  /**
+   * Follows a run the page did not start (a `plaudo-yt capture` in a terminal, an automatic capture), as it follows its
+   * own: nothing happens while the page starts or follows a run, or when that run is the one that just ended here.
+   */
+  adopt(runId: number, channelId: string): void;
   /** Forgets a run that has ended (once its cause is fixed, such as the notice accepted), so the page offers it again. */
   clear(): void;
 }
@@ -179,6 +184,11 @@ export function createCaptureRuns(deps: RunDeps): CaptureRuns {
   return {
     get: store.get,
     subscribe: store.subscribe,
+    adopt(runId, channelId) {
+      const cur = store.get();
+      if (isRunBusy(cur) || cur.runId === runId) return;
+      follow(++generation, runId, { channelId });
+    },
     clear() {
       if (store.get().phase !== "ended") return;
       generation++;
@@ -309,8 +319,16 @@ export interface LoginStatusAnswer {
   addedChannelId?: string;
 }
 
-/** The `origin` of the Quick capture that follows a channel added from the page. */
+/** The `origin` of the capture that follows a channel added from the page. */
 export const ADD_CHANNEL_ORIGIN = "add-channel";
+
+/**
+ * The preset of a channel's first capture: the one that follows adding it, and the one that starts after a sign-in
+ * while the channel has no finished capture yet (as `plaudo-yt login` starts one).
+ */
+export const FIRST_CAPTURE_PRESET = "full";
+
+const FINISHED_RUN_STATES = new Set(["done", "partial"]);
 
 export interface LoginRun {
   phase: "idle" | "starting" | "active" | "ended";
@@ -408,7 +426,7 @@ export function createLoginRuns(deps: RunDeps, captures: Pick<CaptureRuns, "star
         if (s.state !== "done") return;
         deps.invalidate();
         const retry = prev.retry;
-        if (retry && s.sameChannel !== false && s.channelId === retry.channelId) void captures.start(retry);
+        if (retry && s.sameChannel !== false && s.channelId === retry.channelId) void restart(retry);
         if (s.newChannel && prev.captureAfter && s.channelId)
           void captures.start({
             channelId: s.channelId,
@@ -432,6 +450,32 @@ export function createLoginRuns(deps: RunDeps, captures: Pick<CaptureRuns, "star
           cancelling: false,
         });
       },
+    );
+  };
+
+  /**
+   * Starts the capture that needed the sign-in again; for a channel with no finished capture yet, a capture of the
+   * whole channel with FIRST_CAPTURE_PRESET instead. When the runs cannot be read, the capture asked for.
+   */
+  const restart = async (retry: CaptureTarget) => {
+    let first = false;
+    try {
+      const { runs } = await deps.getJson<{ runs: { status: string }[] }>(
+        `/api/runs?channel=${encodeURIComponent(retry.channelId)}&limit=500`,
+      );
+      first = !runs.some((r) => FINISHED_RUN_STATES.has(r.status));
+    } catch {
+      first = false;
+    }
+    await captures.start(
+      first
+        ? {
+            channelId: retry.channelId,
+            channelKey: retry.channelKey,
+            preset: FIRST_CAPTURE_PRESET,
+            ...(retry.origin ? { origin: retry.origin } : {}),
+          }
+        : retry,
     );
   };
 

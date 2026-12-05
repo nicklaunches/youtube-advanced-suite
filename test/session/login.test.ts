@@ -32,6 +32,7 @@ async function run(attach: (o: AttachOptions) => Promise<Attached>, ...argv: str
     stderr: { write: (s: string) => (stderr += s) },
     fetch: noFetch,
     attach,
+    sleep: async () => {},
   });
   return { code, stdout, stderr };
 }
@@ -46,7 +47,7 @@ describe("login through the shared sign-in procedure", () => {
   test("prints what it always printed, saves the session, records the channel, closes the window", async () => {
     assert.equal((await run(fakeAttach(signedIn).attach, "init", "--yes")).code, 0);
     const b = fakeAttach(signedIn);
-    const r = await run(b.attach, "login", "--profile", "work", "--alias", "demo");
+    const r = await run(b.attach, "login", "--profile", "work", "--alias", "demo", "--no-capture");
     assert.equal(r.code, ExitCode.ok, r.stderr);
     assert.match(r.stderr, /^Opening YouTube Studio\. Sign in in the Chrome window; this waits until Studio shows/);
     const file = sessionPaths(home, "work").file;
@@ -55,7 +56,7 @@ describe("login through the shared sign-in procedure", () => {
       [
         `signed in: Demo [${FAKE_CHANNEL_ID}]`,
         `session saved to ${file}; remove it with: plaudo-yt logout --profile work`,
-        "profile work; next: plaudo-yt capture --preset quick",
+        "profile work; next: plaudo-yt capture --preset full",
         "",
       ].join("\n"),
     );
@@ -97,6 +98,7 @@ describe("login through the shared sign-in procedure", () => {
       profile: "other",
       session: { saved: false, error: null },
       avatar: "failed",
+      capture: null,
     });
     assert.equal(b.calls[0]?.cdpUrl, "http://127.0.0.1:9");
     assert.deepEqual(b.releases, [{ keepOpen: true }]);
@@ -138,7 +140,7 @@ describe("login through the shared sign-in procedure", () => {
       return p;
     };
     const b = fakeAttach(page);
-    const r = await run(b.attach, "login", "--channel", "demo", "--json");
+    const r = await run(b.attach, "login", "--channel", "demo", "--json", "--no-capture");
     assert.equal(r.code, ExitCode.ok, r.stderr);
     const out = JSON.parse(r.stdout.slice(0, r.stdout.indexOf("\n}\n") + 2));
     assert.equal(out.channelId, FAKE_CHANNEL_ID);
@@ -194,6 +196,7 @@ describe("login in a terminal, for an account with several channels", () => {
       stdin,
       fetch: noFetch,
       attach,
+      sleep: async () => {},
     });
     return { code, stdout, stderr };
   }
@@ -212,7 +215,7 @@ describe("login in a terminal, for an account with several channels", () => {
       pages.push(p);
       return p;
     });
-    const r = await runWith(tty("x\n2\n"), b.attach, "login", "--profile", "multi");
+    const r = await runWith(tty("x\n2\n"), b.attach, "login", "--profile", "multi", "--no-capture");
     assert.equal(r.code, ExitCode.ok, r.stderr);
     assert.match(
       r.stderr,
@@ -230,7 +233,14 @@ describe("login in a terminal, for an account with several channels", () => {
   });
 
   test("Enter keeps the channel Studio shows; the end of the input stops the sign-in", async () => {
-    const keep = await runWith(tty("\n"), fakeAttach(accountPage).attach, "login", "--profile", "multi");
+    const keep = await runWith(
+      tty("\n"),
+      fakeAttach(accountPage).attach,
+      "login",
+      "--profile",
+      "multi",
+      "--no-capture",
+    );
     assert.equal(keep.code, ExitCode.ok, keep.stderr);
     assert.match(keep.stdout, new RegExp(`^signed in: Demo \\[${FAKE_CHANNEL_ID}\\]`));
 
@@ -248,10 +258,17 @@ describe("login in a terminal, for an account with several channels", () => {
       pages.push(p);
       return p;
     };
-    const piped = await runWith(new PassThrough(), fakeAttach(make).attach, "login", "--profile", "multi");
+    const piped = await runWith(
+      new PassThrough(),
+      fakeAttach(make).attach,
+      "login",
+      "--profile",
+      "multi",
+      "--no-capture",
+    );
     assert.equal(piped.code, ExitCode.ok, piped.stderr);
     assert.match(piped.stdout, new RegExp(`^signed in: Demo \\[${FAKE_CHANNEL_ID}\\]`));
-    const named = await runWith(tty(""), fakeAttach(make).attach, "login", "--channel", "demo");
+    const named = await runWith(tty(""), fakeAttach(make).attach, "login", "--channel", "demo", "--no-capture");
     assert.equal(named.code, ExitCode.ok, named.stderr);
     assert.deepEqual(
       pages.map((p) => p.gets.length),

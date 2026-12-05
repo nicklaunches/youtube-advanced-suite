@@ -1,6 +1,7 @@
 import { type Context, Hono } from "hono";
 import { DIMENSION_LABELS, METRIC_LABELS, TRAFFIC_SOURCES } from "../core/catalog/index.ts";
 import { addDays } from "../core/util/dates.ts";
+import { activeRunById, reapStaleRuns } from "../storage/active-run.ts";
 import { getAvatar } from "../storage/avatars.ts";
 import { type Check, getCheck, retentionGap, videoRetentionStates } from "../storage/checks.ts";
 import { channelComments, commentSpan } from "../storage/comments.ts";
@@ -41,8 +42,15 @@ import {
   videoSumDaily,
   viewerCards,
 } from "../storage/views.ts";
-import { CaptureError, type CaptureHook, type CaptureSetup, unavailableCapture } from "./capture-hook.ts";
+import {
+  CaptureError,
+  type CaptureHook,
+  type CaptureSetup,
+  type CaptureStatus,
+  unavailableCapture,
+} from "./capture-hook.ts";
 import { captureInfo } from "./capture-info.ts";
+import { noStars, REPO_SLUG, REPO_URL, type StarsSource } from "./github-stars.ts";
 import { type LoginAnswer, LoginError, type LoginHook, unavailableLogin } from "./login-hook.ts";
 import { guard, isSameOriginBrowserRequest, NonceStore } from "./security.ts";
 import {
@@ -83,7 +91,12 @@ export interface AppOptions {
   mcp?: { command: string; args: string[] } | null;
   /** Serving the generated demo database (`serve --demo`): reported by /api/health so the dashboard says so. */
   demo?: boolean;
+  /** The repository's public star count for the top bar (`githubStars()`); answers null when left out. */
+  githubStars?: StarsSource;
 }
+
+/** The note the dashboard shows beside a run this server did not start, by how the run was started. */
+const RUN_ORIGIN: Record<string, string> = { cli: "started from a terminal", schedule: "automatic capture" };
 
 /**
  * A video's check derived from a channel-wide one (the video list, every video's per-day numbers): asked when the
@@ -151,6 +164,7 @@ export function createApp(options: AppOptions): Hono {
   const login = options.login ?? unavailableLogin;
   const setup = options.setup ?? unavailableSetup;
   const settings = options.settings ?? unavailableSettings;
+  const stars = options.githubStars ?? noStars;
   const nonces = options.nonces ?? new NonceStore();
   const dashboardCapture = options.dashboardCapture ?? true;
   const serveStatic = createStaticHandler(options.staticDir);
@@ -229,6 +243,8 @@ export function createApp(options: AppOptions): Hono {
     }),
   );
 
+  app.get("/api/github", async (c) => c.json({ repo: REPO_SLUG, url: REPO_URL, stars: await stars() }));
+
   app.get("/api/channels", (c) => c.json({ channels: channelList(db) }));
 
   app.get("/api/channels/:id/avatar", (c) => {
@@ -243,9 +259,31 @@ export function createApp(options: AppOptions): Hono {
     return thumbnail ? imageResponse(c, thumbnail) : notFound(c, "thumbnail");
   });
 
+  /** Ends the runs whose process stopped without ending them; a read-only database is left as it is. */
+  const reapStale = () => {
+    try {
+      reapStaleRuns(db);
+    } catch {
+      // A read-only database: the stored states are shown as they are.
+    }
+  };
+
+  /**
+   * The live state of a run this server did not start (a `plaudo-yt capture` in a terminal, another server), from the
+   * database while its process runs; null once it ended or when its process is gone (it is then marked failed).
+   */
+  const liveFromDatabase = (runId: number): CaptureStatus | null => {
+    reapStale();
+    const run = activeRunById(db, runId);
+    if (!run) return null;
+    const message = RUN_ORIGIN[run.trigger];
+    return { runId, state: "running", progress: run.progress, ...(message ? { message } : {}) };
+  };
+
   app.get("/api/channels/:id/capture", async (c) => {
     const ch = channelOf(c);
     if (!ch) return notFound(c, "channel");
+    reapStale();
     let setup: CaptureSetup | null = null;
     try {
       setup = (await capture.describe?.(ch.id)) ?? null;
@@ -653,6 +691,7 @@ export function createApp(options: AppOptions): Hono {
   });
 
   app.get("/api/runs", (c) => {
+    reapStale();
     const q = c.req.query();
     const limit = v.int("limit", q.limit, 1, 500, 50);
     let channelId: string | undefined;
@@ -666,6 +705,7 @@ export function createApp(options: AppOptions): Hono {
 
   app.get("/api/runs/:id", (c) => {
     const id = v.int("run", c.req.param("id"), 1, 1e9, 0);
+    reapStale();
     const run = getRun(db, id);
     return run ? c.json(run) : notFound(c, "run");
   });
@@ -721,7 +761,7 @@ export function createApp(options: AppOptions): Hono {
 
   app.get("/api/captures/:runId", async (c) => {
     const runId = v.int("runId", c.req.param("runId"), 1, 1e9, 0);
-    const live = await capture.status(runId);
+    const live = (await capture.status(runId)) ?? liveFromDatabase(runId);
     const stored = getRun(db, runId);
     if (!live && !stored) return notFound(c, "run");
     return c.json({ runId, live, run: stored });

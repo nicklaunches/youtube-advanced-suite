@@ -45,6 +45,7 @@ async function cli(argv: string[], attach: ReturnType<typeof fakeAttach>["attach
     stderr: { write: (s: string) => (stderr += s) },
     fetch: leakyFetch,
     attach,
+    sleep: async () => {},
   });
   outputs.push(stdout, stderr);
   return { code, stdout, stderr };

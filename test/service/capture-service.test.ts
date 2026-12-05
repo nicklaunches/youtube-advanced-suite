@@ -130,6 +130,18 @@ describe("capture service", () => {
     assert.equal(service.activeRunId, null);
   });
 
+  test("maxVideos: a run that names no videos takes the newest n and backfills none", async () => {
+    const f = setup();
+    const service = createCaptureService({ ...f.options, maxVideos: 1 });
+    const { runId } = await service.startCapture({ channel: "demo", preset: "quick" });
+    await service.idle();
+    assert.equal(getRun(f.db, runId)?.status, "done");
+    const videos = f.db
+      .prepare("SELECT DISTINCT entity_id AS id FROM capture_tasks WHERE run_id = :run AND entity_type = 'VIDEO'")
+      .all<{ id: string }>({ run: runId });
+    assert.equal(videos.length, 1);
+  });
+
   test("one run at a time: a second start is refused as busy", async () => {
     const g = gate();
     const f = setup({
@@ -243,6 +255,50 @@ describe("capture service", () => {
     await closing;
     assert.equal((await service.status(runId))?.state, "cancelled");
     assert.equal(getRun(f.db, runId)?.status, "cancelled");
+  });
+  test("a run whose work throws past its own handlers is stored failed, and the next start works", async () => {
+    const f = setup();
+    let failures = 0;
+    const flaky = new Proxy(f.db, {
+      get(target, key) {
+        if (key === "prepare")
+          return (sql: string) => {
+            if (failures === 0 && sql.includes("UPDATE capture_runs SET status")) {
+              failures++;
+              throw new Error("database is locked");
+            }
+            return target.prepare(sql);
+          };
+        const v = Reflect.get(target, key);
+        return typeof v === "function" ? v.bind(target) : v;
+      },
+    });
+    const broken: StudioConnection = {
+      identify: async () => {
+        throw new TypeError("identify broke");
+      },
+      transport: () => f.transport,
+      release: async () => {},
+    };
+    const service = createCaptureService({ ...f.options, db: flaky, connect: async () => broken });
+    const { runId } = await service.startCapture({ channel: "demo" });
+    await service.idle();
+    assert.equal(failures, 1, "ending the run failed once");
+    assert.equal(service.activeRunId, null);
+    const s = await service.status(runId);
+    assert.equal(s?.state, "failed");
+    assert.equal(s?.message, "capture failed: database is locked");
+    assert.equal(getRun(f.db, runId)?.status, "failed");
+    assert.equal(getRun(f.db, runId)?.error, "capture failed: database is locked");
+
+    const next = createCaptureService(f.options);
+    const again = await service.startCapture({ channel: "demo" }).catch((e) => e);
+    assert.ok(!(again instanceof Error), String(again));
+    await service.idle();
+    assert.equal((await service.status(again.runId))?.state, "failed", "the broken connection again, but it started");
+    const ok = await next.startCapture({ channel: "demo" });
+    await next.idle();
+    assert.equal((await next.status(ok.runId))?.state, "done");
   });
 });
 

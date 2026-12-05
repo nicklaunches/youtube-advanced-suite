@@ -90,6 +90,13 @@ export interface Health {
   demo?: boolean;
 }
 
+/** The tool's public repository and its star count, which the server asks GitHub for; null when unknown. */
+export interface GithubRepo {
+  repo: string;
+  url: string;
+  stars: number | null;
+}
+
 /** Hours between automatic captures (0 is off), and whether this server was started with `--no-auto-capture`. */
 export interface AutoCaptureSetting {
   everyHours: number;
@@ -350,6 +357,14 @@ export interface CaptureInfo {
   login?: boolean;
   /** The channel's automatic captures; null without a scheduler (absent on older servers). */
   auto?: AutoCaptureState | null;
+  /** The channel's run in progress, also one another process runs (a terminal capture); null when none runs. */
+  activeRun?: {
+    runId: number;
+    trigger: string;
+    preset: string;
+    startedAt: string;
+    progress: { done: number; total: number };
+  } | null;
 }
 
 export interface VideoListRow extends Video {

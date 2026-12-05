@@ -77,7 +77,7 @@ export function CommandDialog({
 
 /**
  * Adding a channel, opened from the channel switcher: the Add a channel button where the server offers it (the notice
- * if needed, the sign-in on a new profile, then a Quick capture), and the terminal commands below it.
+ * if needed, the sign-in on a new profile, then a Full capture), and the terminal commands below it.
  */
 export function AddChannelDialog({
   open,
@@ -97,7 +97,7 @@ export function AddChannelDialog({
       title="Add a channel"
       description={
         can
-          ? "Each channel gets a Chrome profile of its own. Sign in to the channel in the window the button opens; it shows up here once you are signed in, and a Quick capture starts."
+          ? "Each channel gets a Chrome profile of its own. Sign in to the channel in the window the button opens; it shows up here once you are signed in, and a Full capture starts."
           : "Each channel works best with a profile of its own. Sign in to the other channel in the window this opens; it shows up here once you are signed in."
       }
       lead={can ? <AddChannelFlow label="Add a channel" /> : null}

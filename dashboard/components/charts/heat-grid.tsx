@@ -5,6 +5,7 @@ import { ControlField } from "@/components/controls/control-field";
 import { CsvButton } from "@/components/data/csv-button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { IconTile } from "@/components/vellum/icon-tile";
+import { useUrlChoice } from "@/hooks/use-url-state";
 import type { AudienceActivity, AudienceCell } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -82,6 +83,8 @@ function Cell({ level, best, title }: { level: number | null; best?: boolean; ti
   );
 }
 
+const ZONES = ["studio", "browser"] as const;
+
 type GridRow = { day: string; levels: (number | null)[] };
 
 /**
@@ -91,7 +94,8 @@ type GridRow = { day: string; levels: (number | null)[] };
 export function HeatGrid({ activity, filePrefix }: { activity: AudienceActivity; filePrefix: string }) {
   const [browserOffset, setBrowserOffset] = useState<number | null>(null);
   useEffect(() => setBrowserOffset(-new Date().getTimezoneOffset()), []);
-  const [zone, setZone] = useState<"studio" | "browser">("studio");
+  const [zoneParam, setZone] = useUrlChoice("zone", ZONES);
+  const zone = zoneParam ?? "studio";
   const zoneLabel = useId();
   const stated = activity.utcOffsetMinutes;
   const canRotate = stated !== null && browserOffset !== null && browserOffset !== stated;

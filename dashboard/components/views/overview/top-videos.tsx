@@ -15,6 +15,7 @@ export function TopVideos({ data, fileKey }: { data: Overview; fileKey: string }
   return (
     <SectionCard title="Top videos in this period">
       <DataTable<TopVideo>
+        urlKey="top"
         caption="Videos ranked by views in the period"
         filename={`${fileKey}-top-videos-${data.range?.from ?? ""}-${data.range?.to ?? ""}`}
         rows={data.topVideos}

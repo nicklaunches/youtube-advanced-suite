@@ -1,8 +1,26 @@
 {
   "name": "plaudo-yt",
   "version": "0.1.0",
-  "description": "Open-source analytics for your own YouTube channel, read from your own YouTube Studio session and kept on your own machine.",
+  "description": "Your YouTube analytics: local, fast, and readable by your AI agents.",
   "license": "MIT",
+  "author": "nicklaunches (https://nicklaunches.com)",
+  "homepage": "https://github.com/nicklaunches/youtube-advanced-suite#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicklaunches/youtube-advanced-suite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nicklaunches/youtube-advanced-suite/issues"
+  },
+  "keywords": [
+    "youtube",
+    "youtube-studio",
+    "analytics",
+    "dashboard",
+    "cli",
+    "mcp",
+    "local-first"
+  ],
   "type": "module",
   "bin": {
     "plaudo-yt": "dist/cli/index.js"
@@ -40,6 +58,7 @@
     "typecheck:dashboard": "npm --prefix dashboard run typecheck",
     "format": "biome check --write .",
     "test": "node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "test:live": "node --env-file-if-exists=.env.live --test --test-reporter=spec test/live/auto-capture.live.ts",
     "gen:catalog": "node scripts/gen-catalog.ts",
     "scrub": "node scripts/scrub-fixture.ts",
     "seed:demo": "node scripts/seed-demo-db.ts",

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { ChipPicker } from "@/components/controls/chip-picker";
 import { DataTable, type DataTableSort } from "@/components/data/data-table";
 import { KindBadge } from "@/components/data/kind-badge";
@@ -11,8 +10,10 @@ import { ViewError } from "@/components/states/view-error";
 import { ViewSkeleton } from "@/components/states/view-skeleton";
 import { useApi } from "@/hooks/use-api";
 import { useVideoHref } from "@/hooks/use-params";
+import { useUrlSort } from "@/hooks/use-url-state";
 import { type Channel, enc, type RetentionList, type RetentionListRow } from "@/lib/api";
 import { anyKnownKind, duration, formatNumber, knownKind } from "@/lib/format";
+import { tableParam } from "@/lib/url-state";
 import { MissingCurves } from "./missing-curves";
 
 /** Every sort of the sortable columns, so the select and the column headers always agree. */
@@ -28,6 +29,9 @@ const SORTS: { value: string; label: string; short: string; sort: DataTableSort 
 /** The sorts shown as chips; the other two are in More. */
 const PINNED_SORTS = ["newest", "oldest", "longest", "title"];
 
+const DEFAULT_SORT: DataTableSort = { key: "published", dir: "desc" };
+const SORT_KEYS = ["published", "title", "length"];
+
 const sortValue = (s: DataTableSort) =>
   SORTS.find((o) => o.sort.key === s.key && o.sort.dir === s.dir)?.value ?? "newest";
 
@@ -37,7 +41,8 @@ const sortValue = (s: DataTableSort) =>
  */
 export function VideoList({ channel }: { channel: Channel }) {
   const videoHref = useVideoHref();
-  const [sort, setSort] = useState<DataTableSort>({ key: "published", dir: "desc" });
+  const [urlSort, setSort] = useUrlSort(tableParam("list", "sort"), SORT_KEYS, DEFAULT_SORT);
+  const sort = urlSort ?? DEFAULT_SORT;
   const { data, error, loading } = useApi<RetentionList>(`/api/channels/${enc(channel.id)}/retention`);
   if (error) return <ViewError title="Retention" error={error} />;
   if (loading || !data) return <ViewSkeleton variant="table" />;
@@ -70,6 +75,7 @@ export function VideoList({ channel }: { channel: Channel }) {
         }
       >
         <DataTable<RetentionListRow>
+          urlKey="list"
           caption="Videos of the channel with a retention curve"
           filename="videos"
           rows={rows}

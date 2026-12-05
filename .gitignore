@@ -5,6 +5,8 @@ dist/
 *.sqlite-*
 *.sqlite.bak-*
 .env
+.env.*
+!.env.live.example
 .DS_Store
 chrome-profile/
 dashboard/out/

@@ -10,8 +10,10 @@ import {
   LoginStoreError,
   runLogin,
 } from "../../service/login-service.ts";
+import type { Db } from "../../storage/db.ts";
 import { getChannel } from "../../storage/queries.ts";
-import { CliError, ExitCode, wrapDbErrors } from "../context.ts";
+import { getRun } from "../../storage/views.ts";
+import { CliError, type CommandContext, ExitCode, wrapDbErrors } from "../context.ts";
 import { defineCommand } from "../registry.ts";
 
 export function browserError(e: unknown): CliError | null {
@@ -95,11 +97,59 @@ function terminalChooser(
   };
 }
 
+/** What `login --json` reports about the capture after the sign-in. */
+interface LoginCapture {
+  runId: number | null;
+  status: string;
+  requests: number;
+  error?: string;
+}
+
+/**
+ * The full capture that follows a sign-in, in this process and over the session just saved. Whatever happens to it is
+ * printed and returned, never thrown, so the sign-in's own result stands.
+ */
+async function captureAfterLogin(
+  ctx: CommandContext,
+  db: Db,
+  profile: string,
+  id: { channelId: string; channelTitle: string | null },
+): Promise<LoginCapture> {
+  const { captureChannel, presetRequest } = await import("./capture.ts");
+  ctx.out.error(`Starting a full capture of ${id.channelTitle ?? id.channelId}. Ctrl+C stops it; the sign-in is kept.`);
+  try {
+    const o = await captureChannel(ctx, {
+      db,
+      request: presetRequest("full"),
+      channelId: id.channelId,
+      profile,
+      mode: null,
+    });
+    if (o.result) return { runId: o.result.runId, status: o.result.status, requests: o.result.requests };
+    let stored: { status: string; requests: number } | null = null;
+    try {
+      stored = o.runId !== null ? getRun(db, o.runId) : null;
+    } catch {
+      stored = null;
+    }
+    return {
+      runId: o.runId,
+      status: stored?.status ?? "failed",
+      requests: stored?.requests ?? 0,
+      ...(o.error ? { error: o.error } : {}),
+    };
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    ctx.out.error(`capture failed: ${message}`);
+    return { runId: null, status: "not_started", requests: 0, error: message };
+  }
+}
+
 export default defineCommand({
   name: "login",
   summary: "Open the profile's Chrome window on Studio and wait until you have signed in",
   usage:
-    "login [--profile <name>] [--alias <name>] [--channel <alias|id>] [--timeout <minutes>] [--keep-open] [--no-session] [--cdp <url>]",
+    "login [--profile <name>] [--alias <name>] [--channel <alias|id>] [--timeout <minutes>] [--keep-open] [--no-session] [--no-capture] [--cdp <url>]",
   description: [
     "Sign in by hand in the window that opens; the tool types nothing. It waits until Studio shows a channel, then records",
     "it with its picture (downloaded once, kept in the database for the dashboard), and saves the session (the Google",
@@ -114,6 +164,11 @@ export default defineCommand({
     "Without --channel, in a terminal, when the Google account manages several channels, the tool lists them (read with",
     "the request Studio's own channel switcher sends) and asks which one to sign in; Enter keeps the one Studio shows.",
     "When the input is not a terminal it keeps the one Studio shows.",
+    "",
+    "Once the session is saved for the channel, a full capture of it starts in the same process, as",
+    "`plaudo-yt capture --preset full` would run it, with its progress and summary below. Ctrl+C stops the capture and",
+    "keeps the sign-in; `plaudo-yt capture --resume` continues it. A capture that fails or stops early is reported but",
+    "never fails the sign-in. --no-capture skips it, and none starts when the session was not saved.",
   ].join("\n"),
   options: {
     timeout: { type: "string", value: "<minutes>", description: "How long to wait for the sign-in (default 10)" },
@@ -122,6 +177,7 @@ export default defineCommand({
       type: "boolean",
       description: "Do not save the session file (captures then need --mode browser explicitly)",
     },
+    "no-capture": { type: "boolean", description: "Do not start the full capture after the sign-in" },
     channel: {
       type: "string",
       value: "<alias|id>",
@@ -220,7 +276,9 @@ export default defineCommand({
       ctx.out.error(
         "Studio shows another channel than --channel; switch channels in the Chrome window, then sign in again",
       );
-    ctx.out.line(`profile ${profile}; next: plaudo-yt capture --preset quick`);
+    const willCapture = sessionFile !== null && sameChannel && ctx.options["no-capture"] !== true;
+    ctx.out.line(willCapture ? `profile ${profile}` : `profile ${profile}; next: plaudo-yt capture --preset full`);
+    const capture = willCapture ? await captureAfterLogin(ctx, db, profile, id) : null;
     ctx.out.json({
       ok: sameChannel,
       signedIn: true,
@@ -230,6 +288,7 @@ export default defineCommand({
       ...(wanted ? { requestedChannel: wanted.id, sameChannel } : {}),
       session: sessionFile ? { saved: true, file: sessionFile } : { saved: false, error: sessionError },
       avatar: avatar?.status ?? null,
+      capture,
     });
     return sameChannel ? ExitCode.ok : ExitCode.signedOut;
   },

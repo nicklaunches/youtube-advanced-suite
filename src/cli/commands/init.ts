@@ -5,6 +5,7 @@ import { readConfig } from "../../core/browser/profile.ts";
 import { recordTermsAcceptance, termsNotice, termsState } from "../../core/browser/terms.ts";
 import { ensureToken } from "../../server/token.ts";
 import { CliError, ExitCode, wrapDbErrors } from "../context.ts";
+import { formatNotice, MAKER } from "../notice-format.ts";
 import { defineCommand } from "../registry.ts";
 import { toolVersion } from "../version.ts";
 
@@ -49,12 +50,22 @@ export default defineCommand({
     if (!already) {
       if (termsState(ctx.home) === "changed")
         ctx.out.error("The notice changed since you accepted it. Read the new text and accept it again.\n");
-      ctx.out.error(notice.text.trimEnd());
+      const tty = process.stderr.isTTY === true && process.stdin.isTTY === true;
+      ctx.out.error(
+        tty
+          ? formatNotice(notice.text, {
+              width: process.stderr.columns ?? 80,
+              color: !ctx.env.NO_COLOR,
+              version: toolVersion(),
+            })
+          : notice.text.trimEnd(),
+      );
       ctx.out.error("");
       if (ctx.options.yes !== true) {
         if (!process.stdin.isTTY)
           throw new CliError("not a terminal: read TERMS-NOTICE.md and run `plaudo-yt init --yes` to accept it");
-        if (!(await askYes('Type "yes" to accept: '))) throw new CliError("notice not accepted; nothing was set up");
+        if (!(await askYes(`${tty ? "  " : ""}Type "yes" to accept: `)))
+          throw new CliError("notice not accepted; nothing was set up");
       }
     }
     const acceptedAt = already ? (config.termsAcceptedAt as string) : new Date().toISOString();
@@ -74,6 +85,8 @@ export default defineCommand({
     ctx.out.line(`notice       accepted ${acceptedAt}`);
     ctx.out.line("");
     ctx.out.line("Next: plaudo-yt login");
+    ctx.out.line("");
+    ctx.out.line(`Made by ${MAKER.handle} · ${MAKER.site}`);
     ctx.out.json({
       ok: true,
       home: ctx.home,

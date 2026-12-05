@@ -15,7 +15,7 @@ Details: [docs/server-security.md](docs/server-security.md).
 
 ## What leaves the machine
 
-Studio requests with the saved session, cookie refreshes to Google's sign-in service, the channel picture and video thumbnails (downloaded without cookies), and during a sign-in whatever the Chrome window loads, the account's channel list included. Nothing goes to the project. An AI client connected to `plaudo-yt mcp` sends the tools' answers to its model provider.
+Studio requests with the saved session, cookie refreshes to Google's sign-in service, the channel picture and video thumbnails (downloaded without cookies), one unauthenticated request to `api.github.com` from `serve` for the repository's public star count (kept for 6 hours), and during a sign-in whatever the Chrome window loads, the account's channel list included. Nothing goes to the project. An AI client connected to `plaudo-yt mcp` sends the tools' answers to its model provider.
 
 ## In scope
 

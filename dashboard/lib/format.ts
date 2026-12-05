@@ -94,6 +94,14 @@ export function formatNumber(value: number | null | undefined, digits = 0): stri
   return digits === 0 ? int.format(value) : digits === 1 ? one.format(value) : two.format(value);
 }
 
+/** A count in at most four characters, as GitHub shows stars: "999", "1.2k", "12.3k", "1.5m". */
+export function formatCompactCount(value: number): string {
+  if (value < 1000) return String(Math.max(0, Math.round(value)));
+  const k = Math.round(value / 100) / 10;
+  if (k < 1000) return `${k}k`;
+  return `${Math.round(value / 100_000) / 10}m`;
+}
+
 /**
  * Relative change as text with a sign and an arrow, so it never relies on colour. A rise above 1,000% reads as a
  * multiple of the previous value ("▲ 17.9×"), so huge changes stay short.

@@ -48,6 +48,7 @@ function CardGrid({ tab, cards, filePrefix }: { tab: string; cards: Map<string, 
             lists={lists}
             variantLabel={variantLabel}
             segments={k === "audience_segments"}
+            urlKey={k.replace(/[^\w-]+/g, "-")}
             filename={(l) =>
               `${filePrefix}-${l.tab}-${k}${lists.length > 1 ? `-${variantLabel(l)}` : ""}`.toLowerCase()
             }

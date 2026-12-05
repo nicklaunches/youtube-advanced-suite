@@ -84,6 +84,7 @@ describe("nothing of the account switcher's answer leaves the parser", () => {
         stdin,
         fetch: noFetch,
         attach: fakeAttach(page).attach,
+        sleep: async () => {},
       });
       outputs.push(stdout, stderr);
       return code;

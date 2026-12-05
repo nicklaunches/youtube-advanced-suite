@@ -39,6 +39,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               className="flex w-full min-w-0 flex-1 flex-col gap-6 px-3 pt-3 pb-8 sm:px-4 md:px-6"
             >
               {children}
+              <footer className="mt-auto pt-2 text-center text-xs text-muted-foreground">
+                Made with{" "}
+                <span role="img" aria-label="love">
+                  ❤️
+                </span>{" "}
+                by{" "}
+                <a
+                  href="https://x.com/nicklaunches"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-foreground underline-offset-4 hover:underline"
+                >
+                  @nicklaunches
+                </a>
+              </footer>
             </main>
           </AppShell>
         </TooltipProvider>

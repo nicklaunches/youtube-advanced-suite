@@ -71,6 +71,7 @@ export function TotalsTable({
     });
   return (
     <DataTable<Row>
+      urlKey="totals"
       caption="Totals per metric and period"
       filename={filename}
       rows={keys.map((key) => ({ key }))}

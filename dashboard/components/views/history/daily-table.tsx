@@ -38,6 +38,7 @@ export function DailyTable({
   return (
     <SectionCard title={title}>
       <DataTable<DayRow>
+        urlKey="daily"
         caption={`${metricLabel(meta, metric)} per day for the plotted videos`}
         filename={`${fileKey}-${metric.toLowerCase()}-daily`}
         rows={rows}

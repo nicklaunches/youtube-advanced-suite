@@ -10,6 +10,7 @@ import {
   createCaptureRuns,
   createLoginRuns,
   defaultPick,
+  FIRST_CAPTURE_PRESET,
   IDLE_LOGIN,
   IDLE_RUN,
   isChoosing,
@@ -248,6 +249,61 @@ describe("the shared capture run", () => {
   });
 });
 
+describe("following a run the page did not start", () => {
+  const INTERRUPTED =
+    "interrupted: the process that ran this capture stopped before it finished. Continue with: plaudo-yt capture --resume 7";
+
+  test("adopt follows a terminal capture with its progress and ends with the stored error", async () => {
+    const f = fakeDeps({
+      "/api/captures/7": [
+        () => ({
+          runId: 7,
+          live: { state: "running", progress: { done: 40, total: 141 }, message: "started from a terminal" },
+          run: { status: "running", error: null, channelId: CHANNEL.channelId },
+        }),
+        () => ({ runId: 7, live: null, run: { status: "failed", error: INTERRUPTED, channelId: CHANNEL.channelId } }),
+      ],
+    });
+    const runs = createCaptureRuns(f.deps);
+    runs.adopt(7, CHANNEL.channelId);
+    assert.equal(isRunBusy(runs.get()), true);
+    assert.equal(runs.get().target, null, "a run it only follows");
+    await flush();
+    assert.equal(progressText(runs.get(), text), "Run 7 is running: 40 of 141 tasks, started from a terminal.");
+    assert.equal(runs.get().channelId, CHANNEL.channelId);
+    await f.tick();
+    const end = runs.get();
+    assert.equal(end.phase, "ended");
+    assert.equal(end.state, "failed");
+    assert.equal(progressText(end, text), `Run 7 ended: failed. ${INTERRUPTED}`);
+    assert.equal(f.invalidated(), 1);
+    runs.adopt(7, CHANNEL.channelId);
+    assert.equal(runs.get().phase, "ended", "the run that just ended here is not followed again");
+    assert.equal(f.calls.filter((c) => c.path === "/api/captures/7").length, 2);
+  });
+
+  test("adopt does nothing while the page starts or follows its own run", async () => {
+    const f = fakeDeps({
+      "/api/capture/nonce": nonce,
+      "/api/captures": () => ({ runId: 5 }),
+      "/api/captures/5": status({ state: "running", progress: { done: 1, total: 9 } }),
+    });
+    const runs = createCaptureRuns(f.deps);
+    const starting = runs.start(CHANNEL);
+    runs.adopt(8, CHANNEL.channelId);
+    await starting;
+    await flush();
+    assert.equal(runs.get().runId, 5);
+    runs.adopt(8, CHANNEL.channelId);
+    assert.equal(runs.get().runId, 5);
+    assert.equal(runs.get().target, CHANNEL);
+    assert.equal(
+      f.calls.some((c) => c.path === "/api/captures/8"),
+      false,
+    );
+  });
+});
+
 describe("the shared sign-in", () => {
   const loginStatus =
     (state: string, extra: Record<string, unknown> = {}) =>
@@ -288,6 +344,36 @@ describe("the shared sign-in", () => {
     assert.deepEqual(started, [CHANNEL]);
     assert.equal(f.invalidated(), 1);
     assert.equal(logins.get().retry, null, "the retry is used up");
+  });
+
+  test("after a sign-in, a channel with no finished capture gets a Full capture; one with captures the one asked for", async () => {
+    const videos: CaptureTarget = { ...CHANNEL, videoIds: ["FakeVid0001"], origin: "retention" };
+    const full: CaptureTarget = {
+      channelId: CHANNEL.channelId,
+      channelKey: "demo",
+      preset: "full",
+      origin: "retention",
+    };
+    const cases: [{ status: string }[], CaptureTarget, CaptureTarget][] = [
+      [[{ status: "failed" }, { status: "needs_login" }], videos, full],
+      [[], videos, full],
+      [[{ status: "needs_login" }, { status: "partial" }], videos, videos],
+      [[{ status: "done" }], CHANNEL, CHANNEL],
+    ];
+    for (const [runs, retry, expected] of cases) {
+      const f = fakeDeps({
+        "/api/capture/nonce": nonce,
+        "/api/logins": () => ({ loginId: "abcdef0123456789" }),
+        "/api/logins/abcdef0123456789": loginStatus("done", { sameChannel: true }),
+        [`/api/runs?channel=${CHANNEL.channelId}&limit=500`]: () => ({ runs }),
+      });
+      const started: CaptureTarget[] = [];
+      const logins = createLoginRuns(f.deps, { start: async (t) => void started.push(t) });
+      await logins.start(CHANNEL.channelId, retry);
+      await flush();
+      assert.deepEqual(started, [expected], JSON.stringify(runs));
+    }
+    assert.equal(FIRST_CAPTURE_PRESET, "full");
   });
 
   test("done on another channel, timed out or cancelled: no capture starts", async () => {

@@ -12,6 +12,7 @@ export function CapturesTable({ history, videoId }: { history: VideoPage["totals
   return (
     <SectionCard title="Captures of this video">
       <DataTable
+        urlKey="captures"
         caption="Totals snapshots of this video"
         filename={`${videoId}-captures`}
         rows={[...history].reverse()}

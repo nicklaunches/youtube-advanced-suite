@@ -3,6 +3,7 @@ import { chmodSync, existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { DEFAULT_MAX_REQUESTS } from "../../core/capture/engine.ts";
 import { mcpLaunch } from "../../mcp/launch.ts";
+import { githubStars } from "../../server/github-stars.ts";
 import { DEFAULT_PORT, startServer } from "../../server/server.ts";
 import { defaultDashboardDir } from "../../server/static.ts";
 import { ensureToken, generateToken } from "../../server/token.ts";
@@ -12,6 +13,7 @@ import { ProfileLock } from "../../service/profile-lock.ts";
 import { createScheduler } from "../../service/scheduler.ts";
 import { createSettingsService } from "../../service/settings-service.ts";
 import { createSetupService } from "../../service/setup-service.ts";
+import { reapStaleRuns } from "../../storage/active-run.ts";
 import { openDatabase } from "../../storage/migrate.ts";
 import { CliError, type CommandContext, ExitCode } from "../context.ts";
 import { defineCommand } from "../registry.ts";
@@ -47,7 +49,7 @@ const DEMO_REASONS = {
 } as const;
 
 /** Options that make no sense with --demo: it has its own database and never captures. */
-const NOT_WITH_DEMO = ["cdp", "mode", "chrome", "max-requests"] as const;
+const NOT_WITH_DEMO = ["cdp", "mode", "chrome", "max-requests", "max-videos"] as const;
 
 async function waitForStop(): Promise<void> {
   await new Promise<void>((done) => {
@@ -89,6 +91,7 @@ async function serveDemo(ctx: CommandContext, port: number, staticDir: string | 
       version: toolVersion(),
       dashboardCapture: false,
       demo: true,
+      githubStars: githubStars(),
       mcp: mcpLaunch({
         entry: process.argv[1],
         execPath: process.execPath,
@@ -134,7 +137,7 @@ export default defineCommand({
     "tool's own tab, and saves the session. Never while a capture runs on the same profile.",
     "",
     "With no channel yet, the dashboard shows the notice to accept and an Add your channel button, which signs a new",
-    "channel in the same way (on profile main, or channel-<n> for a further channel) and starts a Quick capture.",
+    "channel in the same way (on profile main, or channel-<n> for a further channel) and starts a Full capture.",
     "--no-capture-button turns off all of these buttons; the dashboard then shows the commands.",
     "",
     "Auto-capture: while the server runs, it starts a Quick capture of each signed-in channel when its last finished",
@@ -186,6 +189,12 @@ export default defineCommand({
       value: "<n>",
       description: `Hard cap on requests per capture (default ${DEFAULT_MAX_REQUESTS})`,
     },
+    "max-videos": {
+      type: "string",
+      value: "<n>",
+      description:
+        "Capture only the newest n videos per run, with no backfill of older ones (default: the preset decides)",
+    },
   },
   async run(ctx) {
     const demo = ctx.options.demo === true;
@@ -208,10 +217,18 @@ export default defineCommand({
     const maxRequests = maxOpt === undefined ? DEFAULT_MAX_REQUESTS : Number(maxOpt);
     if (!Number.isInteger(maxRequests) || maxRequests < 1)
       throw new CliError("--max-requests takes a whole number of at least 1");
+    const videosOpt = ctx.options["max-videos"] as string | undefined;
+    const maxVideos = videosOpt === undefined ? undefined : Number(videosOpt);
+    if (maxVideos !== undefined && (!Number.isInteger(maxVideos) || maxVideos < 1))
+      throw new CliError("--max-videos takes a whole number of at least 1");
     const mode = modeOption(ctx);
     mkdirSync(ctx.home, { recursive: true, mode: 0o700 });
     if (process.platform !== "win32") chmodSync(ctx.home, 0o700);
     const db = ctx.openDb();
+    for (const id of reapStaleRuns(db))
+      ctx.out.error(
+        `run ${id} was left running by a process that stopped; marked failed. Continue with: plaudo-yt capture --resume ${id}`,
+      );
     const token = ensureToken(ctx.home);
     const lock = new ProfileLock(ctx.home);
     const capture = createCaptureService({
@@ -226,6 +243,7 @@ export default defineCommand({
       chromePath: (ctx.options.chrome as string | undefined) ?? null,
       env: ctx.env,
       maxRequests,
+      ...(maxVideos === undefined ? {} : { maxVideos }),
       onEvent: (runId, e) => {
         if (e.type === "run") ctx.out.error(`capture run ${runId} started (preset ${e.scope.preset})`);
         else if (e.type === "stop") ctx.out.error(`capture run ${runId} stopping: ${e.message}`);
@@ -267,6 +285,7 @@ export default defineCommand({
       setup,
       settings,
       dashboardCapture: ctx.options["no-capture-button"] !== true,
+      githubStars: githubStars(),
       mcp: mcpLaunch({ entry: process.argv[1], execPath: process.execPath, env: ctx.env, ...launchFolders(ctx) }),
     }).catch((e: NodeJS.ErrnoException) => {
       throw new CliError(`cannot listen on 127.0.0.1:${port}: ${e.code ?? e.message}`, ExitCode.failedTasks);

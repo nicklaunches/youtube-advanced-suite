@@ -20,6 +20,7 @@ export function ViewerCardsTable({ data, fileKey }: { data: Overview; fileKey: s
       description="Unique, new and returning viewers are not in the numbers above: Studio's analytics query does not return them for a chosen range. Where a video's insight card plots one, this is the newest point on that card, for the card's own period, as captured. The values are per video and are not added up."
     >
       <DataTable<ChannelViewerCard>
+        urlKey="cards"
         caption="Newest point of each viewer card, per video"
         filename={`${fileKey}-viewer-cards`}
         rows={data.viewerCards}

@@ -15,6 +15,7 @@ export function PeriodTotals({ data, fileKey }: { data: History; fileKey: string
   return (
     <SectionCard title="Totals over the period">
       <DataTable
+        urlKey="totals"
         caption="Sum over the period per video"
         filename={`${fileKey}-${metric.toLowerCase()}-totals`}
         rows={data.videos}

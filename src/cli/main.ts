@@ -28,6 +28,8 @@ export interface RunOptions {
   fetch?: typeof fetch;
   /** Opens the Studio tab for `login` (tests). */
   attach?: (options: AttachOptions) => Promise<Attached>;
+  /** The wait captures pace their requests and retries with (tests). */
+  sleep?: (ms: number) => Promise<void>;
 }
 
 /** Runs the CLI with the given arguments (without `node` and the script path) and returns the exit code. */
@@ -100,6 +102,7 @@ export async function runCli(argv: string[], options: RunOptions = {}): Promise<
     dbSet: v.db !== undefined,
     ...(options.fetch ? { fetch: options.fetch } : {}),
     ...(options.attach ? { attach: options.attach } : {}),
+    ...(options.sleep ? { sleep: options.sleep } : {}),
     openDb: (o) =>
       wrapDbErrors(() => {
         const db = openDatabase(global.dbPath, o);

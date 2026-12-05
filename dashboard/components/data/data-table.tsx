@@ -8,14 +8,16 @@ import {
   ChevronUpIcon,
   SearchIcon,
 } from "lucide-react";
-import { type MouseEvent, type ReactNode, useId, useMemo, useState } from "react";
+import { type MouseEvent, type ReactNode, useId, useMemo } from "react";
 import { EmptyState } from "@/components/states/empty-state";
 import { TruncatedBanner } from "@/components/states/truncated-banner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useTableState } from "@/hooks/use-url-state";
 import type { CsvCell } from "@/lib/csv";
+import { nextSort } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 import { CsvButton } from "./csv-button";
 
@@ -40,6 +42,11 @@ export interface DataTableSort {
 
 export interface DataTableProps<R> {
   caption: string;
+  /**
+   * The table's name in the URL: its sort, filter text and "Show all" go in `?<urlKey>.sort=`, `.q=` and `.all=1`. Each
+   * table on a page needs its own. Without one they are kept in the component only.
+   */
+  urlKey?: string;
   rows: R[];
   columns: Column<R>[];
   rowKey: (r: R) => string;
@@ -105,6 +112,7 @@ function Bar({ pct }: { pct: number }) {
 
 export function DataTable<R>({
   caption,
+  urlKey,
   rows,
   columns,
   rowKey,
@@ -124,10 +132,10 @@ export function DataTable<R>({
   footnote,
   className,
 }: DataTableProps<R>) {
-  const [ownSort, setOwnSort] = useState<DataTableSort | null>(initialSort ?? null);
-  const sort = sortProp === undefined ? ownSort : sortProp;
-  const [filter, setFilter] = useState("");
-  const [all, setAll] = useState(false);
+  const sortKeys = useMemo(() => columns.filter((c) => c.sortable !== false).map((c) => c.key), [columns]);
+  const state = useTableState(urlKey, sortKeys, initialSort ?? null);
+  const sort = sortProp === undefined ? state.sort : sortProp;
+  const { filter, setFilter, all, setAll } = state;
   const filterId = useId();
 
   const shown = useMemo(() => {
@@ -158,9 +166,8 @@ export function DataTable<R>({
   const visible = all ? shown : shown.slice(0, limit);
 
   const toggle = (key: string, numeric?: boolean) => {
-    const next: DataTableSort =
-      sort?.key === key ? { key, dir: sort.dir === "asc" ? "desc" : "asc" } : { key, dir: numeric ? "desc" : "asc" };
-    setOwnSort(next);
+    const next: DataTableSort = nextSort(sort, key, numeric);
+    if (sortProp === undefined) state.setSort(next);
     onSortChange?.(next);
   };
 
@@ -308,7 +315,7 @@ export function DataTable<R>({
               variant="ghost"
               size="sm"
               className="-ml-1 text-muted-foreground hover:text-foreground"
-              onClick={() => setAll((a) => !a)}
+              onClick={() => setAll(!all)}
             >
               {all ? <ChevronUpIcon aria-hidden="true" /> : <ChevronDownIcon aria-hidden="true" />}
               {all ? `Show the first ${limit}` : `Show all ${shown.length} rows`}

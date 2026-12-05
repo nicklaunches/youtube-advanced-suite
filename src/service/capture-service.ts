@@ -29,6 +29,7 @@ import {
   type CaptureStatus,
 } from "../server/capture-hook.ts";
 import { DEFAULT_PRESET } from "../server/capture-info.ts";
+import { activeRunById } from "../storage/active-run.ts";
 import type { Db } from "../storage/db.ts";
 import { getChannel } from "../storage/queries.ts";
 import { createRun, ensureChannel, finishRun } from "../storage/runs.ts";
@@ -55,6 +56,8 @@ export interface CaptureServiceOptions {
   chromePath?: string | null;
   env?: NodeJS.ProcessEnv;
   maxRequests?: number;
+  /** `serve --max-videos`: a run that names no videos takes only the newest n, and backfills no older ones. */
+  maxVideos?: number;
   concurrency?: number;
   /**
    * Opens the Studio connection for a profile; tests pass a fake. `httpOnly` is set for automatic captures, which never
@@ -162,6 +165,19 @@ export function createCaptureService(options: CaptureServiceOptions): CaptureSer
       finishedAt: stamp(),
     });
     setStatus({ runId, state, message, ...(progress ? { progress } : {}) });
+  };
+
+  /** The last resort for a run whose work threw past every other handler: it is ended as failed if it is still open. */
+  const settleUnexpected = (runId: number, e: unknown) => {
+    const message = browserMessage(e);
+    try {
+      if (activeRunById(db, runId)) finishRun(db, runId, { status: "failed", error: message, finishedAt: stamp() });
+    } catch {
+      // The database is what failed; the next start marks the run interrupted.
+    }
+    const known = statuses.get(runId);
+    if (!known || known.state === "planned" || known.state === "running")
+      setStatus({ runId, state: "failed", message, ...(known?.progress ? { progress: known.progress } : {}) });
   };
 
   async function execute(
@@ -278,8 +294,14 @@ export function createCaptureService(options: CaptureServiceOptions): CaptureSer
       const request: CaptureRequest = {
         preset: preset as Preset,
         selection: {
-          maxVideos: DEFAULT_MAX_VIDEOS,
-          ...(o.videos?.length ? { videos: o.videos } : o.latest ? { latest: o.latest } : {}),
+          maxVideos: options.maxVideos ?? DEFAULT_MAX_VIDEOS,
+          ...(o.videos?.length
+            ? { videos: o.videos }
+            : o.latest
+              ? { latest: o.latest }
+              : options.maxVideos
+                ? { latest: options.maxVideos }
+                : {}),
         },
       };
       let scope: ReturnType<typeof buildScope>;
@@ -307,10 +329,12 @@ export function createCaptureService(options: CaptureServiceOptions): CaptureSer
       }
       const controller = new AbortController();
       setStatus({ runId, state: "planned" });
-      const done = execute(runId, channel.id, profile, controller, o.trigger === "schedule").finally(() => {
-        release();
-        if (active?.runId === runId) active = null;
-      });
+      const done = execute(runId, channel.id, profile, controller, o.trigger === "schedule")
+        .catch((e) => settleUnexpected(runId, e))
+        .finally(() => {
+          release();
+          if (active?.runId === runId) active = null;
+        });
       active = { runId, done, controller };
       return { runId };
     },

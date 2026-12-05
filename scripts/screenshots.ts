@@ -48,7 +48,7 @@ const q = (path: string, params: Record<string, string> = {}) =>
   `${path}?${new URLSearchParams({ channel: CHANNEL, days: "28", ...params })}`;
 
 const SHOTS: Shot[] = [
-  { name: "overview", path: q("/"), scheme: "light", height: 860 },
+  { name: "overview", path: q("/"), scheme: "light", height: 1560 },
   { name: "overview-dark", path: q("/"), scheme: "dark", height: 860 },
   { name: "overview-phone", path: q("/"), scheme: "light", phone: true },
   { name: "traffic", path: q("/traffic", { source: "YT_SEARCH" }), scheme: "light", height: 1500 },

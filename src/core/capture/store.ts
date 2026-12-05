@@ -29,10 +29,14 @@ export function setRunScope(db: Db, runId: number, scope: CaptureScope): void {
   db.prepare("UPDATE capture_runs SET scope_json = :s WHERE id = :id").run({ id: runId, s: JSON.stringify(scope) });
 }
 
+/** Sets the status of a run this process takes up again (a resume), and makes this process its owner. */
 export function setRunStatus(db: Db, runId: number, status: string): void {
-  db.prepare("UPDATE capture_runs SET status = :s, finished_at = NULL, error = NULL WHERE id = :id").run({
+  db.prepare(
+    "UPDATE capture_runs SET status = :s, finished_at = NULL, error = NULL, owner_pid = :pid WHERE id = :id",
+  ).run({
     id: runId,
     s: status,
+    pid: process.pid,
   });
 }
 

@@ -13,10 +13,12 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { TopNav } from "@/components/vellum/top-nav";
+import { useActiveRunWatch } from "@/hooks/use-active-run-watch";
 import { useHref } from "@/hooks/use-params";
 import { activeView, type SearchLike, VIEWS } from "@/lib/nav";
 import { CaptureControl } from "./capture-control";
 import { ChannelBrand, ChannelBrandFallback } from "./channel-switcher";
+import { GithubLink } from "./github-link";
 import { SettingsMenu } from "./settings-menu";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -27,6 +29,12 @@ const ICONS: Record<string, LucideIcon> = {
   "/audience": UsersIcon,
   "/comments": MessageSquareIcon,
 };
+
+/** Mounted once, in the top bar every view shares: follows captures that other processes run. */
+function ActiveRunWatch() {
+  useActiveRunWatch();
+  return null;
+}
 
 function Header({ hrefFor, search }: { hrefFor: (path: string) => string; search: SearchLike | null }) {
   const pathname = usePathname();
@@ -51,8 +59,12 @@ function Header({ hrefFor, search }: { hrefFor: (path: string) => string; search
       actions={
         <>
           <Suspense fallback={null}>
+            <ActiveRunWatch />
+          </Suspense>
+          <Suspense fallback={null}>
             <CaptureControl freshnessClassName="hidden xl:inline" />
           </Suspense>
+          <GithubLink className="hidden md:inline-flex" />
           <Suspense fallback={null}>
             <SettingsMenu className="hidden md:inline-flex" />
           </Suspense>
@@ -74,7 +86,7 @@ function HeaderWithParams() {
 }
 
 /**
- * The top bar of every view: the channel as the brand, view tabs, capture and settings. Inside a video the tab of the
+ * The top bar of every view: the channel as the brand, view tabs, capture, the GitHub link and settings. Inside a video the tab of the
  * view it was opened from stays current.
  */
 export function SiteHeader() {

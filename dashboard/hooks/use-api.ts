@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { cacheVersion, getJson, type Health, type Meta, subscribeCache } from "@/lib/api";
+import { cacheVersion, type GithubRepo, getJson, type Health, type Meta, subscribeCache } from "@/lib/api";
 
 export interface Loadable<T> {
   data: T | null;
@@ -60,6 +60,10 @@ export function useApi<T>(path: string | null): Loadable<T> {
 
 export function useMeta(): Meta | null {
   return useApi<Meta>("/api/meta").data;
+}
+
+export function useGithubRepo(): GithubRepo | null {
+  return useApi<GithubRepo>("/api/github").data;
 }
 
 export function useHealth(): Health | null {

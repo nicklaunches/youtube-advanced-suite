@@ -3,6 +3,7 @@ import { DEFAULT_DELAY_MS, DEFAULT_JITTER_MS, DEFAULT_MAX_REQUESTS } from "../co
 import { DEFAULT_MAX_VIDEOS } from "../core/capture/planner.ts";
 import { PRESETS, type Preset } from "../core/capture/presets.ts";
 import { localDay } from "../core/util/dates.ts";
+import { type ActiveRun, activeRun } from "../storage/active-run.ts";
 import type { Db } from "../storage/db.ts";
 import type { CaptureSetup } from "./capture-hook.ts";
 
@@ -37,6 +38,17 @@ export interface CaptureInfo {
   presets: PresetPlan[];
   maxRequests: number;
   setup: CaptureSetup | null;
+  /**
+   * The channel's run in progress, in this process or another one (a `plaudo-yt capture` in a terminal), so the
+   * dashboard can follow it; null when none runs.
+   */
+  activeRun: {
+    runId: number;
+    trigger: string;
+    preset: string;
+    startedAt: string;
+    progress: ActiveRun["progress"];
+  } | null;
 }
 
 /** What each preset would ask Studio for, from the database alone: no Studio request, no write. */
@@ -96,6 +108,7 @@ export function captureInfo(
   o: { available: boolean; dashboard: boolean; setup: CaptureSetup | null; today?: string },
 ): CaptureInfo {
   const pacing = o.setup ?? { delayMs: DEFAULT_DELAY_MS, jitterMs: DEFAULT_JITTER_MS };
+  const active = activeRun(db, channelId);
   return {
     available: o.available,
     dashboard: o.dashboard,
@@ -103,5 +116,14 @@ export function captureInfo(
     presets: planPresets(db, channelId, pacing, o.today, o.setup?.maxRequests ?? DEFAULT_MAX_REQUESTS),
     maxRequests: o.setup?.maxRequests ?? DEFAULT_MAX_REQUESTS,
     setup: o.setup,
+    activeRun: active
+      ? {
+          runId: active.runId,
+          trigger: active.trigger,
+          preset: active.preset,
+          startedAt: active.startedAt,
+          progress: active.progress,
+        }
+      : null,
   };
 }

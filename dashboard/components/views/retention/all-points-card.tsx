@@ -31,6 +31,7 @@ export function AllPointsCard({ curve }: { curve: RetentionCurve }) {
       >
         <CollapsibleContent>
           <DataTable<CurvePoint>
+            urlKey="points"
             caption="Retention curve points"
             filename={`${curve.videoId}-retention-${curve.snapshotDate}`}
             rows={curve.points}

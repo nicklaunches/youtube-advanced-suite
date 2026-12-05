@@ -1,25 +1,31 @@
+<img src="docs/logo.svg" alt="plaudo-yt logo" width="72">
+
 # youtube-advanced-suite
 
-`plaudo-yt` is a command line tool and local dashboard for the analytics of your own YouTube channel. It reads what YouTube Studio shows you, with your own Google sign-in, and keeps every capture in a SQLite database on your machine, so the numbers build up into a history you can browse, compare and export. Part of [Plaudo](https://plaudo.dev).
+**Your YouTube analytics: local, fast, and readable by your AI agents.**
+
+<a href="docs/demo.mp4"><img src="docs/demo.gif" alt="plaudo-yt dashboard demo: switching periods and views with no loading" width="800"></a>
+
+YouTube Studio is slow to load and slow to click through. The public YouTube Analytics API leaves out part of what Studio shows, such as thumbnail impressions and click-through rate, and new and returning viewers. Neither is built for AI agents.
+
+`plaudo-yt` fixes all three. It captures your own channel's analytics in the background, with your own Google sign-in, and keeps them in a SQLite database on your machine. Every view of the local dashboard opens at once, the numbers build up into a history you can browse, compare and export, and your AI agent can read them through the built-in MCP server. Part of [Plaudo](https://plaudo.dev).
 
 > **Unofficial.** This project is not made, endorsed or supported by YouTube or Google. YouTube is a trademark of Google LLC. YouTube's Terms of Service restrict access to the service by automated means, which may cover this use. Read [TERMS-NOTICE.md](TERMS-NOTICE.md): you accept it before the first capture, and you carry any consequence for your account.
 
-Status: version 0.1.0, not released yet. macOS is the tested platform; CI runs the tests on Linux and Windows too, but captures there are not tested.
+Status: version 0.1.0. macOS is the tested platform; CI runs the tests on Linux and Windows too, but captures there are not tested.
 
 ## Quick start
 
-You need Node.js 24.13 or newer, Google Chrome (or its path in `PLAUDO_CHROME`) and a YouTube channel you can open in Studio. The package is not on npm yet, so build it from this repository:
+You need Node.js 24.13 or newer, Google Chrome (or its path in `PLAUDO_CHROME`) and a YouTube channel you can open in Studio.
 
 ```sh
-npm ci
-npm --prefix dashboard ci
-npm run build:dashboard
-npm run build
-npm link          # puts plaudo-yt on your PATH
+npm install -g plaudo-yt
 plaudo-yt serve   # opens the dashboard on http://127.0.0.1:4319/
 ```
 
-The dashboard opens on a welcome screen. Click **Add your channel**, accept the notice, and sign in to Studio by hand in the Chrome window that opens (pick the channel if your account manages several). The first Quick capture then starts. **Add a channel...** in the channel menu adds another one.
+To build it from this repository instead, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+The dashboard opens on a welcome screen. Click **Add your channel**, accept the notice, and sign in to Studio by hand in the Chrome window that opens (pick the channel if your account manages several). A first Full capture then starts, with its progress in the top bar. **Add a channel...** in the channel menu adds another one.
 
 To look around first, `plaudo-yt serve --demo` shows two invented channels on port 4320, without touching your data.
 
@@ -27,12 +33,12 @@ From a terminal instead:
 
 ```sh
 plaudo-yt init                 # shows the notice and asks you to type yes
-plaudo-yt login --alias main   # sign in by hand in the Chrome window; saves the session
-plaudo-yt capture              # a Quick capture over plain HTTP, no browser
+plaudo-yt login --alias main   # sign in by hand in the Chrome window; saves the session, then runs a Full capture
+plaudo-yt capture              # later captures: Quick over plain HTTP, no browser
 plaudo-yt serve
 ```
 
-For another channel, sign it in on a profile of its own (`plaudo-yt login --profile <name> --alias <name>`). `plaudo-yt doctor` says what is missing or wrong, and every command has `--help`.
+`login` starts the Full capture by itself once the session is saved; Ctrl+C stops the capture and keeps the sign-in, and `--no-capture` skips it. For another channel, sign it in on a profile of its own (`plaudo-yt login --profile <name> --alias <name>`). `plaudo-yt doctor` says what is missing or wrong, and every command has `--help`.
 
 ## The dashboard
 
@@ -59,7 +65,9 @@ A capture sends Studio the requests its own pages send, over plain HTTP with the
 | `standard`        | Plus per-video breakdowns, traffic source details such as search terms, the Research tab, retention of every video without one    |
 | `full`            | Plus every breakdown the compatibility table vouches for, more comments and more thumbnails                                       |
 
-`plaudo-yt capture --help` has the details and options, and `--dry-run` prints the plan without sending anything.
+`plaudo-yt capture --help` has the details and options, and `--dry-run` prints the plan without sending anything. A sign-in (`plaudo-yt login`, or **Add your channel** in the dashboard) starts a Full capture of the channel by itself; on a larger channel it stops at the 300-request cap as partial, and `plaudo-yt capture --resume` continues it.
+
+A capture started in a terminal shows in an open dashboard as running, with its progress, like one started from the page. Ctrl+C, a closed terminal or a kill stops a terminal capture as cancelled; a run left running by a process that ended without stopping it (a crash, a power cut) is marked failed by the next capture or `serve`. Both can be continued with `plaudo-yt capture --resume`.
 
 While `plaudo-yt serve` runs, it captures each signed-in channel on its own with the Quick preset every 6 hours; set Off, 12 or 24 hours in the Settings menu, or start it with `--no-auto-capture`. It pauses for a channel that needs a new sign-in and waits longer after repeated failures.
 

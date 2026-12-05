@@ -3,8 +3,11 @@ import type { Channel } from "./api.ts";
 /** Query parameters that follow the user from view to view. */
 export const SHARED_PARAMS = ["channel", "days", "start", "end"] as const;
 
-/** Query parameters that name something inside one channel; a channel switch drops them. */
-export const CHANNEL_SCOPED_PARAMS = ["id", "compare", "videos", "snapshot"] as const;
+/**
+ * Query parameters that name something inside one channel, or a place in its lists; a channel switch drops them. Table
+ * sorts, filters and "Show all", card variants and `zone` name columns, words and choices, so they stay, as `q` does.
+ */
+export const CHANNEL_SCOPED_PARAMS = ["id", "compare", "videos", "snapshot", "pages"] as const;
 
 export const CHANNEL_STORAGE_KEY = "plaudo-yt.channel";
 

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accent-card",
+  "type": "registry:component",
+  "title": "Accent card",
+  "description": "A solid brand surface for one highlighted statement. Use at most one per view.",
+  "files": [
+    {
+      "path": "components/vellum/accent-card.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface AccentCardProps extends Omit<ComponentProps<\"div\">, \"title\"> {\n  /** A short label in a pill above the message, for example \"Insight\". */\n  eyebrow?: ReactNode;\n  /** A small icon before the eyebrow. */\n  icon?: ReactNode;\n  /** A link or button at the top right. */\n  action?: ReactNode;\n  /** The one highlighted message, set large. */\n  children: ReactNode;\n  /** Smaller supporting content at the foot of the card, such as the source of a number; it sits at the bottom when the\n   * card is stretched taller than its content. */\n  footer?: ReactNode;\n}\n\n/** A solid brand surface for one highlighted statement. Use at most one per view. */\nexport function AccentCard({ eyebrow, icon, action, children, footer, className, ...props }: AccentCardProps) {\n  return (\n    <div\n      data-slot=\"accent-card\"\n      className={cn(\n        \"relative isolate flex min-w-0 flex-col gap-6 overflow-hidden rounded-lg bg-brand p-6 text-brand-foreground shadow-card\",\n        \"before:absolute before:inset-0 before:-z-10 before:bg-radial-[at_100%_0%] before:from-brand-foreground/14 before:via-transparent before:to-transparent\",\n        className,\n      )}\n      {...props}\n    >\n      {eyebrow || action ? (\n        <div className=\"flex items-start justify-between gap-3\">\n          {eyebrow ? (\n            <span className=\"inline-flex items-center gap-1.5 rounded-full border border-brand-foreground/35 px-3 py-1 text-xs font-medium [&_svg]:size-3.5\">\n              {icon}\n              {eyebrow}\n            </span>\n          ) : (\n            <span />\n          )}\n          {action}\n        </div>\n      ) : null}\n      <div className=\"font-display text-xl leading-snug font-medium text-balance\">{children}</div>\n      {footer ? <div className=\"mt-auto text-sm\">{footer}</div> : null}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/vellum/accent-card.tsx"
+    }
+  ]
+}

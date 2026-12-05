@@ -1,0 +1,2176 @@
+{
+ "kind": "join",
+ "name": "join/video-breakdowns",
+ "status": 200,
+ "request": {
+  "nodes": [
+   {
+    "key": "0__BD_TRAFFIC_SOURCE_TYPE",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "TRAFFIC_SOURCE_TYPE"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "ENGAGED_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_PERCENTAGE",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_GAINED",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_LOST",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_NET_CHANGE",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_LIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_DISLIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "TOTAL_COMMENTS",
+        "includeTotal": true
+       },
+       {
+        "type": "SHARINGS",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 50,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "1__BD_COUNTRY",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "COUNTRY"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "ENGAGED_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_PERCENTAGE",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_GAINED",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_LOST",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_NET_CHANGE",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_LIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_DISLIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "TOTAL_COMMENTS",
+        "includeTotal": true
+       },
+       {
+        "type": "SHARINGS",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 50,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "2__BD_DEVICE_PLATFORM_TYPE",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "DEVICE_PLATFORM_TYPE"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "ENGAGED_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_PERCENTAGE",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_GAINED",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_LOST",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_NET_CHANGE",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_LIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_DISLIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "TOTAL_COMMENTS",
+        "includeTotal": true
+       },
+       {
+        "type": "SHARINGS",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 50,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "3__BD_VIEWER_AGE",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "VIEWER_AGE"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "ENGAGED_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_PERCENTAGE",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_GAINED",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_LOST",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_NET_CHANGE",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_LIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_DISLIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "TOTAL_COMMENTS",
+        "includeTotal": true
+       },
+       {
+        "type": "SHARINGS",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 50,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "4__BD_VIEWER_GENDER",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "VIEWER_GENDER"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "ENGAGED_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_PERCENTAGE",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_GAINED",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_LOST",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_NET_CHANGE",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_LIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_DISLIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "TOTAL_COMMENTS",
+        "includeTotal": true
+       },
+       {
+        "type": "SHARINGS",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 50,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "5__BD_SUBSCRIBED_TO_UPLOADER_STATE",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "SUBSCRIBED_TO_UPLOADER_STATE"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "ENGAGED_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_PERCENTAGE",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_GAINED",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_LOST",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_NET_CHANGE",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_LIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_DISLIKES",
+        "includeTotal": true
+       },
+       {
+        "type": "TOTAL_COMMENTS",
+        "includeTotal": true
+       },
+       {
+        "type": "SHARINGS",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 50,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "results": [
+   {
+    "key": "4__BD_VIEWER_GENDER",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "VIEWER_GENDER"
+        },
+        "columnAnomalies": {},
+        "enumValues": {}
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "ENGAGED_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {}
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "total": 126029
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_PERCENTAGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {
+         "total": 24.14
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {}
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_GAINED",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_LOST",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_NET_CHANGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "RATINGS_LIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "RATINGS_DISLIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "TOTAL_COMMENTS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "SHARINGS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "3__BD_VIEWER_AGE",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "VIEWER_AGE"
+        },
+        "columnAnomalies": {},
+        "enumValues": {}
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "ENGAGED_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {}
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "total": 109699
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_PERCENTAGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {
+         "total": 31.43
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {}
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_GAINED",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_LOST",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_NET_CHANGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "RATINGS_LIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "RATINGS_DISLIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "TOTAL_COMMENTS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       },
+       {
+        "metric": {
+         "type": "SHARINGS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {}
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "2__BD_DEVICE_PLATFORM_TYPE",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "DEVICE_PLATFORM_TYPE"
+        },
+        "columnAnomalies": {},
+        "enumValues": {
+         "values": [
+          "MOBILE",
+          "DESKTOP",
+          "TV",
+          "TABLET"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "values": [
+          454,
+          177,
+          25,
+          4
+         ],
+         "total": 660
+        }
+       },
+       {
+        "metric": {
+         "type": "ENGAGED_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          57,
+          34,
+          12,
+          2
+         ],
+         "total": 105
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "values": [
+          8029456,
+          6904875,
+          4001600,
+          1014263
+         ],
+         "total": 19950194
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "values": [
+          47674,
+          69630,
+          127581,
+          168715
+         ],
+         "total": 413600
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_PERCENTAGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {
+         "values": [
+          19.38,
+          30.46,
+          50.77,
+          76.09
+         ],
+         "total": 27.96
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          4054,
+          1781,
+          647,
+          80
+         ],
+         "total": 6562
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {
+         "values": [
+          3.54,
+          2.64,
+          3.59,
+          3.13
+         ],
+         "total": 2.94
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_GAINED",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0,
+          3,
+          0
+         ],
+         "total": 3
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_LOST",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_NET_CHANGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0,
+          2,
+          0
+         ],
+         "total": 2
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_LIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          5,
+          5,
+          4,
+          0
+         ],
+         "total": 14
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_DISLIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "TOTAL_COMMENTS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "SHARINGS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          2,
+          0,
+          0,
+          0
+         ],
+         "total": 2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "5__BD_SUBSCRIBED_TO_UPLOADER_STATE",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "SUBSCRIBED_TO_UPLOADER_STATE"
+        },
+        "columnAnomalies": {},
+        "enumValues": {
+         "values": [
+          "NOT_SUBSCRIBED",
+          "SUBSCRIBED"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "values": [
+          515,
+          15
+         ],
+         "total": 530
+        }
+       },
+       {
+        "metric": {
+         "type": "ENGAGED_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          136,
+          12
+         ],
+         "total": 148
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "values": [
+          24012946,
+          1519623
+         ],
+         "total": 25532569
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "values": [
+          112075,
+          87607
+         ],
+         "total": 199682
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_PERCENTAGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {
+         "values": [
+          23.8,
+          23.73
+         ],
+         "total": 23.7
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          5766,
+          89
+         ],
+         "total": 5855
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {
+         "values": [
+          3.17,
+          2.64
+         ],
+         "total": 2.6
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_GAINED",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          1
+         ],
+         "total": 1
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_LOST",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_NET_CHANGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          2
+         ],
+         "total": 2
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_LIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          4,
+          3
+         ],
+         "total": 7
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_DISLIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "TOTAL_COMMENTS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          1,
+          0
+         ],
+         "total": 1
+        }
+       },
+       {
+        "metric": {
+         "type": "SHARINGS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          2,
+          0
+         ],
+         "total": 2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "0__BD_TRAFFIC_SOURCE_TYPE",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_TYPE"
+        },
+        "columnAnomalies": {},
+        "enumValues": {
+         "values": [
+          "SUBSCRIBER",
+          "YT_RELATED",
+          "YT_CHANNEL",
+          "YT_SEARCH",
+          "UNKNOWN_MOBILE_OR_DIRECT",
+          "YT_OTHER_PAGE",
+          "EXT_URL",
+          "HASHTAGS",
+          "PLAYLIST"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "undefinedValueIndices": [
+         8
+        ],
+        "counts": {
+         "values": [
+          563,
+          51,
+          24,
+          19,
+          5,
+          3,
+          2,
+          1,
+          0
+         ],
+         "total": 668
+        }
+       },
+       {
+        "metric": {
+         "type": "ENGAGED_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         8
+        ],
+        "counts": {
+         "values": [
+          76,
+          41,
+          18,
+          5,
+          5,
+          2,
+          2,
+          0,
+          0
+         ],
+         "total": 149
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "undefinedValueIndices": [
+         8
+        ],
+        "milliseconds": {
+         "values": [
+          11620506,
+          10545073,
+          2701899,
+          1780010,
+          878812,
+          273264,
+          8479,
+          3862,
+          0
+         ],
+         "total": 27811905
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         7,
+         8
+        ],
+        "milliseconds": {
+         "values": [
+          78887,
+          137458,
+          91064,
+          225428,
+          121736,
+          70974,
+          3450,
+          0,
+          0
+         ],
+         "total": 728997
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_PERCENTAGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         7,
+         8
+        ],
+        "percentages": {
+         "values": [
+          19.18,
+          44.08,
+          20.21,
+          56.35,
+          34.3,
+          18.79,
+          1,
+          0,
+          0
+         ],
+         "total": 27.72
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         4,
+         5,
+         6,
+         7
+        ],
+        "counts": {
+         "values": [
+          1736,
+          672,
+          574,
+          114,
+          0,
+          0,
+          0,
+          0,
+          12
+         ],
+         "total": 3108
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         4,
+         5,
+         6,
+         7
+        ],
+        "percentages": {
+         "values": [
+          2.67,
+          3.68,
+          2.71,
+          3.09,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 2.69
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_GAINED",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         8
+        ],
+        "counts": {
+         "values": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 1
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_LOST",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         8
+        ],
+        "counts": {
+         "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_NET_CHANGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         8
+        ],
+        "counts": {
+         "values": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 2
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_LIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         8
+        ],
+        "counts": {
+         "values": [
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 11
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_DISLIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         8
+        ],
+        "counts": {
+         "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "TOTAL_COMMENTS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         8
+        ],
+        "counts": {
+         "values": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 1
+        }
+       },
+       {
+        "metric": {
+         "type": "SHARINGS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         8
+        ],
+        "counts": {
+         "values": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "1__BD_COUNTRY",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "COUNTRY"
+        },
+        "columnAnomalies": {},
+        "strings": {
+         "values": [
+          "IN",
+          "US"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "values": [
+          244,
+          83
+         ],
+         "total": 327
+        }
+       },
+       {
+        "metric": {
+         "type": "ENGAGED_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          35,
+          13
+         ],
+         "total": 48
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "values": [
+          3102442,
+          1484854
+         ],
+         "total": 4587296
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "values": [
+          90367,
+          109465
+         ],
+         "total": 199832
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_PERCENTAGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {
+         "values": [
+          21.02,
+          29.16
+         ],
+         "total": 25.85
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         0,
+         1
+        ],
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         0,
+         1
+        ],
+        "percentages": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 2.6
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_GAINED",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_LOST",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_NET_CHANGE",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_LIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_DISLIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "TOTAL_COMMENTS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         0,
+         1
+        ],
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "SHARINGS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

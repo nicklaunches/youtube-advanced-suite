@@ -1,0 +1,133 @@
+{
+ "kind": "join",
+ "name": "errors/mixed-invalid-allow-failure",
+ "status": 200,
+ "request": {
+  "connectors": [],
+  "allowFailureResultNodes": true,
+  "nodes": [
+   {
+    "key": "0__OK",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "COUNTRY"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 100,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "1__BAD",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "TRAFFIC_SOURCE_TYPE"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "ESTIMATED_UNIQUE_VIEWERS",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "ESTIMATED_UNIQUE_VIEWERS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 100,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "results": [
+   {
+    "key": "0__OK",
+    "value": {
+     "failure": {
+      "errorCode": "INVALID_ARGUMENT"
+     }
+    }
+   },
+   {
+    "key": "1__BAD",
+    "value": {
+     "failure": {
+      "errorCode": "INVALID_ARGUMENT"
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../styles/vellum/tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  :is(button, [role="button"], summary, select, input[type="checkbox"], input[type="radio"]):not(
+    :disabled,
+    [aria-disabled="true"]
+  ) {
+    cursor: pointer;
+  }
+}
+
+@layer base {
+  @media not (forced-colors: active) {
+    * {
+      --scrollbar-thumb: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+      --scrollbar-thumb-hover: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) transparent;
+      }
+    }
+    *::-webkit-scrollbar {
+      width: 0.5rem;
+      height: 0.5rem;
+      background: transparent;
+    }
+    *::-webkit-scrollbar-track,
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    *::-webkit-scrollbar-button {
+      display: none;
+    }
+    *::-webkit-scrollbar-thumb {
+      border-radius: 9999px;
+      background-color: var(--scrollbar-thumb);
+    }
+    *::-webkit-scrollbar-thumb:hover,
+    *::-webkit-scrollbar-thumb:active {
+      background-color: var(--scrollbar-thumb-hover);
+    }
+    [class~="[scrollbar-width:none]"]::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+@media not (forced-colors: active) {
+  @supports selector(::-webkit-scrollbar) {
+    [data-slot="scroll-area"] {
+      scrollbar-width: auto;
+    }
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  z-index: 60;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+#main:focus {
+  outline: none;
+}
+
+[data-slot="sheet-content"] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* uPlot builds its own cursor elements; these follow the tokens. */
+.chart .u-cursor-x,
+.chart .u-cursor-y {
+  border-color: var(--chart-axis);
+}
+
+@media (forced-colors: active) {
+  [data-slot="top-nav-link"][aria-current="page"],
+  [data-slot="toggle-group-item"][data-state="on"],
+  [data-slot="toggle"][data-state="on"],
+  [data-slot="tabs-trigger"][data-state="active"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  [data-slot="checkbox"][data-state="checked"],
+  [data-slot="progress-meter-fill"] {
+    background: Highlight;
+  }
+}

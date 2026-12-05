@@ -1,0 +1,44 @@
+name: Studio change broke a capture
+description: A capture that used to work now fails, comes back empty, or shows parse errors
+labels: [studio-change]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        **Do not paste private analytics, channel names, video ids, titles, cookies, tokens, request headers or raw
+        Studio responses.** If a recording would help, say so, and a maintainer will explain how to scrub it with
+        `scripts/scrub-fixture.ts` first.
+  - type: input
+    id: since
+    attributes:
+      label: Since when
+      description: The date of the last capture that worked and of the first that failed.
+    validations:
+      required: true
+  - type: input
+    id: preset
+    attributes:
+      label: Preset and options used
+      placeholder: capture --preset standard
+  - type: textarea
+    id: steps
+    attributes:
+      label: Failing task steps
+      description: From capture --verbose, for example dim:COUNTRY:lifetime or insight:audience.
+  - type: textarea
+    id: errors
+    attributes:
+      label: Error codes and parse error field paths
+      description: For example parse_error with the field path it names. No response bodies.
+  - type: input
+    id: tool-version
+    attributes:
+      label: plaudo-yt version
+  - type: input
+    id: chrome-version
+    attributes:
+      label: Chrome version
+  - type: input
+    id: language
+    attributes:
+      label: Studio interface language

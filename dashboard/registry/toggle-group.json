@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "title": "Toggle group",
+  "description": "Vellum's toggle group: the shadcn/ui component restyled for Vellum and patched for a strict Content Security Policy.",
+  "files": [
+    {
+      "path": "components/ui/toggle-group.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport type { VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\nimport { ToggleGroup as ToggleGroupPrimitive } from \"radix-ui\"\n\nimport { toggleVariants } from \"@/components/ui/toggle\"\n\nconst ToggleGroupContext = React.createContext<\n  VariantProps<typeof toggleVariants> & {\n    spacing?: number\n  }\n>({\n  size: \"default\",\n  variant: \"default\",\n  spacing: 0,\n})\n\nfunction ToggleGroup({\n  className,\n  variant,\n  size,\n  spacing = 0,\n  children,\n  ref,\n  ...props\n}: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &\n  VariantProps<typeof toggleVariants> & {\n    spacing?: number\n  }) {\n  // --gap is set through the CSSOM: the CSP refuses style attributes in pre-rendered HTML.\n  const rootRef = React.useRef<HTMLDivElement | null>(null)\n  React.useEffect(() => {\n    rootRef.current?.style.setProperty(\"--gap\", String(spacing))\n  }, [spacing])\n  const setRef = React.useCallback(\n    (node: HTMLDivElement | null) => {\n      rootRef.current = node\n      if (typeof ref === \"function\") ref(node)\n      else if (ref) ref.current = node\n    },\n    [ref]\n  )\n\n  return (\n    <ToggleGroupPrimitive.Root\n      ref={setRef}\n      data-slot=\"toggle-group\"\n      data-variant={variant}\n      data-size={size}\n      data-spacing={spacing}\n      className={cn(\n        \"group/toggle-group flex w-fit items-center gap-[--spacing(var(--gap,0))] rounded-full data-[spacing=0]:data-[variant=outline]:gap-1 data-[spacing=0]:data-[variant=outline]:border data-[spacing=0]:data-[variant=outline]:bg-card data-[spacing=0]:data-[variant=outline]:p-[3px] data-[spacing=0]:data-[variant=outline]:shadow-control\",\n        className\n      )}\n      {...props}\n    >\n      <ToggleGroupContext.Provider value={{ variant, size, spacing }}>\n        {children}\n      </ToggleGroupContext.Provider>\n    </ToggleGroupPrimitive.Root>\n  )\n}\n\nfunction ToggleGroupItem({\n  className,\n  children,\n  variant,\n  size,\n  ...props\n}: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &\n  VariantProps<typeof toggleVariants>) {\n  const context = React.useContext(ToggleGroupContext)\n\n  return (\n    <ToggleGroupPrimitive.Item\n      data-slot=\"toggle-group-item\"\n      data-variant={context.variant || variant}\n      data-size={context.size || size}\n      data-spacing={context.spacing}\n      className={cn(\n        toggleVariants({\n          variant: context.variant || variant,\n          size: context.size || size,\n        }),\n        \"w-auto min-w-0 shrink-0 px-3 focus:z-10 focus-visible:z-10\",\n        \"data-[spacing=0]:data-[variant=outline]:h-7 data-[spacing=0]:data-[variant=outline]:border-0 data-[spacing=0]:data-[variant=outline]:bg-transparent data-[spacing=0]:data-[variant=outline]:shadow-none data-[spacing=0]:data-[variant=outline]:data-[state=on]:bg-primary data-[spacing=0]:data-[variant=outline]:data-[state=on]:shadow-control data-[spacing=0]:data-[variant=default]:rounded-none data-[spacing=0]:data-[variant=default]:first:rounded-l-full data-[spacing=0]:data-[variant=default]:last:rounded-r-full\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </ToggleGroupPrimitive.Item>\n  )\n}\n\nexport { ToggleGroup, ToggleGroupItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "https://example.com/r/toggle.json"
+  ]
+}

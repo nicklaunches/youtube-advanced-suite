@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest something the tool should capture or show
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        **Do not paste private analytics, channel names, video ids, titles, cookies or tokens.** Describe the data in
+        general terms. The project only reads the signed-in user's own channel on the user's own machine; hosted
+        services, telemetry and data about other people's channels are out of scope.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you want to see or do
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where Studio shows it
+      description: Which page or tab, and which card or table.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters to you

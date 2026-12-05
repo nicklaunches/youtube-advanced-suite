@@ -1,0 +1,1578 @@
+{
+ "kind": "join",
+ "name": "join/detail-side-tables",
+ "status": 200,
+ "request": {
+  "nodes": [
+   {
+    "key": "0__DETAIL",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "TRAFFIC_SOURCE_DETAIL"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       },
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_TYPE"
+        },
+        "inValues": [
+         "YT_RELATED"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 100,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "0__DETAIL_TRAFFIC_SOURCE_DETAIL",
+    "value": {
+     "getTrafficSources": {
+      "trafficSourceIds": []
+     }
+    }
+   },
+   {
+    "key": "0__DETAIL_TRAFFIC_SOURCE_DETAIL_ANALYTICS_REFERRER_VIDEO",
+    "value": {
+     "getCreatorVideos": {
+      "mask": {
+       "videoId": true,
+       "title": true,
+       "channelId": true,
+       "lengthSeconds": true,
+       "timePublishedSeconds": true,
+       "privacy": true
+      }
+     }
+    }
+   },
+   {
+    "key": "1__DETAIL",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "TRAFFIC_SOURCE_DETAIL"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       },
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_TYPE"
+        },
+        "inValues": [
+         "YT_SEARCH"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 100,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "1__DETAIL_TRAFFIC_SOURCE_DETAIL",
+    "value": {
+     "getTrafficSources": {
+      "trafficSourceIds": []
+     }
+    }
+   },
+   {
+    "key": "2__DETAIL",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "TRAFFIC_SOURCE_DETAIL"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       },
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_TYPE"
+        },
+        "inValues": [
+         "YT_CHANNEL"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 100,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "2__DETAIL_TRAFFIC_SOURCE_DETAIL",
+    "value": {
+     "getTrafficSources": {
+      "trafficSourceIds": []
+     }
+    }
+   },
+   {
+    "key": "2__DETAIL_TRAFFIC_SOURCE_DETAIL_ANALYTICS_REFERRER_CHANNEL",
+    "value": {
+     "getCreatorChannels": {
+      "mask": {
+       "channelId": true,
+       "title": true
+      }
+     }
+    }
+   },
+   {
+    "key": "3__DETAIL",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "TRAFFIC_SOURCE_DETAIL"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       },
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_TYPE"
+        },
+        "inValues": [
+         "EXT_URL"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 100,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "3__DETAIL_TRAFFIC_SOURCE_DETAIL",
+    "value": {
+     "getTrafficSources": {
+      "trafficSourceIds": []
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "results": [
+   {
+    "key": "1__DETAIL_TRAFFIC_SOURCE_DETAIL",
+    "value": {
+     "getTrafficSources": {
+      "trafficSources": []
+     }
+    }
+   },
+   {
+    "key": "2__DETAIL",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_DETAIL"
+        },
+        "columnAnomalies": {},
+        "strings": {
+         "values": [
+          "YT_CHANNEL.UCFakeChannel90000000000"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "values": [
+          17
+         ],
+         "total": 17
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "values": [
+          2208171
+         ],
+         "total": 2208171
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "values": [
+          85427
+         ],
+         "total": 85427
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          1097
+         ],
+         "total": 1097
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {
+         "values": [
+          2.45
+         ],
+         "total": 2.31
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "3__DETAIL",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_DETAIL"
+        },
+        "columnAnomalies": {},
+        "strings": {}
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "total": 2
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "total": 6361
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "total": 1946
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {}
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "3__DETAIL_TRAFFIC_SOURCE_DETAIL",
+    "value": {
+     "getTrafficSources": {
+      "trafficSources": []
+     }
+    }
+   },
+   {
+    "key": "2__DETAIL_TRAFFIC_SOURCE_DETAIL_ANALYTICS_REFERRER_CHANNEL",
+    "value": {
+     "getCreatorChannels": {}
+    }
+   },
+   {
+    "key": "0__DETAIL",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_DETAIL"
+        },
+        "columnAnomalies": {},
+        "strings": {
+         "values": [
+          "YT_RELATED.FakeVid9002",
+          "YT_RELATED.FakeVid9003",
+          "YT_RELATED.FakeVid9004",
+          "YT_RELATED.FakeVid9005",
+          "YT_RELATED.FakeVid9006",
+          "YT_RELATED.FakeVid9007",
+          "YT_RELATED.FakeVid9008",
+          "YT_RELATED.FakeVid9009",
+          "YT_RELATED.FakeVid9010",
+          "YT_RELATED.FakeVid9011",
+          "YT_RELATED.FakeVid9012",
+          "YT_RELATED.FakeVid9013",
+          "YT_RELATED.FakeVid9014",
+          "YT_RELATED.FakeVid9015",
+          "YT_RELATED.FakeVid9016",
+          "YT_RELATED.FakeVid9017",
+          "YT_RELATED.FakeVid9018",
+          "YT_RELATED.FakeVid9019",
+          "YT_RELATED.FakeVid9020",
+          "YT_RELATED.FakeVid9021",
+          "YT_RELATED.FakeVid9022",
+          "YT_RELATED.FakeVid9023",
+          "YT_RELATED.FakeVid9024",
+          "YT_RELATED.FakeVid9025",
+          "YT_RELATED.FakeVid9026",
+          "YT_RELATED.FakeVid9027",
+          "YT_RELATED.FakeVid9028",
+          "YT_RELATED.FakeVid9029",
+          "YT_RELATED.FakeVid9030",
+          "YT_RELATED.FakeVid9031",
+          "YT_RELATED.FakeVid9032",
+          "YT_RELATED.FakeVid9033",
+          "YT_RELATED.FakeVid9034",
+          "YT_RELATED.FakeVid9035",
+          "YT_RELATED.FakeVid9036",
+          "YT_RELATED.FakeVid9037",
+          "YT_RELATED.FakeVid9038",
+          "YT_RELATED.FakeVid9039",
+          "YT_RELATED.FakeVid9040",
+          "YT_RELATED.FakeVid9041",
+          "YT_RELATED.FakeVid9042",
+          "YT_RELATED.FakeVid9043",
+          "YT_RELATED.FakeVid9044",
+          "YT_RELATED.FakeVid9045",
+          "YT_RELATED.FakeVid9046",
+          "YT_RELATED.FakeVid9047",
+          "YT_RELATED.FakeVid9048",
+          "YT_RELATED.FakeVid9049",
+          "YT_RELATED.FakeVid9050",
+          "YT_RELATED.FakeVid9051",
+          "YT_RELATED.FakeVid9052",
+          "YT_RELATED.FakeVid9053",
+          "YT_RELATED.FakeVid9054",
+          "YT_RELATED.FakeVid9055",
+          "YT_RELATED.FakeVid9056",
+          "YT_RELATED.FakeVid9057",
+          "YT_RELATED.FakeVid9058",
+          "YT_RELATED.FakeVid9059",
+          "YT_RELATED.FakeVid9060",
+          "YT_RELATED.FakeVid9061",
+          "YT_RELATED.FakeVid9062",
+          "YT_RELATED.FakeVid9063",
+          "YT_RELATED.FakeVid9064",
+          "YT_RELATED.FakeVid9065",
+          "YT_RELATED.FakeVid9066",
+          "YT_RELATED.FakeVid9067",
+          "YT_RELATED.FakeVid9068",
+          "YT_RELATED.FakeVid9069",
+          "YT_RELATED.FakeVid9070",
+          "YT_RELATED.FakeVid9071",
+          "YT_RELATED.FakeVid9072",
+          "YT_RELATED.FakeVid9073",
+          "YT_RELATED.FakeVid9074",
+          "YT_RELATED.FakeVid9075",
+          "YT_RELATED.FakeVid9076",
+          "YT_RELATED.FakeVid9077",
+          "YT_RELATED.FakeVid9078",
+          "YT_RELATED.FakeVid9079",
+          "YT_RELATED.FakeVid9080",
+          "YT_RELATED.FakeVid9081",
+          "YT_RELATED.FakeVid9082",
+          "YT_RELATED.FakeVid9083",
+          "YT_RELATED.FakeVid9084",
+          "YT_RELATED.FakeVid9085",
+          "YT_RELATED.FakeVid9086",
+          "YT_RELATED.FakeVid9087",
+          "YT_RELATED.FakeVid9088",
+          "YT_RELATED.FakeVid9089",
+          "YT_RELATED.FakeVid9090",
+          "YT_RELATED.FakeVid9091",
+          "YT_RELATED.FakeVid9092",
+          "YT_RELATED.FakeVid9093",
+          "YT_RELATED.FakeVid9094",
+          "YT_RELATED.FakeVid9095"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "undefinedValueIndices": [
+         31,
+         32,
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         39,
+         40,
+         41,
+         42,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48,
+         49,
+         50,
+         51,
+         52,
+         53,
+         54,
+         55,
+         56,
+         57,
+         58,
+         59,
+         60,
+         61,
+         62,
+         63,
+         64,
+         65,
+         66,
+         67,
+         68,
+         69,
+         70,
+         71,
+         72,
+         73,
+         74,
+         75,
+         76,
+         77,
+         78,
+         79,
+         80,
+         81,
+         82,
+         83,
+         84,
+         85,
+         86,
+         87,
+         88,
+         89,
+         90,
+         91,
+         92,
+         93
+        ],
+        "counts": {
+         "values": [
+          7,
+          5,
+          3,
+          4,
+          2,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 50
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "undefinedValueIndices": [
+         31,
+         32,
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         39,
+         40,
+         41,
+         42,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48,
+         49,
+         50,
+         51,
+         52,
+         53,
+         54,
+         55,
+         56,
+         57,
+         58,
+         59,
+         60,
+         61,
+         62,
+         63,
+         64,
+         65,
+         66,
+         67,
+         68,
+         69,
+         70,
+         71,
+         72,
+         73,
+         74,
+         75,
+         76,
+         77,
+         78,
+         79,
+         80,
+         81,
+         82,
+         83,
+         84,
+         85,
+         86,
+         87,
+         88,
+         89,
+         90,
+         91,
+         92,
+         93
+        ],
+        "milliseconds": {
+         "values": [
+          2094603,
+          596964,
+          122377,
+          135195,
+          152631,
+          104190,
+          34237,
+          59425,
+          6965,
+          10680,
+          20515,
+          11676,
+          424851,
+          344984,
+          258,
+          325467,
+          60217,
+          23972,
+          379639,
+          445976,
+          352960,
+          375805,
+          313474,
+          110173,
+          3648,
+          80960,
+          17957,
+          341698,
+          18749,
+          405018,
+          415101,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 7790365
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         14,
+         31,
+         32,
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         39,
+         40,
+         41,
+         42,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48,
+         49,
+         50,
+         51,
+         52,
+         53,
+         54,
+         55,
+         56,
+         57,
+         58,
+         59,
+         60,
+         61,
+         62,
+         63,
+         64,
+         65,
+         66,
+         67,
+         68,
+         69,
+         70,
+         71,
+         72,
+         73,
+         74,
+         75,
+         76,
+         77,
+         78,
+         79,
+         80,
+         81,
+         82,
+         83,
+         84,
+         85,
+         86,
+         87,
+         88,
+         89,
+         90,
+         91,
+         92,
+         93
+        ],
+        "milliseconds": {
+         "values": [
+          338802,
+          150808,
+          61753,
+          42321,
+          78790,
+          51935,
+          15882,
+          57128,
+          6575,
+          11014,
+          21015,
+          14391,
+          375938,
+          357595,
+          0,
+          331482,
+          56704,
+          23228,
+          456214,
+          440788,
+          362450,
+          386905,
+          318993,
+          127328,
+          3346,
+          71030,
+          20246,
+          323973,
+          19538,
+          439296,
+          447973,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 5413441
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          258,
+          18,
+          51,
+          11,
+          7,
+          14,
+          10,
+          10,
+          1,
+          4,
+          16,
+          7,
+          30,
+          1,
+          15,
+          3,
+          3,
+          9,
+          2,
+          1,
+          0,
+          36,
+          18,
+          1,
+          14,
+          4,
+          13,
+          11,
+          23,
+          0,
+          7,
+          1,
+          1,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          5,
+          2,
+          12,
+          4,
+          1,
+          1,
+          1,
+          1,
+          6,
+          1,
+          4,
+          1,
+          1,
+          4,
+          1,
+          4,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          15,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          4,
+          1,
+          1,
+          1,
+          1,
+          5,
+          1,
+          1,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "total": 728
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         20,
+         29
+        ],
+        "percentages": {
+         "values": [
+          2.12,
+          10.92,
+          4.3,
+          8.8,
+          28.23,
+          0,
+          19.63,
+          8.69,
+          93.84,
+          27.27,
+          5.6,
+          13.63,
+          2.99,
+          101.94,
+          0,
+          38.19,
+          33.26,
+          11.69,
+          56.97,
+          108.22,
+          0,
+          2.82,
+          5.27,
+          0,
+          7.96,
+          19.15,
+          6.58,
+          6.78,
+          4.01,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 3.49
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "1__DETAIL",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_DETAIL"
+        },
+        "columnAnomalies": {},
+        "strings": {
+         "values": [
+          "YT_SEARCH.search term 1",
+          "YT_SEARCH.search term 2"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "values": [
+          1,
+          1
+         ],
+         "total": 2
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "values": [
+          79,
+          0
+         ],
+         "total": 79
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         0,
+         1
+        ],
+        "milliseconds": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         0,
+         1
+        ],
+        "percentages": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 2.79
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "0__DETAIL_TRAFFIC_SOURCE_DETAIL",
+    "value": {
+     "getTrafficSources": {
+      "trafficSources": []
+     }
+    }
+   },
+   {
+    "key": "0__DETAIL_TRAFFIC_SOURCE_DETAIL_ANALYTICS_REFERRER_VIDEO",
+    "value": {
+     "getCreatorVideos": {}
+    }
+   },
+   {
+    "key": "2__DETAIL_TRAFFIC_SOURCE_DETAIL",
+    "value": {
+     "getTrafficSources": {
+      "trafficSources": []
+     }
+    }
+   }
+  ]
+ }
+}

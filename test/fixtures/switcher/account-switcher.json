@@ -1,0 +1,361 @@
+{
+ "kind": "account_switcher",
+ "name": "account-switcher",
+ "note": "Built by hand from the field shapes of the answer Studio's channel switcher gets (GET /getAccountSwitcherEndpoint), not recorded: every value is invented. The answer's text starts with a )]}' line before this JSON, which the tests add. Studio names each channel's page with an absolute Studio URL; here the paths are relative, which the parser reads the same way. Entries 1 to 3 are channels (1 selected, 3 without a handle), 4 is disabled, 5 has no channel, and the last one is a link, not an account. The Google account header, the tokens, the sign-in URLs and the bylines hold SECRET- markers that must never leave the parser.",
+ "status": 200,
+ "response": {
+  "code": "SUCCESS",
+  "data": {
+   "actions": [
+    {
+     "getMultiPageMenuAction": {
+      "menu": {
+       "multiPageMenuRenderer": {
+        "sections": [
+         {
+          "accountSectionListRenderer": {
+           "header": {
+            "googleAccountHeaderRenderer": {
+             "name": {
+              "simpleText": "SECRET-GOOGLE-ACCOUNT-NAME"
+             },
+             "email": {
+              "simpleText": "SECRET-GOOGLE-ACCOUNT-EMAIL"
+             }
+            }
+           },
+           "contents": [
+            {
+             "accountItemSectionRenderer": {
+              "contents": [
+               {
+                "accountItem": {
+                 "accountName": {
+                  "simpleText": "Title 1"
+                 },
+                 "accountPhoto": {
+                  "thumbnails": [
+                   {
+                    "url": "https://avatar.example/picture-1=s48",
+                    "width": 48,
+                    "height": 48
+                   },
+                   {
+                    "url": "https://avatar.example/picture-1=s88",
+                    "width": 88,
+                    "height": 88
+                   }
+                  ]
+                 },
+                 "isSelected": true,
+                 "isDisabled": false,
+                 "hasChannel": true,
+                 "serviceEndpoint": {
+                  "selectActiveIdentityEndpoint": {
+                   "supportedTokens": [
+                    {
+                     "accountStateToken": {
+                      "hasChannel": true,
+                      "isMerged": false,
+                      "obfuscatedGaiaId": "SECRET-GAIA-ID-1"
+                     }
+                    },
+                    {
+                     "offlineCacheKeyToken": {
+                      "clientCacheKey": "SECRET-CACHE-KEY-1"
+                     }
+                    },
+                    {
+                     "accountSigninToken": {
+                      "signinUrl": "https://accounts.example/SECRET-SIGNIN-URL-1"
+                     }
+                    },
+                    {
+                     "datasyncIdToken": {
+                      "datasyncIdToken": "SECRET-DATASYNC-1"
+                     }
+                    }
+                   ],
+                   "nextNavigationEndpoint": {
+                    "urlEndpoint": {
+                     "url": "/channel/UCFakeChannel90000000000"
+                    }
+                   }
+                  }
+                 },
+                 "accountByline": {
+                  "simpleText": "SECRET-BYLINE-1"
+                 },
+                 "channelHandle": {
+                  "simpleText": "@handle1"
+                 }
+                }
+               },
+               {
+                "accountItem": {
+                 "accountName": {
+                  "simpleText": "Title 2"
+                 },
+                 "accountPhoto": {
+                  "thumbnails": [
+                   {
+                    "url": "https://avatar.example/picture-2=s48",
+                    "width": 48,
+                    "height": 48
+                   },
+                   {
+                    "url": "https://avatar.example/picture-2=s88",
+                    "width": 88,
+                    "height": 88
+                   }
+                  ]
+                 },
+                 "isSelected": false,
+                 "isDisabled": false,
+                 "hasChannel": true,
+                 "serviceEndpoint": {
+                  "selectActiveIdentityEndpoint": {
+                   "supportedTokens": [
+                    {
+                     "accountStateToken": {
+                      "hasChannel": true,
+                      "isMerged": false,
+                      "obfuscatedGaiaId": "SECRET-GAIA-ID-2"
+                     }
+                    },
+                    {
+                     "offlineCacheKeyToken": {
+                      "clientCacheKey": "SECRET-CACHE-KEY-2"
+                     }
+                    },
+                    {
+                     "accountSigninToken": {
+                      "signinUrl": "https://accounts.example/SECRET-SIGNIN-URL-2"
+                     }
+                    },
+                    {
+                     "datasyncIdToken": {
+                      "datasyncIdToken": "SECRET-DATASYNC-2"
+                     }
+                    }
+                   ],
+                   "nextNavigationEndpoint": {
+                    "urlEndpoint": {
+                     "url": "/channel/UCFakeChannel90000000001"
+                    }
+                   }
+                  }
+                 },
+                 "accountByline": {
+                  "simpleText": "SECRET-BYLINE-2"
+                 },
+                 "channelHandle": {
+                  "simpleText": "@handle2"
+                 }
+                }
+               },
+               {
+                "accountItem": {
+                 "accountName": {
+                  "simpleText": "Title 3"
+                 },
+                 "accountPhoto": {
+                  "thumbnails": [
+                   {
+                    "url": "https://avatar.example/picture-3=s48",
+                    "width": 48,
+                    "height": 48
+                   },
+                   {
+                    "url": "https://avatar.example/picture-3=s88",
+                    "width": 88,
+                    "height": 88
+                   }
+                  ]
+                 },
+                 "isSelected": false,
+                 "isDisabled": false,
+                 "hasChannel": true,
+                 "serviceEndpoint": {
+                  "selectActiveIdentityEndpoint": {
+                   "supportedTokens": [
+                    {
+                     "accountStateToken": {
+                      "hasChannel": true,
+                      "isMerged": false,
+                      "obfuscatedGaiaId": "SECRET-GAIA-ID-3"
+                     }
+                    },
+                    {
+                     "offlineCacheKeyToken": {
+                      "clientCacheKey": "SECRET-CACHE-KEY-3"
+                     }
+                    },
+                    {
+                     "accountSigninToken": {
+                      "signinUrl": "https://accounts.example/SECRET-SIGNIN-URL-3"
+                     }
+                    },
+                    {
+                     "datasyncIdToken": {
+                      "datasyncIdToken": "SECRET-DATASYNC-3"
+                     }
+                    }
+                   ],
+                   "nextNavigationEndpoint": {
+                    "urlEndpoint": {
+                     "url": "/channel/UCFakeChannel90000000002"
+                    }
+                   }
+                  }
+                 },
+                 "accountByline": {
+                  "simpleText": "SECRET-BYLINE-3"
+                 }
+                }
+               },
+               {
+                "accountItem": {
+                 "accountName": {
+                  "simpleText": "Title 4"
+                 },
+                 "accountPhoto": {
+                  "thumbnails": [
+                   {
+                    "url": "https://avatar.example/picture-4=s48",
+                    "width": 48,
+                    "height": 48
+                   },
+                   {
+                    "url": "https://avatar.example/picture-4=s88",
+                    "width": 88,
+                    "height": 88
+                   }
+                  ]
+                 },
+                 "isSelected": false,
+                 "isDisabled": true,
+                 "hasChannel": true,
+                 "serviceEndpoint": {
+                  "selectActiveIdentityEndpoint": {
+                   "supportedTokens": [
+                    {
+                     "accountStateToken": {
+                      "hasChannel": true,
+                      "isMerged": false,
+                      "obfuscatedGaiaId": "SECRET-GAIA-ID-4"
+                     }
+                    },
+                    {
+                     "offlineCacheKeyToken": {
+                      "clientCacheKey": "SECRET-CACHE-KEY-4"
+                     }
+                    },
+                    {
+                     "accountSigninToken": {
+                      "signinUrl": "https://accounts.example/SECRET-SIGNIN-URL-4"
+                     }
+                    },
+                    {
+                     "datasyncIdToken": {
+                      "datasyncIdToken": "SECRET-DATASYNC-4"
+                     }
+                    }
+                   ],
+                   "nextNavigationEndpoint": {
+                    "urlEndpoint": {
+                     "url": "/channel/UCFakeChannel90000000003"
+                    }
+                   }
+                  }
+                 },
+                 "accountByline": {
+                  "simpleText": "SECRET-BYLINE-4"
+                 },
+                 "channelHandle": {
+                  "simpleText": "@handle4"
+                 }
+                }
+               },
+               {
+                "accountItem": {
+                 "accountName": {
+                  "simpleText": "SECRET-ACCOUNT-WITHOUT-CHANNEL"
+                 },
+                 "accountPhoto": {
+                  "thumbnails": [
+                   {
+                    "url": "https://avatar.example/picture-5=s48",
+                    "width": 48,
+                    "height": 48
+                   },
+                   {
+                    "url": "https://avatar.example/picture-5=s88",
+                    "width": 88,
+                    "height": 88
+                   }
+                  ]
+                 },
+                 "isSelected": false,
+                 "isDisabled": false,
+                 "hasChannel": false,
+                 "serviceEndpoint": {
+                  "selectActiveIdentityEndpoint": {
+                   "supportedTokens": [
+                    {
+                     "accountStateToken": {
+                      "hasChannel": false,
+                      "isMerged": false,
+                      "obfuscatedGaiaId": "SECRET-GAIA-ID-5"
+                     }
+                    },
+                    {
+                     "offlineCacheKeyToken": {
+                      "clientCacheKey": "SECRET-CACHE-KEY-5"
+                     }
+                    },
+                    {
+                     "accountSigninToken": {
+                      "signinUrl": "https://accounts.example/SECRET-SIGNIN-URL-5"
+                     }
+                    },
+                    {
+                     "datasyncIdToken": {
+                      "datasyncIdToken": "SECRET-DATASYNC-5"
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 "accountByline": {
+                  "simpleText": "SECRET-BYLINE-5"
+                 }
+                }
+               },
+               {
+                "compactLinkRenderer": {
+                 "title": {
+                  "simpleText": "Add account"
+                 },
+                 "navigationEndpoint": {
+                  "urlEndpoint": {
+                   "url": "https://accounts.example/SECRET-ADD-ACCOUNT-URL"
+                  }
+                 }
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

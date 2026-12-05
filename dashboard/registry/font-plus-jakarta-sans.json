@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-plus-jakarta-sans",
+  "type": "registry:font",
+  "title": "Plus Jakarta Sans",
+  "description": "Plus Jakarta Sans as the sans and display face, from the variable Fontsource package.",
+  "font": {
+    "family": "'Plus Jakarta Sans Variable', sans-serif",
+    "provider": "google",
+    "import": "Plus_Jakarta_Sans",
+    "variable": "--font-sans",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/plus-jakarta-sans"
+  }
+}

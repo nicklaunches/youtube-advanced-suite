@@ -1,0 +1,1698 @@
+{
+ "kind": "join",
+ "name": "join/detail-referrer-labels",
+ "status": 200,
+ "request": {
+  "connectors": [
+   {
+    "extractorParams": {
+     "resultKey": "0__D",
+     "resultTableExtractorParams": {
+      "dimension": {
+       "type": "TRAFFIC_SOURCE_DETAIL"
+      }
+     }
+    },
+    "fillerParams": {
+     "targetKey": "0__D_TSD",
+     "idFillerParams": {}
+    }
+   },
+   {
+    "extractorParams": {
+     "resultKey": "0__D_TSD",
+     "referrerExtractorParams": {
+      "type": "ANALYTICS_REFERRER_VIDEO"
+     }
+    },
+    "fillerParams": {
+     "targetKey": "0__D_TSD_VID",
+     "idFillerParams": {}
+    }
+   },
+   {
+    "extractorParams": {
+     "resultKey": "1__D",
+     "resultTableExtractorParams": {
+      "dimension": {
+       "type": "TRAFFIC_SOURCE_DETAIL"
+      }
+     }
+    },
+    "fillerParams": {
+     "targetKey": "1__D_TSD",
+     "idFillerParams": {}
+    }
+   },
+   {
+    "extractorParams": {
+     "resultKey": "1__D_TSD",
+     "referrerExtractorParams": {
+      "type": "ANALYTICS_REFERRER_CHANNEL"
+     }
+    },
+    "fillerParams": {
+     "targetKey": "1__D_TSD_CH",
+     "idFillerParams": {}
+    }
+   },
+   {
+    "extractorParams": {
+     "resultKey": "2__D",
+     "resultTableExtractorParams": {
+      "dimension": {
+       "type": "TRAFFIC_SOURCE_DETAIL"
+      }
+     }
+    },
+    "fillerParams": {
+     "targetKey": "2__D_TSD",
+     "idFillerParams": {}
+    }
+   }
+  ],
+  "allowFailureResultNodes": true,
+  "nodes": [
+   {
+    "key": "0__D",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "TRAFFIC_SOURCE_DETAIL"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       },
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_TYPE"
+        },
+        "inValues": [
+         "YT_RELATED"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 40,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "0__D_TSD",
+    "value": {
+     "getTrafficSources": {
+      "trafficSourceIds": []
+     }
+    }
+   },
+   {
+    "key": "0__D_TSD_VID",
+    "value": {
+     "getCreatorVideos": {
+      "mask": {
+       "videoId": true,
+       "title": true,
+       "channelId": true,
+       "lengthSeconds": true,
+       "timePublishedSeconds": true,
+       "privacy": true
+      }
+     }
+    }
+   },
+   {
+    "key": "1__D",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "TRAFFIC_SOURCE_DETAIL"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       },
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_TYPE"
+        },
+        "inValues": [
+         "YT_CHANNEL"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 40,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "1__D_TSD",
+    "value": {
+     "getTrafficSources": {
+      "trafficSourceIds": []
+     }
+    }
+   },
+   {
+    "key": "1__D_TSD_CH",
+    "value": {
+     "getCreatorChannels": {
+      "mask": {
+       "channelId": true,
+       "title": true
+      }
+     }
+    }
+   },
+   {
+    "key": "2__D",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "TRAFFIC_SOURCE_DETAIL"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       },
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_TYPE"
+        },
+        "inValues": [
+         "YT_SEARCH"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 40,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "2__D_TSD",
+    "value": {
+     "getTrafficSources": {
+      "trafficSourceIds": []
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "results": [
+   {
+    "key": "1__D_TSD",
+    "value": {
+     "getTrafficSources": {
+      "trafficSources": [
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_CHANNEL",
+          "detail": "YT_CHANNEL.UCFakeChannel90000000000"
+         },
+         "channelId": "UCFakeChannel90000000000"
+        },
+        "key": "YT_CHANNEL.UCFakeChannel90000000000"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "1__D_TSD_CH",
+    "value": {
+     "getCreatorChannels": {
+      "channels": [
+       {
+        "channelId": "UCFakeChannel90000000000",
+        "title": "Title 1",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "2__D_TSD",
+    "value": {
+     "getTrafficSources": {
+      "trafficSources": [
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_SEARCH",
+          "detail": "YT_SEARCH.search term 2"
+         },
+         "metadata": {
+          "title": "search term 2"
+         }
+        },
+        "key": "YT_SEARCH.search term 2"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_SEARCH",
+          "detail": "YT_SEARCH.search term 1"
+         },
+         "metadata": {
+          "title": "search term 1"
+         }
+        },
+        "key": "YT_SEARCH.search term 1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "2__D",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_DETAIL"
+        },
+        "columnAnomalies": {},
+        "strings": {
+         "values": [
+          "YT_SEARCH.search term 1",
+          "YT_SEARCH.search term 2"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "values": [
+          1,
+          1
+         ],
+         "total": 2
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "values": [
+          79,
+          0
+         ],
+         "total": 79
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         0,
+         1
+        ],
+        "milliseconds": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 0
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         0,
+         1
+        ],
+        "percentages": {
+         "values": [
+          0,
+          0
+         ],
+         "total": 2.63
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "1__D",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_DETAIL"
+        },
+        "columnAnomalies": {},
+        "strings": {
+         "values": [
+          "YT_CHANNEL.UCFakeChannel90000000000"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "values": [
+          28
+         ],
+         "total": 28
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "values": [
+          1639885
+         ],
+         "total": 1639885
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "values": [
+          84007
+         ],
+         "total": 84007
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          717
+         ],
+         "total": 717
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {
+         "values": [
+          2.71
+         ],
+         "total": 2.45
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "0__D_TSD",
+    "value": {
+     "getTrafficSources": {
+      "trafficSources": [
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9028"
+         },
+         "videoId": "FakeVid9028"
+        },
+        "key": "YT_RELATED.FakeVid9028"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9017"
+         },
+         "videoId": "FakeVid9017"
+        },
+        "key": "YT_RELATED.FakeVid9017"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9032"
+         },
+         "videoId": "FakeVid9032"
+        },
+        "key": "YT_RELATED.FakeVid9032"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9015"
+         },
+         "videoId": "FakeVid9015"
+        },
+        "key": "YT_RELATED.FakeVid9015"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9031"
+         },
+         "videoId": "FakeVid9031"
+        },
+        "key": "YT_RELATED.FakeVid9031"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9006"
+         },
+         "videoId": "FakeVid9006"
+        },
+        "key": "YT_RELATED.FakeVid9006"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9025"
+         },
+         "videoId": "FakeVid9025"
+        },
+        "key": "YT_RELATED.FakeVid9025"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9021"
+         },
+         "videoId": "FakeVid9021"
+        },
+        "key": "YT_RELATED.FakeVid9021"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9035"
+         },
+         "videoId": "FakeVid9035"
+        },
+        "key": "YT_RELATED.FakeVid9035"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9019"
+         },
+         "videoId": "FakeVid9019"
+        },
+        "key": "YT_RELATED.FakeVid9019"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9018"
+         },
+         "videoId": "FakeVid9018"
+        },
+        "key": "YT_RELATED.FakeVid9018"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9007"
+         },
+         "videoId": "FakeVid9007"
+        },
+        "key": "YT_RELATED.FakeVid9007"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9005"
+         },
+         "videoId": "FakeVid9005"
+        },
+        "key": "YT_RELATED.FakeVid9005"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9012"
+         },
+         "videoId": "FakeVid9012"
+        },
+        "key": "YT_RELATED.FakeVid9012"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9009"
+         },
+         "videoId": "FakeVid9009"
+        },
+        "key": "YT_RELATED.FakeVid9009"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9002"
+         },
+         "videoId": "FakeVid9002"
+        },
+        "key": "YT_RELATED.FakeVid9002"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9011"
+         },
+         "videoId": "FakeVid9011"
+        },
+        "key": "YT_RELATED.FakeVid9011"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9024"
+         },
+         "videoId": "FakeVid9024"
+        },
+        "key": "YT_RELATED.FakeVid9024"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9004"
+         },
+         "videoId": "FakeVid9004"
+        },
+        "key": "YT_RELATED.FakeVid9004"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9034"
+         },
+         "videoId": "FakeVid9034"
+        },
+        "key": "YT_RELATED.FakeVid9034"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9008"
+         },
+         "videoId": "FakeVid9008"
+        },
+        "key": "YT_RELATED.FakeVid9008"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9016"
+         },
+         "videoId": "FakeVid9016"
+        },
+        "key": "YT_RELATED.FakeVid9016"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9029"
+         },
+         "videoId": "FakeVid9029"
+        },
+        "key": "YT_RELATED.FakeVid9029"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9010"
+         },
+         "videoId": "FakeVid9010"
+        },
+        "key": "YT_RELATED.FakeVid9010"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9027"
+         },
+         "videoId": "FakeVid9027"
+        },
+        "key": "YT_RELATED.FakeVid9027"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9013"
+         },
+         "videoId": "FakeVid9013"
+        },
+        "key": "YT_RELATED.FakeVid9013"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9014"
+         },
+         "videoId": "FakeVid9014"
+        },
+        "key": "YT_RELATED.FakeVid9014"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9022"
+         },
+         "videoId": "FakeVid9022"
+        },
+        "key": "YT_RELATED.FakeVid9022"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9030"
+         },
+         "videoId": "FakeVid9030"
+        },
+        "key": "YT_RELATED.FakeVid9030"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9033"
+         },
+         "videoId": "FakeVid9033"
+        },
+        "key": "YT_RELATED.FakeVid9033"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9026"
+         },
+         "videoId": "FakeVid9026"
+        },
+        "key": "YT_RELATED.FakeVid9026"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9003"
+         },
+         "videoId": "FakeVid9003"
+        },
+        "key": "YT_RELATED.FakeVid9003"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9023"
+         },
+         "videoId": "FakeVid9023"
+        },
+        "key": "YT_RELATED.FakeVid9023"
+       },
+       {
+        "value": {
+         "id": {
+          "typeId": "TRAFFIC_SOURCE_TYPE.YT_RELATED",
+          "detail": "YT_RELATED.FakeVid9020"
+         },
+         "videoId": "FakeVid9020"
+        },
+        "key": "YT_RELATED.FakeVid9020"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "0__D_TSD_VID",
+    "value": {
+     "getCreatorVideos": {
+      "videos": [
+       {
+        "videoId": "FakeVid9002",
+        "title": "Title 4",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000002",
+        "timePublishedSeconds": "1772204408",
+        "lengthSeconds": "242",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9003",
+        "title": "Title 5",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000000",
+        "timePublishedSeconds": "1769811369",
+        "lengthSeconds": "303",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9004",
+        "title": "Title 6",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000000",
+        "timePublishedSeconds": "1769540760",
+        "lengthSeconds": "338",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9005",
+        "title": "Title 7",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000000",
+        "timePublishedSeconds": "1770992551",
+        "lengthSeconds": "271",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9006",
+        "title": "Title 8",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000000",
+        "timePublishedSeconds": "1768952399",
+        "lengthSeconds": "315",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9007",
+        "title": "Title 9",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000003",
+        "timePublishedSeconds": "1770349928",
+        "lengthSeconds": "268",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9008",
+        "title": "Title 10",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000004",
+        "timePublishedSeconds": "1770667209",
+        "lengthSeconds": "257",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9009",
+        "title": "Title 11",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000005",
+        "timePublishedSeconds": "1770137129",
+        "lengthSeconds": "629",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9010",
+        "title": "Title 12",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000006",
+        "timePublishedSeconds": "1772140950",
+        "lengthSeconds": "435",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9011",
+        "title": "Title 13",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000007",
+        "timePublishedSeconds": "1769536827",
+        "lengthSeconds": "516",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9012",
+        "title": "Title 14",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000008",
+        "timePublishedSeconds": "1550703488",
+        "lengthSeconds": "359",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9013",
+        "title": "Title 15",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000009",
+        "timePublishedSeconds": "1770104058",
+        "lengthSeconds": "427",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9014",
+        "title": "Title 16",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000010",
+        "timePublishedSeconds": "1769821220",
+        "lengthSeconds": "500",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9015",
+        "title": "Title 17",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000011",
+        "timePublishedSeconds": "1564921856",
+        "lengthSeconds": "272",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9016",
+        "title": "Title 18",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000012",
+        "timePublishedSeconds": "1734610244",
+        "lengthSeconds": "281",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9017",
+        "title": "Title 19",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000013",
+        "timePublishedSeconds": "1769287282",
+        "lengthSeconds": "132",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9018",
+        "title": "Title 20",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000014",
+        "timePublishedSeconds": "1771737934",
+        "lengthSeconds": "345",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9019",
+        "title": "Title 21",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000015",
+        "timePublishedSeconds": "1712539774",
+        "lengthSeconds": "215",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9020",
+        "title": "Title 22",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000016",
+        "timePublishedSeconds": "1768208406",
+        "lengthSeconds": "196",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9021",
+        "title": "Title 23",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000017",
+        "timePublishedSeconds": "1771932612",
+        "lengthSeconds": "647",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9022",
+        "title": "Title 24",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000018",
+        "timePublishedSeconds": "1661317684",
+        "lengthSeconds": "569",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9023",
+        "title": "Title 25",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000010",
+        "timePublishedSeconds": "1770382830",
+        "lengthSeconds": "774",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9024",
+        "title": "Title 26",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000019",
+        "timePublishedSeconds": "1726074049",
+        "lengthSeconds": "855",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9025",
+        "title": "Title 27",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000020",
+        "timePublishedSeconds": "1769966256",
+        "lengthSeconds": "131",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9026",
+        "title": "Title 28",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000000",
+        "timePublishedSeconds": "1770315170",
+        "lengthSeconds": "255",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9027",
+        "title": "Title 29",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000021",
+        "timePublishedSeconds": "1769791185",
+        "lengthSeconds": "239",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9028",
+        "title": "Title 30",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000022",
+        "timePublishedSeconds": "1769680820",
+        "lengthSeconds": "2024",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9029",
+        "title": "Title 31",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000023",
+        "timePublishedSeconds": "1767951314",
+        "lengthSeconds": "506",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9030",
+        "title": "Title 32",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000008",
+        "timePublishedSeconds": "1639118994",
+        "lengthSeconds": "508",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9031",
+        "title": "Title 33",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000024",
+        "timePublishedSeconds": "1736800203",
+        "lengthSeconds": "613",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9032",
+        "title": "Title 34",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000022",
+        "timePublishedSeconds": "1770152404",
+        "lengthSeconds": "466",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9033",
+        "title": "Title 35",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000025",
+        "timePublishedSeconds": "1771937114",
+        "lengthSeconds": "529",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9034",
+        "title": "Title 36",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000026",
+        "timePublishedSeconds": "1769785206",
+        "lengthSeconds": "940",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9035",
+        "title": "Title 37",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000027",
+        "timePublishedSeconds": "1769844616",
+        "lengthSeconds": "581",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "0__D",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_DETAIL"
+        },
+        "columnAnomalies": {},
+        "strings": {
+         "values": [
+          "YT_RELATED.FakeVid9002",
+          "YT_RELATED.FakeVid9003",
+          "YT_RELATED.FakeVid9004",
+          "YT_RELATED.FakeVid9005",
+          "YT_RELATED.FakeVid9006",
+          "YT_RELATED.FakeVid9007",
+          "YT_RELATED.FakeVid9008",
+          "YT_RELATED.FakeVid9009",
+          "YT_RELATED.FakeVid9010",
+          "YT_RELATED.FakeVid9011",
+          "YT_RELATED.FakeVid9012",
+          "YT_RELATED.FakeVid9013",
+          "YT_RELATED.FakeVid9014",
+          "YT_RELATED.FakeVid9015",
+          "YT_RELATED.FakeVid9016",
+          "YT_RELATED.FakeVid9017",
+          "YT_RELATED.FakeVid9018",
+          "YT_RELATED.FakeVid9019",
+          "YT_RELATED.FakeVid9020",
+          "YT_RELATED.FakeVid9021",
+          "YT_RELATED.FakeVid9022",
+          "YT_RELATED.FakeVid9023",
+          "YT_RELATED.FakeVid9024",
+          "YT_RELATED.FakeVid9025",
+          "YT_RELATED.FakeVid9026",
+          "YT_RELATED.FakeVid9027",
+          "YT_RELATED.FakeVid9028",
+          "YT_RELATED.FakeVid9029",
+          "YT_RELATED.FakeVid9030",
+          "YT_RELATED.FakeVid9031",
+          "YT_RELATED.FakeVid9032",
+          "YT_RELATED.FakeVid9033",
+          "YT_RELATED.FakeVid9034",
+          "YT_RELATED.FakeVid9035"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "undefinedValueIndices": [
+         31,
+         32,
+         33
+        ],
+        "counts": {
+         "values": [
+          8,
+          6,
+          4,
+          4,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0
+         ],
+         "total": 58
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "undefinedValueIndices": [
+         31,
+         32,
+         33
+        ],
+        "milliseconds": {
+         "values": [
+          1208996,
+          354687,
+          71448,
+          86137,
+          88021,
+          66770,
+          19376,
+          36050,
+          3943,
+          7387,
+          11183,
+          7534,
+          253039,
+          222398,
+          158,
+          185696,
+          33936,
+          13833,
+          235901,
+          221160,
+          233408,
+          223631,
+          159460,
+          73988,
+          2031,
+          45046,
+          11023,
+          201691,
+          9934,
+          254372,
+          263555,
+          0,
+          0,
+          0
+         ],
+         "total": 4605792
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         14,
+         31,
+         32,
+         33
+        ],
+        "milliseconds": {
+         "values": [
+          279062,
+          105281,
+          46533,
+          25259,
+          52441,
+          37295,
+          10654,
+          39518,
+          4634,
+          8174,
+          12583,
+          8659,
+          273098,
+          257325,
+          0,
+          218415,
+          43344,
+          18966,
+          291475,
+          270695,
+          258213,
+          294731,
+          195702,
+          85041,
+          2559,
+          59319,
+          12240,
+          222110,
+          12665,
+          294191,
+          276657,
+          0,
+          0,
+          0
+         ],
+         "total": 3716839
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          166,
+          12,
+          39,
+          8,
+          6,
+          11,
+          8,
+          8,
+          1,
+          3,
+          14,
+          5,
+          19,
+          1,
+          11,
+          2,
+          2,
+          7,
+          1,
+          1,
+          0,
+          25,
+          13,
+          1,
+          9,
+          3,
+          8,
+          8,
+          18,
+          0,
+          5,
+          1,
+          1,
+          2
+         ],
+         "total": 419
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "undefinedValueIndices": [
+         20,
+         29
+        ],
+        "percentages": {
+         "values": [
+          1.83,
+          11.57,
+          4.21,
+          7.75,
+          21.76,
+          0,
+          20.87,
+          8.26,
+          92.26,
+          26.51,
+          5.21,
+          14.2,
+          3.49,
+          94.3,
+          0,
+          28.93,
+          34.98,
+          10.21,
+          43.61,
+          90.47,
+          0,
+          3.14,
+          4.65,
+          0,
+          6.48,
+          21.47,
+          8.43,
+          8.24,
+          3.28,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "total": 4.07
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

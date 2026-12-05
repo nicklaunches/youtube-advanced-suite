@@ -1,0 +1,16 @@
+node_modules/
+dist/
+/data/
+*.sqlite
+*.sqlite-*
+*.sqlite.bak-*
+.env
+.DS_Store
+chrome-profile/
+dashboard/out/
+dashboard/.next/
+dashboard/next-env.d.ts
+dashboard/*.tsbuildinfo
+session.json
+session.lock
+profiles/

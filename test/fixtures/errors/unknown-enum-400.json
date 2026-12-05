@@ -1,0 +1,155 @@
+{
+ "kind": "join",
+ "name": "errors/unknown-enum-400",
+ "status": 400,
+ "request": {
+  "nodes": [
+   {
+    "key": "0__OK",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "COUNTRY"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_GAINED",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_LIKES",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 50,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "1__UNKNOWN",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "NOT_A_DIMENSION_X"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "NOT_A_METRIC_Y",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "NOT_A_METRIC_Y"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 50,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "error": {
+   "code": 400,
+   "message": "Invalid value at 'nodes[1].value.query.dimensions[0].type' (type.googleapis.com/youtube.api.pfiinnertube.VideoReporting.Column.Type), \"NOT_A_DIMENSION_X\"\nInvalid value at 'nodes[1].value.query.metrics[0].type' (type.googleapis.com/youtube.api.pfiinnertube.VideoReporting.Column.Type), \"NOT_A_METRIC_Y\"\nInvalid value at 'nodes[1].value.query.orders[0].metric.type' (type.googleapis.com/youtube.api.pfiinnertube.VideoReporting.Column.Type), \"NOT_A_METRIC_Y\"",
+   "errors": [
+    {
+     "message": "Invalid value at 'nodes[1].value.query.dimensions[0].type' (type.googleapis.com/youtube.api.pfiinnertube.VideoReporting.Column.Type), \"NOT_A_DIMENSION_X\"\nInvalid value at 'nodes[1].value.query.metrics[0].type' (type.googleapis.com/youtube.api.pfiinnertube.VideoReporting.Column.Type), \"NOT_A_METRIC_Y\"\nInvalid value at 'nodes[1].value.query.orders[0].metric.type' (type.googleapis.com/youtube.api.pfiinnertube.VideoReporting.Column.Type), \"NOT_A_METRIC_Y\"",
+     "reason": "Text 1"
+    }
+   ],
+   "status": "INVALID_ARGUMENT",
+   "details": [
+    {
+     "@type": "type.googleapis.com/google.rpc.BadRequest",
+     "fieldViolations": [
+      {
+       "field": "nodes[1].value.query.dimensions[0].type",
+       "description": "Invalid value at 'nodes[1].value.query.dimensions[0].type' (type.googleapis.com/youtube.api.pfiinnertube.VideoReporting.Column.Type), \"NOT_A_DIMENSION_X\""
+      },
+      {
+       "field": "nodes[1].value.query.metrics[0].type",
+       "description": "Invalid value at 'nodes[1].value.query.metrics[0].type' (type.googleapis.com/youtube.api.pfiinnertube.VideoReporting.Column.Type), \"NOT_A_METRIC_Y\""
+      },
+      {
+       "field": "nodes[1].value.query.orders[0].metric.type",
+       "description": "Invalid value at 'nodes[1].value.query.orders[0].metric.type' (type.googleapis.com/youtube.api.pfiinnertube.VideoReporting.Column.Type), \"NOT_A_METRIC_Y\""
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot",
+  "type": "registry:component",
+  "title": "Status dot",
+  "description": "A small coloured dot for a state such as fresh, stale or failed. It is decorative: always say the state in text too, for example in the accessible name or tooltip of the control it sits on.",
+  "files": [
+    {
+      "path": "components/vellum/status-dot.tsx",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const statusDotVariants = cva(\n  \"inline-block size-2 shrink-0 rounded-full ring-[3px] forced-colors:bg-[CanvasText] forced-colors:ring-0\",\n  {\n    variants: {\n      tone: {\n        success: \"bg-success ring-success-soft\",\n        warning: \"bg-warning ring-warning-soft\",\n        danger: \"bg-danger ring-danger-soft\",\n        info: \"bg-info ring-info-soft\",\n        neutral: \"bg-muted-foreground ring-inset\",\n      },\n      pulse: {\n        true: \"motion-safe:animate-pulse\",\n        false: \"\",\n      },\n    },\n    defaultVariants: { tone: \"neutral\", pulse: false },\n  },\n);\n\nexport interface StatusDotProps extends ComponentProps<\"span\">, VariantProps<typeof statusDotVariants> {}\n\n/**\n * A small coloured dot for a state such as fresh, stale or failed. It is decorative: always say the state in text too,\n * for example in the accessible name or tooltip of the control it sits on.\n */\nexport function StatusDot({ tone, pulse, className, ...props }: StatusDotProps) {\n  return (\n    <span\n      data-slot=\"status-dot\"\n      data-tone={tone ?? \"neutral\"}\n      aria-hidden=\"true\"\n      className={cn(statusDotVariants({ tone, pulse }), className)}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/vellum/status-dot.tsx"
+    }
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ]
+}

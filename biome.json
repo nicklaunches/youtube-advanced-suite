@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "**",
+      "!dist",
+      "!dashboard/.next",
+      "!dashboard/out",
+      "!test/fixtures/**/*.json",
+      "!docs/*.json",
+      "!dashboard/registry",
+      "!dashboard/registry.json"
+    ]
+  },
+  "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": { "noNonNullAssertion": "off" }
+    }
+  },
+  "javascript": { "formatter": { "quoteStyle": "double" } },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "markdown": { "formatter": { "formatEmbeds": false } },
+  "assist": { "enabled": true, "actions": { "source": { "organizeImports": "on" } } },
+  "overrides": [
+    {
+      "includes": ["dashboard/components/ui/**", "dashboard/hooks/use-mobile.ts"],
+      "formatter": { "enabled": false },
+      "assist": { "enabled": false },
+      "linter": {
+        "rules": {
+          "style": { "useImportType": "off" },
+          "suspicious": { "noDocumentCookie": "off", "noArrayIndexKey": "off" },
+          "a11y": { "useFocusableInteractive": "off", "useSemanticElements": "off" },
+          "correctness": { "noComponentHookFactories": "off", "useExhaustiveDependencies": "off" }
+        }
+      }
+    }
+  ]
+}

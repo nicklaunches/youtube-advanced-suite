@@ -1,0 +1,178 @@
+{
+ "kind": "join",
+ "name": "join/city-empty",
+ "status": 200,
+ "request": {
+  "nodes": [
+   {
+    "key": "0__CITY",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "CITY"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 25,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "0__CITY_CITY",
+    "value": {
+     "getPlaces": {
+      "placeIds": []
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "results": [
+   {
+    "key": "0__CITY_CITY",
+    "value": {
+     "getPlaces": {}
+    }
+   },
+   {
+    "key": "0__CITY",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "CITY"
+        },
+        "columnAnomalies": {},
+        "strings": {}
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "total": 614
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "total": 11377537
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "total": 95772
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "total": 3419
+        }
+       },
+       {
+        "metric": {
+         "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "percentages": {
+         "total": 2.97
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

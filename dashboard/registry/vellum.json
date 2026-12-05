@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vellum",
+  "type": "registry:style",
+  "title": "Vellum",
+  "description": "A shadcn/ui theme and small component set for data dashboards: the theme, its font, the restyled ui components and the Vellum components.",
+  "registryDependencies": [
+    "https://example.com/r/vellum-theme.json",
+    "https://example.com/r/font-plus-jakarta-sans.json",
+    "https://example.com/r/alert.json",
+    "https://example.com/r/badge.json",
+    "https://example.com/r/button.json",
+    "https://example.com/r/calendar.json",
+    "https://example.com/r/card.json",
+    "https://example.com/r/dialog.json",
+    "https://example.com/r/dropdown-menu.json",
+    "https://example.com/r/input.json",
+    "https://example.com/r/native-select.json",
+    "https://example.com/r/popover.json",
+    "https://example.com/r/scroll-area.json",
+    "https://example.com/r/sheet.json",
+    "https://example.com/r/skeleton.json",
+    "https://example.com/r/table.json",
+    "https://example.com/r/tabs.json",
+    "https://example.com/r/toggle.json",
+    "https://example.com/r/toggle-group.json",
+    "https://example.com/r/tooltip.json",
+    "https://example.com/r/accent-card.json",
+    "https://example.com/r/app-shell.json",
+    "https://example.com/r/fact-chips.json",
+    "https://example.com/r/icon-tile.json",
+    "https://example.com/r/progress-meter.json",
+    "https://example.com/r/stat-strip.json",
+    "https://example.com/r/status-dot.json",
+    "https://example.com/r/top-nav.json"
+  ],
+  "css": {
+    "@media (forced-colors: active)": {
+      "[data-slot=\"top-nav-link\"][aria-current=\"page\"], [data-slot=\"toggle-group-item\"][data-state=\"on\"], [data-slot=\"toggle\"][data-state=\"on\"], [data-slot=\"tabs-trigger\"][data-state=\"active\"]": {
+        "outline": "2px solid Highlight",
+        "outline-offset": "-2px"
+      },
+      "[data-slot=\"checkbox\"][data-state=\"checked\"], [data-slot=\"progress-meter-fill\"]": {
+        "background": "Highlight"
+      }
+    }
+  }
+}

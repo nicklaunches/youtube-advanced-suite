@@ -1,0 +1,236 @@
+{
+ "kind": "join",
+ "name": "join/video-list-kinds",
+ "note": "Built by hand from the shape of join/channel-video-titles, not recorded from Studio: the video list asked with the kind fields of the mask. Studio's names for these fields are not verified against a live answer yet. FakeVid9201 states a content type, 9202 is a Short by its Shorts flag, 9203 a live stream by its live stream block, 9204 a long video by its Shorts flag, and 9205 states no kind at all.",
+ "status": 200,
+ "request": {
+  "nodes": [
+   {
+    "key": "0__PV",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "VIDEO"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 50,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "0__PV_VIDEOS",
+    "value": {
+     "getCreatorVideos": {
+      "mask": {
+       "videoId": true,
+       "title": true,
+       "channelId": true,
+       "lengthSeconds": true,
+       "timePublishedSeconds": true,
+       "privacy": true,
+       "status": true,
+       "contentType": true,
+       "publicShorts": {
+        "all": true
+       },
+       "livestream": {
+        "all": true
+       }
+      }
+     }
+    }
+   }
+  ],
+  "connectors": [
+   {
+    "extractorParams": {
+     "resultKey": "0__PV",
+     "resultTableExtractorParams": {
+      "dimension": {
+       "type": "VIDEO"
+      }
+     }
+    },
+    "fillerParams": {
+     "targetKey": "0__PV_VIDEOS",
+     "idFillerParams": {}
+    }
+   }
+  ]
+ },
+ "response": {
+  "results": [
+   {
+    "key": "0__PV",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "columnAnomalies": {},
+        "strings": {
+         "values": [
+          "FakeVid9201",
+          "FakeVid9202",
+          "FakeVid9203",
+          "FakeVid9204",
+          "FakeVid9205"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          5200,
+          4100,
+          900,
+          310,
+          120
+         ],
+         "total": 10630
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "values": [
+          93600000,
+          12300000,
+          25200000,
+          1860000,
+          720000
+         ],
+         "total": 133680000
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "0__PV_VIDEOS",
+    "value": {
+     "getCreatorVideos": {
+      "videos": [
+       {
+        "videoId": "FakeVid9201",
+        "title": "Title 1",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000000",
+        "timePublishedSeconds": "1771210832",
+        "lengthSeconds": "612",
+        "contentType": "VIDEO_CONTENT_TYPE_VIDEO",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9202",
+        "title": "Title 2",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000000",
+        "timePublishedSeconds": "1771729201",
+        "lengthSeconds": "41",
+        "publicShorts": {
+         "isShortsRenderable": true
+        },
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9203",
+        "title": "Title 3",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000000",
+        "timePublishedSeconds": "1771708688",
+        "lengthSeconds": "5400",
+        "livestream": {
+         "isLivestream": true,
+         "actualStartTimeSeconds": "1771708688"
+        },
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9204",
+        "title": "Title 4",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000000",
+        "timePublishedSeconds": "1771549170",
+        "lengthSeconds": "58",
+        "publicShorts": {
+         "isShortsRenderable": false
+        },
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       },
+       {
+        "videoId": "FakeVid9205",
+        "title": "Title 5",
+        "privacy": "VIDEO_PRIVACY_PUBLIC",
+        "channelId": "UCFakeChannel90000000000",
+        "timePublishedSeconds": "1771617611",
+        "lengthSeconds": "27",
+        "responseStatus": {
+         "statusCode": "CREATOR_ENTITY_STATUS_OK"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,864 @@
+{
+ "kind": "join",
+ "name": "join/channel-videos",
+ "status": 200,
+ "request": {
+  "nodes": [
+   {
+    "key": "0__PERVIDEO",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "VIDEO"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_GAINED",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_LIKES",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 200,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "1__CHTOTALS",
+    "value": {
+     "query": {
+      "dimensions": [],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_GAINED",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_LIKES",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [],
+      "orders": [],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "2__CHDAILY",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "DAY"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "SUBSCRIBERS_GAINED",
+        "includeTotal": true
+       },
+       {
+        "type": "RATINGS_LIKES",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [],
+      "orders": [
+       {
+        "dimension": {
+         "type": "DAY"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_ASC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260303
+       }
+      },
+      "limit": {
+       "pageSize": 5000,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "results": [
+   {
+    "key": "0__PERVIDEO",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "columnAnomalies": {},
+        "strings": {
+         "values": [
+          "FakeVid9096",
+          "FakeVid9097",
+          "FakeVid9098",
+          "FakeVid9099",
+          "FakeVid9100",
+          "FakeVid9101",
+          "FakeVid9102",
+          "FakeVid9103",
+          "FakeVid9104",
+          "FakeVid9105",
+          "FakeVid9106",
+          "FakeVid9107",
+          "FakeVid9108",
+          "FakeVid9109",
+          "FakeVid9110",
+          "FakeVid9111",
+          "FakeVid9112",
+          "FakeVid9113",
+          "FakeVid9114",
+          "FakeVid9115",
+          "FakeVid9116",
+          "FakeVid9117",
+          "FakeVid9118",
+          "FakeVid9119",
+          "FakeVid9120",
+          "FakeVid9121",
+          "FakeVid9122",
+          "FakeVid9123",
+          "FakeVid9004",
+          "FakeVid9001",
+          "FakeVid9026",
+          "FakeVid9003",
+          "FakeVid9124",
+          "FakeVid9051",
+          "FakeVid9006",
+          "FakeVid9072",
+          "FakeVid9005",
+          "FakeVid9125"
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "values": [
+          2913830,
+          253503,
+          155114,
+          124455,
+          102479,
+          103204,
+          98610,
+          91568,
+          82336,
+          71561,
+          72679,
+          68394,
+          67768,
+          70059,
+          48154,
+          30514,
+          27651,
+          27156,
+          20891,
+          19424,
+          17198,
+          14492,
+          15950,
+          10957,
+          9638,
+          8049,
+          3948,
+          1441,
+          1071,
+          889,
+          531,
+          454,
+          403,
+          399,
+          403,
+          331,
+          257,
+          255
+         ],
+         "total": 4536016
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "values": [
+          22608003313,
+          1488024103,
+          1017284050,
+          835057303,
+          699457995,
+          647626070,
+          624665583,
+          561115027,
+          559772673,
+          433194468,
+          419023877,
+          387416979,
+          585134450,
+          524749480,
+          241816286,
+          158013530,
+          179904649,
+          120563181,
+          106649305,
+          110475826,
+          86130348,
+          77754019,
+          90264250,
+          44733053,
+          60626935,
+          44514929,
+          25545968,
+          6939777,
+          42288509,
+          12482798,
+          11080913,
+          14741829,
+          11541493,
+          7100797,
+          15066775,
+          17212889,
+          6831644,
+          6348694
+         ],
+         "total": 32889153768
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "values": [
+          31096,
+          20428,
+          26063,
+          27256,
+          23575,
+          21281,
+          24150,
+          22295,
+          27310,
+          21792,
+          22186,
+          22696,
+          30875,
+          30730,
+          23788,
+          18895,
+          22817,
+          19362,
+          21635,
+          20381,
+          19791,
+          16259,
+          21742,
+          18955,
+          20301,
+          15442,
+          22161,
+          17527,
+          101845,
+          84412,
+          107513,
+          132199,
+          89129,
+          65672,
+          105449,
+          118237,
+          58836,
+          44234
+         ],
+         "total": 1538315
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_GAINED",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          3010,
+          148,
+          175,
+          141,
+          131,
+          103,
+          122,
+          103,
+          88,
+          48,
+          50,
+          101,
+          53,
+          101,
+          22,
+          25,
+          13,
+          12,
+          19,
+          15,
+          10,
+          7,
+          10,
+          15,
+          2,
+          8,
+          5,
+          2,
+          11,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          0,
+          2
+         ],
+         "total": 4565
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_LIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          37177,
+          2633,
+          2018,
+          1228,
+          1523,
+          1421,
+          1573,
+          1562,
+          1594,
+          838,
+          1399,
+          873,
+          1140,
+          934,
+          680,
+          417,
+          458,
+          277,
+          243,
+          387,
+          259,
+          187,
+          244,
+          152,
+          191,
+          137,
+          93,
+          39,
+          26,
+          13,
+          5,
+          6,
+          1,
+          14,
+          8,
+          1,
+          4,
+          1
+         ],
+         "total": 59756
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "1__CHTOTALS",
+    "value": {
+     "resultTable": {
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "values": [
+          2700107
+         ],
+         "total": 2700107
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "values": [
+          69733367947
+         ],
+         "total": 69733367947
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "values": [
+          24130
+         ],
+         "total": 24130
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_GAINED",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          3510
+         ],
+         "total": 3510
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_LIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          61358
+         ],
+         "total": 61358
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "2__CHDAILY",
+    "value": {
+     "resultTable": {
+      "dimensionColumns": [
+       {
+        "dimension": {
+         "type": "DAY"
+        },
+        "columnAnomalies": {},
+        "dateIds": {
+         "values": [
+          20260201,
+          20260202,
+          20260203,
+          20260204,
+          20260205,
+          20260206,
+          20260207,
+          20260208,
+          20260209,
+          20260210,
+          20260211,
+          20260212,
+          20260213,
+          20260214,
+          20260215,
+          20260216,
+          20260217,
+          20260218,
+          20260219,
+          20260220,
+          20260221,
+          20260222,
+          20260223,
+          20260224,
+          20260225,
+          20260226,
+          20260227,
+          20260228,
+          20260301,
+          20260302
+         ]
+        }
+       }
+      ],
+      "metricColumns": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "counts": {
+         "values": [
+          80,
+          143,
+          194,
+          194,
+          43,
+          82,
+          89,
+          81,
+          125,
+          98,
+          83,
+          85,
+          51,
+          58,
+          568,
+          410,
+          6921,
+          94956,
+          208521,
+          292836,
+          381866,
+          256205,
+          190695,
+          152128,
+          102034,
+          107060,
+          85247,
+          89509,
+          74984,
+          100349
+         ],
+         "total": 2145695
+        }
+       },
+       {
+        "metric": {
+         "type": "EXTERNAL_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {
+         "ids": [
+          1
+         ]
+        },
+        "milliseconds": {
+         "values": [
+          2352185,
+          4498827,
+          5841428,
+          3773762,
+          2212554,
+          6659389,
+          5402568,
+          4026583,
+          7304578,
+          4754488,
+          3585824,
+          4400788,
+          3977574,
+          5985425,
+          13962050,
+          10043351,
+          125702600,
+          1307601096,
+          2830576620,
+          4339424439,
+          4520766945,
+          3374268228,
+          2499057691,
+          2069897117,
+          1219590038,
+          1340180922,
+          995050371,
+          1125479961,
+          828799514,
+          1184445640
+         ],
+         "total": 27849622556
+        }
+       },
+       {
+        "metric": {
+         "type": "AVERAGE_WATCH_TIME",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "milliseconds": {
+         "values": [
+          44329,
+          67298,
+          64064,
+          50280,
+          45717,
+          82883,
+          66582,
+          60661,
+          66631,
+          67064,
+          49838,
+          61485,
+          74654,
+          73854,
+          27531,
+          26640,
+          22966,
+          17560,
+          18491,
+          19075,
+          17247,
+          16885,
+          16239,
+          17043,
+          18609,
+          15295,
+          15716,
+          14686,
+          15844,
+          15143
+         ],
+         "total": 1170310
+        }
+       },
+       {
+        "metric": {
+         "type": "SUBSCRIBERS_GAINED",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          0,
+          3,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          0,
+          4,
+          1,
+          27,
+          244,
+          467,
+          684,
+          840,
+          484,
+          284,
+          299,
+          211,
+          219,
+          144,
+          170,
+          122,
+          214
+         ],
+         "total": 4427
+        }
+       },
+       {
+        "metric": {
+         "type": "RATINGS_LIKES",
+         "asPercentagesOfTotal": false,
+         "includeTotal": true,
+         "cumulative": false
+        },
+        "columnAnomalies": {},
+        "counts": {
+         "values": [
+          6,
+          5,
+          1,
+          3,
+          1,
+          4,
+          1,
+          0,
+          6,
+          3,
+          4,
+          6,
+          2,
+          4,
+          26,
+          12,
+          330,
+          2895,
+          5913,
+          8748,
+          9115,
+          7048,
+          4096,
+          3584,
+          2898,
+          2972,
+          2313,
+          2605,
+          1796,
+          2551
+         ],
+         "total": 56948
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

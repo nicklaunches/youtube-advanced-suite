@@ -1,0 +1,202 @@
+{
+ "kind": "join",
+ "name": "errors/connector-without-target-400",
+ "status": 400,
+ "request": {
+  "connectors": [
+   {
+    "extractorParams": {
+     "resultKey": "0__DETAIL",
+     "resultTableExtractorParams": {
+      "dimension": {
+       "type": "TRAFFIC_SOURCE_DETAIL"
+      }
+     }
+    },
+    "fillerParams": {
+     "targetKey": "2__TOP_ENTITIES_CHARTS_QUERY_KEY",
+     "queryFillerParams": {
+      "dimension": {
+       "type": "TRAFFIC_SOURCE_DETAIL"
+      }
+     }
+    }
+   },
+   {
+    "extractorParams": {
+     "resultKey": "0__DETAIL",
+     "resultTableExtractorParams": {
+      "dimension": {
+       "type": "TRAFFIC_SOURCE_DETAIL"
+      }
+     }
+    },
+    "fillerParams": {
+     "targetKey": "0__DETAIL_TRAFFIC_SOURCE_DETAIL",
+     "idFillerParams": {}
+    }
+   },
+   {
+    "extractorParams": {
+     "resultKey": "0__DETAIL_TRAFFIC_SOURCE_DETAIL",
+     "referrerExtractorParams": {
+      "type": "ANALYTICS_REFERRER_VIDEO"
+     }
+    },
+    "fillerParams": {
+     "targetKey": "0__DETAIL_TRAFFIC_SOURCE_DETAIL_ANALYTICS_REFERRER_VIDEO",
+     "idFillerParams": {}
+    }
+   },
+   {
+    "extractorParams": {
+     "resultKey": "0__DETAIL_TRAFFIC_SOURCE_DETAIL",
+     "referrerExtractorParams": {
+      "type": "ANALYTICS_REFERRER_CHANNEL"
+     }
+    },
+    "fillerParams": {
+     "targetKey": "0__DETAIL_TRAFFIC_SOURCE_DETAIL_ANALYTICS_REFERRER_CHANNEL",
+     "idFillerParams": {}
+    }
+   },
+   {
+    "extractorParams": {
+     "resultKey": "0__DETAIL_TRAFFIC_SOURCE_DETAIL",
+     "referrerExtractorParams": {
+      "type": "ANALYTICS_REFERRER_PLAYLIST"
+     }
+    },
+    "fillerParams": {
+     "targetKey": "0__DETAIL_TRAFFIC_SOURCE_DETAIL_ANALYTICS_REFERRER_PLAYLIST",
+     "idFillerParams": {}
+    }
+   },
+   {
+    "extractorParams": {
+     "resultKey": "0__DETAIL_TRAFFIC_SOURCE_DETAIL",
+     "referrerExtractorParams": {
+      "type": "ANALYTICS_REFERRER_PRODUCT"
+     }
+    },
+    "fillerParams": {
+     "targetKey": "0__DETAIL_TRAFFIC_SOURCE_DETAIL_ANALYTICS_REFERRER_PRODUCT",
+     "idFillerParams": {}
+    }
+   }
+  ],
+  "allowFailureResultNodes": true,
+  "nodes": [
+   {
+    "key": "0__DETAIL",
+    "value": {
+     "query": {
+      "dimensions": [
+       {
+        "type": "TRAFFIC_SOURCE_DETAIL"
+       }
+      ],
+      "metrics": [
+       {
+        "type": "EXTERNAL_VIEWS",
+        "includeTotal": true
+       },
+       {
+        "type": "EXTERNAL_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "AVERAGE_WATCH_TIME",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS",
+        "includeTotal": true
+       },
+       {
+        "type": "VIDEO_THUMBNAIL_IMPRESSIONS_VTR",
+        "includeTotal": true
+       }
+      ],
+      "restricts": [
+       {
+        "dimension": {
+         "type": "VIDEO"
+        },
+        "inValues": [
+         "FakeVid9001"
+        ]
+       },
+       {
+        "dimension": {
+         "type": "TRAFFIC_SOURCE_TYPE"
+        },
+        "inValues": [
+         "YT_RELATED"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "metric": {
+         "type": "EXTERNAL_VIEWS"
+        },
+        "direction": "ANALYTICS_ORDER_DIRECTION_DESC"
+       }
+      ],
+      "timeRange": {
+       "dateIdRange": {
+        "inclusiveStart": 20260201,
+        "exclusiveEnd": 20260305
+       }
+      },
+      "limit": {
+       "pageSize": 100,
+       "pageOffset": 0
+      },
+      "currency": "USD",
+      "returnDataInNewFormat": true,
+      "limitedToBatchedData": false
+     }
+    }
+   },
+   {
+    "key": "0__DETAIL_TRAFFIC_SOURCE_DETAIL",
+    "value": {
+     "getTrafficSources": {
+      "trafficSourceIds": []
+     }
+    }
+   },
+   {
+    "key": "0__DETAIL_TRAFFIC_SOURCE_DETAIL_ANALYTICS_REFERRER_VIDEO",
+    "value": {
+     "getCreatorVideos": {
+      "mask": {
+       "videoId": true,
+       "title": true,
+       "channelId": true,
+       "lengthSeconds": true,
+       "timePublishedSeconds": true,
+       "privacy": true
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "error": {
+   "code": 400,
+   "message": "Request contains an invalid argument.",
+   "errors": [
+    {
+     "message": "Request contains an invalid argument.",
+     "domain": "Text 2",
+     "reason": "Text 3"
+    }
+   ],
+   "status": "INVALID_ARGUMENT"
+  }
+ }
+}

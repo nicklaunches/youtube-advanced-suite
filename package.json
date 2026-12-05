@@ -1,0 +1,58 @@
+{
+  "name": "plaudo-yt",
+  "version": "0.1.0",
+  "description": "Open-source analytics for your own YouTube channel, read from your own YouTube Studio session and kept on your own machine.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "plaudo-yt": "dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "TERMS-NOTICE.md"
+  ],
+  "engines": {
+    "node": ">=24.13"
+  },
+  "scripts": {
+    "build": "node scripts/clean-dist.ts && tsc -p tsconfig.build.json && node scripts/copy-assets.ts",
+    "prepack": "npm run build",
+    "build:dashboard": "npm --prefix dashboard run build",
+    "build:registry": "node scripts/build-registry.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "biome check . && tsc -p tsconfig.json && npm --prefix dashboard run typecheck",
+    "typecheck:dashboard": "npm --prefix dashboard run typecheck",
+    "format": "biome check --write .",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "gen:catalog": "node scripts/gen-catalog.ts",
+    "scrub": "node scripts/scrub-fixture.ts",
+    "seed:demo": "node scripts/seed-demo-db.ts",
+    "screenshots": "node scripts/screenshots.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23",
+    "playwright-core": "^1.65.2"
+  }
+}

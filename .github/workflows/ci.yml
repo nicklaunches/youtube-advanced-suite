@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.13"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            dashboard/package-lock.json
+      - run: npm ci
+      - run: npx biome ci .
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - name: Dashboard build (static export, copied into dist by npm run build)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          npm --prefix dashboard ci
+          npm run typecheck:dashboard
+          npm run build:dashboard
+          npm run build
+          test -f dist/dashboard/index.html
+          node --test --test-reporter=spec test/server/static.test.ts
+      - name: CLI smoke test on the demo database
+        run: |
+          node scripts/seed-demo-db.ts --out data/demo.sqlite
+          node dist/cli/index.js db stats --db data/demo.sqlite

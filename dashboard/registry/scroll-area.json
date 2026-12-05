@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll area",
+  "description": "Vellum's scroll area: the shadcn/ui component restyled for Vellum and patched for a strict Content Security Policy.",
+  "files": [
+    {
+      "path": "components/ui/scroll-area.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\n// A native scroll container in place of Radix ScrollArea: its viewport renders a <style> element at runtime, which the\n// server's CSP refuses. Same exports and data-slot, native (thin) scrollbars.\nfunction ScrollArea({ className, children, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"scroll-area\"\n      className={cn(\n        \"relative overflow-auto rounded-[inherit] [scrollbar-width:thin] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nfunction ScrollBar(_props: {\n  className?: string\n  orientation?: \"vertical\" | \"horizontal\"\n}) {\n  return null\n}\n\nexport { ScrollArea, ScrollBar }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

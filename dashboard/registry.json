@@ -1,0 +1,799 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "vellum",
+  "homepage": "https://example.com/vellum",
+  "items": [
+    {
+      "name": "vellum",
+      "type": "registry:style",
+      "title": "Vellum",
+      "description": "A shadcn/ui theme and small component set for data dashboards: the theme, its font, the restyled ui components and the Vellum components.",
+      "registryDependencies": [
+        "https://example.com/r/vellum-theme.json",
+        "https://example.com/r/font-plus-jakarta-sans.json",
+        "https://example.com/r/alert.json",
+        "https://example.com/r/badge.json",
+        "https://example.com/r/button.json",
+        "https://example.com/r/calendar.json",
+        "https://example.com/r/card.json",
+        "https://example.com/r/dialog.json",
+        "https://example.com/r/dropdown-menu.json",
+        "https://example.com/r/input.json",
+        "https://example.com/r/native-select.json",
+        "https://example.com/r/popover.json",
+        "https://example.com/r/scroll-area.json",
+        "https://example.com/r/sheet.json",
+        "https://example.com/r/skeleton.json",
+        "https://example.com/r/table.json",
+        "https://example.com/r/tabs.json",
+        "https://example.com/r/toggle.json",
+        "https://example.com/r/toggle-group.json",
+        "https://example.com/r/tooltip.json",
+        "https://example.com/r/accent-card.json",
+        "https://example.com/r/app-shell.json",
+        "https://example.com/r/fact-chips.json",
+        "https://example.com/r/icon-tile.json",
+        "https://example.com/r/progress-meter.json",
+        "https://example.com/r/stat-strip.json",
+        "https://example.com/r/status-dot.json",
+        "https://example.com/r/top-nav.json"
+      ],
+      "css": {
+        "@media (forced-colors: active)": {
+          "[data-slot=\"top-nav-link\"][aria-current=\"page\"], [data-slot=\"toggle-group-item\"][data-state=\"on\"], [data-slot=\"toggle\"][data-state=\"on\"], [data-slot=\"tabs-trigger\"][data-state=\"active\"]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          "[data-slot=\"checkbox\"][data-state=\"checked\"], [data-slot=\"progress-meter-fill\"]": {
+            "background": "Highlight"
+          }
+        }
+      }
+    },
+    {
+      "name": "vellum-theme",
+      "type": "registry:theme",
+      "title": "Vellum theme",
+      "description": "Vellum's semantic colour tokens in light and dark (oklch), status and chart colours, heat scale, radius scale, shadows, and the display and mono font stacks.",
+      "cssVars": {
+        "theme": {
+          "font-display": "var(--font-sans)",
+          "font-mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "radius-sm": "calc(var(--radius) * 0.6)",
+          "radius-md": "calc(var(--radius) * 0.8)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) * 1.4)",
+          "radius-2xl": "calc(var(--radius) * 1.8)",
+          "radius-3xl": "calc(var(--radius) * 2.2)",
+          "radius-4xl": "calc(var(--radius) * 2.6)",
+          "shadow-control": "0 1px 2px var(--shadow-color)",
+          "shadow-card": "0 1px 2px var(--shadow-color), 0 10px 28px -16px var(--shadow-color-strong)",
+          "shadow-panel": "0 0 0 6px var(--panel-ring), 0 30px 70px -36px var(--shadow-color-strong)",
+          "color-panel": "var(--panel)",
+          "color-panel-foreground": "var(--panel-foreground)",
+          "color-inset": "var(--inset)",
+          "color-inset-foreground": "var(--inset-foreground)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-brand": "var(--brand)",
+          "color-brand-foreground": "var(--brand-foreground)",
+          "color-brand-soft": "var(--brand-soft)",
+          "color-brand-soft-foreground": "var(--brand-soft-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-success-soft": "var(--success-soft)",
+          "color-success-soft-foreground": "var(--success-soft-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-warning-soft": "var(--warning-soft)",
+          "color-warning-soft-foreground": "var(--warning-soft-foreground)",
+          "color-danger": "var(--danger)",
+          "color-danger-foreground": "var(--danger-foreground)",
+          "color-danger-soft": "var(--danger-soft)",
+          "color-danger-soft-foreground": "var(--danger-soft-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "color-info-soft": "var(--info-soft)",
+          "color-info-soft-foreground": "var(--info-soft-foreground)",
+          "color-chart-6": "var(--chart-6)",
+          "color-chart-7": "var(--chart-7)",
+          "color-chart-8": "var(--chart-8)",
+          "color-chart-grid": "var(--chart-grid)",
+          "color-chart-axis": "var(--chart-axis)",
+          "color-chart-fill-from": "var(--chart-fill-from)",
+          "color-chart-fill-to": "var(--chart-fill-to)",
+          "color-heat-0": "var(--heat-0)",
+          "color-heat-0-foreground": "var(--heat-0-foreground)",
+          "color-heat-1": "var(--heat-1)",
+          "color-heat-1-foreground": "var(--heat-1-foreground)",
+          "color-heat-2": "var(--heat-2)",
+          "color-heat-2-foreground": "var(--heat-2-foreground)",
+          "color-heat-3": "var(--heat-3)",
+          "color-heat-3-foreground": "var(--heat-3-foreground)",
+          "color-heat-4": "var(--heat-4)",
+          "color-heat-4-foreground": "var(--heat-4-foreground)",
+          "color-backdrop-glow-1": "var(--backdrop-glow-1)",
+          "color-backdrop-glow-2": "var(--backdrop-glow-2)",
+          "color-backdrop-glow-3": "var(--backdrop-glow-3)",
+          "color-up": "var(--up)",
+          "color-down": "var(--down)",
+          "color-notice": "var(--notice)",
+          "color-notice-border": "var(--notice-border)",
+          "color-notice-foreground": "var(--notice-foreground)"
+        },
+        "light": {
+          "radius": "1.25rem",
+          "background": "oklch(0.885 0.018 258)",
+          "foreground": "oklch(0.2 0.018 265)",
+          "panel": "oklch(0.974 0.005 255)",
+          "panel-foreground": "oklch(0.2 0.018 265)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.2 0.018 265)",
+          "inset": "oklch(0.958 0.009 255)",
+          "inset-foreground": "oklch(0.2 0.018 265)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.2 0.018 265)",
+          "primary": "oklch(0.21 0.018 265)",
+          "primary-foreground": "oklch(0.985 0.003 255)",
+          "secondary": "oklch(0.948 0.01 258)",
+          "secondary-foreground": "oklch(0.24 0.02 265)",
+          "muted": "oklch(0.948 0.01 258)",
+          "muted-foreground": "oklch(0.47 0.022 262)",
+          "accent": "oklch(0.94 0.014 262)",
+          "accent-foreground": "oklch(0.21 0.018 265)",
+          "destructive": "oklch(0.55 0.2 27)",
+          "destructive-foreground": "oklch(0.99 0.005 27)",
+          "border": "oklch(0.91 0.01 258)",
+          "input": "oklch(0.64 0.02 260)",
+          "ring": "oklch(0.52 0.2 277)",
+          "brand": "oklch(0.5 0.21 277)",
+          "brand-foreground": "oklch(0.985 0.01 277)",
+          "brand-soft": "oklch(0.945 0.03 277)",
+          "brand-soft-foreground": "oklch(0.44 0.2 277)",
+          "success": "oklch(0.52 0.13 152)",
+          "success-foreground": "oklch(0.985 0.01 152)",
+          "success-soft": "oklch(0.948 0.04 155)",
+          "success-soft-foreground": "oklch(0.42 0.11 152)",
+          "warning": "oklch(0.79 0.15 78)",
+          "warning-foreground": "oklch(0.27 0.06 60)",
+          "warning-soft": "oklch(0.962 0.045 88)",
+          "warning-soft-foreground": "oklch(0.44 0.1 60)",
+          "danger": "oklch(0.55 0.2 30)",
+          "danger-foreground": "oklch(0.99 0.005 30)",
+          "danger-soft": "oklch(0.95 0.03 28)",
+          "danger-soft-foreground": "oklch(0.47 0.17 28)",
+          "info": "oklch(0.53 0.14 245)",
+          "info-foreground": "oklch(0.985 0.01 245)",
+          "info-soft": "oklch(0.95 0.025 245)",
+          "info-soft-foreground": "oklch(0.44 0.13 248)",
+          "chart-1": "oklch(0.52 0.2 277)",
+          "chart-2": "oklch(0.68 0.17 45)",
+          "chart-3": "oklch(0.62 0.12 185)",
+          "chart-4": "oklch(0.66 0.13 80)",
+          "chart-5": "oklch(0.67 0.17 350)",
+          "chart-6": "oklch(0.56 0.15 148)",
+          "chart-7": "oklch(0.6 0.14 235)",
+          "chart-8": "oklch(0.58 0.2 25)",
+          "chart-grid": "oklch(0.93 0.008 258)",
+          "chart-axis": "oklch(0.82 0.012 258)",
+          "chart-fill-from": "oklch(0.52 0.2 277 / 28%)",
+          "chart-fill-to": "oklch(0.52 0.2 277 / 0%)",
+          "heat-0": "oklch(0.948 0.01 258)",
+          "heat-0-foreground": "oklch(0.47 0.022 262)",
+          "heat-1": "oklch(0.78 0.09 277)",
+          "heat-1-foreground": "oklch(0.2 0.018 265)",
+          "heat-2": "oklch(0.68 0.14 277)",
+          "heat-2-foreground": "oklch(0.18 0.03 277)",
+          "heat-3": "oklch(0.54 0.19 277)",
+          "heat-3-foreground": "oklch(0.99 0.005 277)",
+          "heat-4": "oklch(0.42 0.19 277)",
+          "heat-4-foreground": "oklch(0.99 0.005 277)",
+          "shadow-color": "oklch(0.3 0.04 262 / 7%)",
+          "shadow-color-strong": "oklch(0.3 0.04 262 / 14%)",
+          "panel-ring": "oklch(1 0 0 / 55%)",
+          "backdrop-glow-1": "oklch(0.7227 0.1894 50.19 / 12%)",
+          "backdrop-glow-2": "oklch(0.7227 0.1894 50.19 / 8%)",
+          "backdrop-glow-3": "oklch(0.84 0.12 72 / 11%)",
+          "up": "var(--success)",
+          "down": "var(--danger)",
+          "notice": "var(--warning-soft)",
+          "notice-border": "var(--warning)",
+          "notice-foreground": "var(--warning-soft-foreground)"
+        },
+        "dark": {
+          "background": "oklch(0.165 0.014 262)",
+          "foreground": "oklch(0.955 0.006 255)",
+          "panel": "oklch(0.2 0.016 262)",
+          "panel-foreground": "oklch(0.955 0.006 255)",
+          "card": "oklch(0.245 0.017 262)",
+          "card-foreground": "oklch(0.955 0.006 255)",
+          "inset": "oklch(0.285 0.018 262)",
+          "inset-foreground": "oklch(0.955 0.006 255)",
+          "popover": "oklch(0.27 0.018 262)",
+          "popover-foreground": "oklch(0.955 0.006 255)",
+          "primary": "oklch(0.94 0.008 255)",
+          "primary-foreground": "oklch(0.2 0.018 265)",
+          "secondary": "oklch(0.31 0.018 262)",
+          "secondary-foreground": "oklch(0.955 0.006 255)",
+          "muted": "oklch(0.3 0.018 262)",
+          "muted-foreground": "oklch(0.75 0.02 258)",
+          "accent": "oklch(0.32 0.022 265)",
+          "accent-foreground": "oklch(0.955 0.006 255)",
+          "destructive": "oklch(0.7 0.16 25)",
+          "destructive-foreground": "oklch(0.18 0.04 28)",
+          "border": "oklch(0.32 0.018 262)",
+          "input": "oklch(0.56 0.02 260)",
+          "ring": "oklch(0.7 0.15 277)",
+          "brand": "oklch(0.56 0.2 277)",
+          "brand-foreground": "oklch(0.99 0.006 277)",
+          "brand-soft": "oklch(0.32 0.07 277)",
+          "brand-soft-foreground": "oklch(0.86 0.07 277)",
+          "success": "oklch(0.72 0.15 150)",
+          "success-foreground": "oklch(0.2 0.04 150)",
+          "success-soft": "oklch(0.3 0.05 155)",
+          "success-soft-foreground": "oklch(0.86 0.1 152)",
+          "warning": "oklch(0.8 0.14 80)",
+          "warning-foreground": "oklch(0.24 0.05 60)",
+          "warning-soft": "oklch(0.31 0.05 80)",
+          "warning-soft-foreground": "oklch(0.88 0.1 85)",
+          "danger": "oklch(0.7 0.16 28)",
+          "danger-foreground": "oklch(0.18 0.04 28)",
+          "danger-soft": "oklch(0.31 0.06 25)",
+          "danger-soft-foreground": "oklch(0.86 0.08 28)",
+          "info": "oklch(0.72 0.12 240)",
+          "info-foreground": "oklch(0.18 0.03 245)",
+          "info-soft": "oklch(0.31 0.05 245)",
+          "info-soft-foreground": "oklch(0.86 0.07 240)",
+          "chart-1": "oklch(0.66 0.17 277)",
+          "chart-2": "oklch(0.68 0.16 45)",
+          "chart-3": "oklch(0.68 0.12 185)",
+          "chart-4": "oklch(0.7 0.14 78)",
+          "chart-5": "oklch(0.66 0.17 350)",
+          "chart-6": "oklch(0.64 0.15 148)",
+          "chart-7": "oklch(0.66 0.13 235)",
+          "chart-8": "oklch(0.63 0.19 25)",
+          "chart-grid": "oklch(0.3 0.016 262)",
+          "chart-axis": "oklch(0.42 0.02 262)",
+          "chart-fill-from": "oklch(0.66 0.17 277 / 32%)",
+          "chart-fill-to": "oklch(0.66 0.17 277 / 0%)",
+          "heat-0": "oklch(0.3 0.018 262)",
+          "heat-0-foreground": "oklch(0.75 0.02 258)",
+          "heat-1": "oklch(0.44 0.11 277)",
+          "heat-1-foreground": "oklch(0.97 0.006 277)",
+          "heat-2": "oklch(0.55 0.15 277)",
+          "heat-2-foreground": "oklch(0.99 0.006 277)",
+          "heat-3": "oklch(0.69 0.15 277)",
+          "heat-3-foreground": "oklch(0.17 0.03 277)",
+          "heat-4": "oklch(0.82 0.1 277)",
+          "heat-4-foreground": "oklch(0.17 0.03 277)",
+          "shadow-color": "oklch(0 0 0 / 28%)",
+          "shadow-color-strong": "oklch(0 0 0 / 45%)",
+          "panel-ring": "oklch(1 0 0 / 5%)",
+          "backdrop-glow-1": "oklch(0.6756 0.1796 49.61 / 7%)",
+          "backdrop-glow-2": "oklch(0.6756 0.1796 49.61 / 4.5%)",
+          "backdrop-glow-3": "oklch(0.72 0.13 64 / 4.5%)"
+        }
+      },
+      "css": {
+        ":root": {
+          "color-scheme": "light"
+        },
+        ".dark": {
+          "color-scheme": "dark"
+        }
+      }
+    },
+    {
+      "name": "font-plus-jakarta-sans",
+      "type": "registry:font",
+      "title": "Plus Jakarta Sans",
+      "description": "Plus Jakarta Sans as the sans and display face, from the variable Fontsource package.",
+      "font": {
+        "family": "'Plus Jakarta Sans Variable', sans-serif",
+        "provider": "google",
+        "import": "Plus_Jakarta_Sans",
+        "variable": "--font-sans",
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/plus-jakarta-sans"
+      }
+    },
+    {
+      "name": "plus-jakarta-sans-self-hosted",
+      "type": "registry:file",
+      "title": "Plus Jakarta Sans, self-hosted",
+      "description": "Instead of font-plus-jakarta-sans: an @font-face rule, the --font-sans stack and the licence for serving the font from your own origin.",
+      "css": {
+        "@import \"./plus-jakarta-sans.css\"": {}
+      },
+      "docs": "Copy plus-jakarta-sans-latin-wght-normal.woff2 into public/fonts/ by hand: registry files carry text only. plus-jakarta-sans.css lands next to app/globals.css and is imported from it; if your global CSS lives elsewhere, move the file next to it and fix the @import.",
+      "files": [
+        {
+          "path": "public/fonts/plus-jakarta-sans-OFL.txt",
+          "type": "registry:file",
+          "target": "~/public/fonts/plus-jakarta-sans-OFL.txt"
+        },
+        {
+          "path": "styles/vellum/plus-jakarta-sans.css",
+          "type": "registry:file",
+          "target": "~/app/plus-jakarta-sans.css"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Vellum's alert: the shadcn/ui component restyled for Vellum.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Vellum's badge: the shadcn/ui component restyled for Vellum.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Vellum's button: the shadcn/ui component restyled for Vellum.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Vellum's calendar: the shadcn/ui component restyled for Vellum.",
+      "dependencies": [
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "https://example.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Vellum's card: the shadcn/ui component restyled for Vellum.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Vellum's dialog: the shadcn/ui component restyled for Vellum and patched for a strict Content Security Policy.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "Vellum's dropdown menu: the shadcn/ui component restyled for Vellum and patched for a strict Content Security Policy.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Vellum's input: the shadcn/ui component restyled for Vellum.",
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native select",
+      "description": "Vellum's native select: the shadcn/ui component restyled for Vellum.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Vellum's popover: the shadcn/ui component restyled for Vellum.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll area",
+      "description": "Vellum's scroll area: the shadcn/ui component restyled for Vellum and patched for a strict Content Security Policy.",
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Vellum's sheet: the shadcn/ui component restyled for Vellum and patched for a strict Content Security Policy.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Vellum's skeleton: the shadcn/ui component restyled for Vellum.",
+      "files": [
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Vellum's table: the shadcn/ui component restyled for Vellum.",
+      "files": [
+        {
+          "path": "components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Vellum's tabs: the shadcn/ui component restyled for Vellum.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Vellum's toggle: the shadcn/ui component restyled for Vellum.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "Vellum's toggle group: the shadcn/ui component restyled for Vellum and patched for a strict Content Security Policy.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://example.com/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Vellum's tooltip: the shadcn/ui component restyled for Vellum.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accent-card",
+      "type": "registry:component",
+      "title": "Accent card",
+      "description": "A solid brand surface for one highlighted statement. Use at most one per view.",
+      "files": [
+        {
+          "path": "components/vellum/accent-card.tsx",
+          "type": "registry:component",
+          "target": "@components/vellum/accent-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:component",
+      "title": "App shell",
+      "description": "The page backdrop and the floating panel that holds the whole app. On phones the panel fills the screen; from the `sm` breakpoint it floats on the backdrop with a large radius and a soft outer ring, and the backdrop carries a few slow, soft glows in `--backdrop-glow-1` to `--backdrop-glow-3` (pure CSS, see `.vellum-backdrop`), which never reach the panel.",
+      "css": {
+        "@layer components": {
+          ".vellum-backdrop": {
+            "position": "fixed",
+            "inset": "0",
+            "z-index": "-1",
+            "display": "none",
+            "overflow": "hidden",
+            "pointer-events": "none",
+            "contain": "strict"
+          },
+          "@media (min-width: 40rem)": {
+            ".vellum-backdrop": {
+              "display": "block"
+            }
+          },
+          ".vellum-glow": {
+            "position": "absolute",
+            "border-radius": "9999px",
+            "animation": "vellum-drift-a 72s ease-in-out infinite alternate"
+          },
+          ".vellum-glow:nth-child(1)": {
+            "top": "-32vmax",
+            "left": "-26vmax",
+            "width": "78vmax",
+            "height": "78vmax",
+            "background": "radial-gradient(closest-side, var(--backdrop-glow-1), transparent)"
+          },
+          ".vellum-glow:nth-child(2)": {
+            "right": "-30vmax",
+            "bottom": "-38vmax",
+            "width": "84vmax",
+            "height": "84vmax",
+            "background": "radial-gradient(closest-side, var(--backdrop-glow-2), transparent)",
+            "animation-name": "vellum-drift-b",
+            "animation-duration": "88s"
+          },
+          ".vellum-glow:nth-child(3)": {
+            "top": "18%",
+            "right": "-16vmax",
+            "width": "52vmax",
+            "height": "52vmax",
+            "background": "radial-gradient(closest-side, var(--backdrop-glow-3), transparent)",
+            "animation-name": "vellum-drift-c",
+            "animation-duration": "54s"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            ".vellum-glow": {
+              "animation": "none"
+            }
+          },
+          "@media (forced-colors: active), print": {
+            ".vellum-backdrop": {
+              "display": "none"
+            }
+          }
+        },
+        "@keyframes vellum-drift-a": {
+          "from": {
+            "transform": "translate3d(0, 0, 0) scale(1)"
+          },
+          "to": {
+            "transform": "translate3d(18vmax, 12vmax, 0) scale(1.15)",
+            "opacity": "0.75"
+          }
+        },
+        "@keyframes vellum-drift-b": {
+          "from": {
+            "transform": "translate3d(0, 0, 0) scale(1.1)",
+            "opacity": "0.8"
+          },
+          "to": {
+            "transform": "translate3d(-16vmax, -14vmax, 0) scale(0.95)"
+          }
+        },
+        "@keyframes vellum-drift-c": {
+          "from": {
+            "transform": "translate3d(0, 0, 0) scale(0.9)"
+          },
+          "to": {
+            "transform": "translate3d(-24vmax, 18vmax, 0) scale(1.1)",
+            "opacity": "0.6"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "components/vellum/app-shell.tsx",
+          "type": "registry:component",
+          "target": "@components/vellum/app-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fact-chips",
+      "type": "registry:component",
+      "title": "Fact chips",
+      "description": "A row of small muted chips under a page title, one fact each.",
+      "files": [
+        {
+          "path": "components/vellum/fact-chips.tsx",
+          "type": "registry:component",
+          "target": "@components/vellum/fact-chips.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-tile",
+      "type": "registry:component",
+      "title": "Icon tile",
+      "description": "A coloured rounded square that carries one icon, for stat tiles, list rows and the brand mark.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "components/vellum/icon-tile.tsx",
+          "type": "registry:component",
+          "target": "@components/vellum/icon-tile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress-meter",
+      "type": "registry:component",
+      "title": "Progress meter",
+      "description": "A measured share as a bar on an inset track, with its value in a chip at the end of the fill, or just past it when the fill is too short to hold the chip. The width is set through the CSSOM after mount, so the pre-rendered HTML needs no style attribute.",
+      "files": [
+        {
+          "path": "components/vellum/progress-meter.tsx",
+          "type": "registry:component",
+          "target": "@components/vellum/progress-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-strip",
+      "type": "registry:component",
+      "title": "Stat strip",
+      "description": "Headline figures in one card, split by hairlines. Holds `StatStripItem`s. The tiles follow the strip's own width (a container query), not the window's, so a strip in a narrow card stacks the same way as one on a phone.",
+      "files": [
+        {
+          "path": "components/vellum/stat-strip.tsx",
+          "type": "registry:component",
+          "target": "@components/vellum/stat-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:component",
+      "title": "Status dot",
+      "description": "A small coloured dot for a state such as fresh, stale or failed. It is decorative: always say the state in text too, for example in the accessible name or tooltip of the control it sits on.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "components/vellum/status-dot.tsx",
+          "type": "registry:component",
+          "target": "@components/vellum/status-dot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "top-nav",
+      "type": "registry:component",
+      "title": "Top nav",
+      "description": "The app bar: brand, the views as tabs and actions on the right. With the `track` variant it is one row from `2xl` with the tabs centred, and from `md` the tabs take a second row. With `flat` the tabs follow the brand and the bar is one row from `lg`, the tabs on a second row from `md`. On phones the tabs move into a sheet opened by the menu button, with `sheetContent` under them.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://example.com/r/button.json",
+        "https://example.com/r/sheet.json"
+      ],
+      "files": [
+        {
+          "path": "components/vellum/top-nav.tsx",
+          "type": "registry:component",
+          "target": "@components/vellum/top-nav.tsx"
+        }
+      ]
+    }
+  ]
+}

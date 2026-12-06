@@ -2,6 +2,10 @@
 
 All notable changes are listed here, newest first. Each release names the date of the last passing live check against Studio.
 
+## 0.1.1 (2026-12-05)
+
+- Listed in the official MCP Registry as `io.github.nicklaunches/youtube-advanced-suite`: `mcpName` in `package.json` and a new `server.json` (npm package `plaudo-yt`, started as `npx -y plaudo-yt mcp` over stdio). No change to the tool itself.
+
 ## 0.1.0 (2026-12-05)
 
 First version.

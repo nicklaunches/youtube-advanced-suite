@@ -1,6 +1,7 @@
 {
   "name": "plaudo-yt",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.nicklaunches/youtube-advanced-suite",
   "description": "Your YouTube analytics: local, fast, and readable by your AI agents.",
   "license": "MIT",
   "author": "nicklaunches (https://nicklaunches.com)",

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nicklaunches/youtube-advanced-suite",
+  "title": "Youtube Advanced Suite",
+  "description": "Read-only MCP over your own YouTube channel analytics, captured locally from Studio. Unofficial.",
+  "repository": {
+    "url": "https://github.com/nicklaunches/youtube-advanced-suite",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/nicklaunches/youtube-advanced-suite",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "plaudo-yt",
+      "version": "0.1.1",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}
